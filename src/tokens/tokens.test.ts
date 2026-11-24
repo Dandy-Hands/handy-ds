@@ -12,7 +12,7 @@ const base = buildTheme();
 const other = buildTheme({
   color: { primary: '#0f766e', secondary: '#be185d', neutral: '#78716c', contrast: 0.5 },
   typography: { baseSize: 18, ratio: 1.2 },
-  density: 0.85,
+  density: 'compact',
   radius: { control: 'round' },
   shadow: { strength: 0 },
 });
@@ -25,9 +25,9 @@ test('primitive names are frozen: independent of driver values, all valid', () =
   for (const name of allPrims(base)) assert.equal(checkTokenName(name), null, name);
 });
 
-test('every semantic token is emitted once, and the set matches spec 7.8 (234)', () => {
-  assert.equal(SEM_TOKENS.length, 234);
-  assert.equal(new Set(SEM_TOKENS).size, 234);
+test('every semantic token is emitted once, and the set matches spec 7.8 (252)', () => {
+  assert.equal(SEM_TOKENS.length, 252);
+  assert.equal(new Set(SEM_TOKENS).size, 252);
   for (const name of SEM_TOKENS) assert.match(base.css, new RegExp(`${name.replaceAll('/', '-')}:`), name);
   const colorCount = SEM_TOKENS.filter((n) => n.startsWith('hds/sem/color/')).length;
   assert.equal(colorCount, 153);
@@ -106,7 +106,8 @@ test('derived states, picks, dark overrides', () => {
 
 test('driver change regenerates primitives; picks are unchanged', () => {
   assert.notEqual(other.primitives.light['hds/prim/color/hue-0/600'], base.primitives.light['hds/prim/color/hue-0/600']);
-  assert.equal(other.primitives.shared['hds/prim/dimension/400'], '13.6px');
+  assert.equal(other.primitives.shared['hds/prim/dimension/400'], '1rem'); // density does not change primitives
+  assert.equal(other.other['hds/sem/measure/space/400'], '{hds/prim/dimension/300}'); // compact: one step down
   assert.equal(other.other['hds/sem/radius/control'], '{hds/prim/radius/round}');
   assert.equal(other.other['hds/sem/elevation/raised'], 'none');
   assert.equal(other.other['hds/sem/typography/body/size/md'], '{hds/prim/typography/scale/3}');
@@ -162,13 +163,12 @@ test('meta is not a driver: buildTheme ignores it', () => {
 });
 
 test('width tokens: page widths are drivers, component widths are scale steps', () => {
-  const wide = buildTheme({ layout: { contentWidth: 1400, contentWidthNarrow: 700 }, density: 2 });
-  assert.equal(wide.primitives.shared['hds/prim/width/content'], '1400px'); // density does not scale it
-  assert.equal(wide.primitives.shared['hds/prim/width/content-narrow'], '700px');
+  const wide = buildTheme({ layout: { contentWidth: 1400, contentWidthNarrow: 700 }, density: 'comfortable' });
+  assert.equal(wide.primitives.shared['hds/prim/width/content'], '87.5rem'); // density does not change it
+  assert.equal(wide.primitives.shared['hds/prim/width/content-narrow'], '43.75rem');
   assert.equal(wide.other['hds/sem/measure/width/content'], '{hds/prim/width/content}');
-  assert.equal(base.primitives.shared['hds/prim/dimension/8000'], '320px');
-  assert.equal(wide.primitives.shared['hds/prim/dimension/8000'], '640px'); // density scales the scale
-  assert.equal(base.other['hds/sem/measure/width/8000'], '{hds/prim/dimension/8000}');
+  assert.equal(wide.primitives.shared['hds/prim/width/8000'], '20rem');
+  assert.equal(wide.other['hds/sem/measure/width/8000'], '{hds/prim/width/8000}');
   assert.match(base.css, /--hds-sem-measure-width-content-narrow: var\(--hds-prim-width-content-narrow\);/);
   assert.throws(() => buildTheme({ layout: { contentWidth: 600, contentWidthNarrow: 700 } }), /contentWidthNarrow/);
   assert.throws(() => buildTheme({ layout: { contentWidthNarrow: 0 } }), /contentWidthNarrow/);
@@ -191,4 +191,42 @@ test('motion: duration driver scales every duration, 0 = no motion, reduced moti
   assert.equal(buildTheme({ motion: { duration: 0 } }).primitives.shared['hds/prim/motion/duration/500'], '0ms');
   assert.match(base.css, /prefers-reduced-motion: reduce\) \{\s+:root \{\s+--hds-prim-motion-duration-100: 0ms;/);
   assert.throws(() => buildTheme({ motion: { duration: -1 } }), /motion.duration/);
+});
+
+test('units: rem for space, size, radius; px for stroke and round', () => {
+  const p = base.primitives.shared;
+  assert.equal(p['hds/prim/dimension/050'], '0.125rem');
+  assert.equal(p['hds/prim/dimension/1000'], '2.5rem');
+  assert.equal(p['hds/prim/radius/200'], '0.5rem');
+  assert.equal(p['hds/prim/radius/round'], '9999px');
+  assert.equal(p['hds/prim/border/025'], '1px');
+});
+
+test('density: named, step shift, one CSS rule per density', () => {
+  const at = (t: typeof base, name: string) => t.other[`hds/sem/${name}`];
+  assert.equal(at(base, 'measure/control/1000'), '{hds/prim/dimension/1000}');
+  assert.equal(at(other, 'measure/control/1000'), '{hds/prim/dimension/800}');
+  assert.equal(at(buildTheme({ density: 'comfortable' }), 'measure/control/1000'), '{hds/prim/dimension/1200}');
+  assert.equal(at(other, 'measure/space/050'), '{hds/prim/dimension/050}'); // clamped at the scale end
+  assert.equal(at(other, 'measure/size/1000'), '{hds/prim/dimension/1000}'); // size: density does not change it
+  assert.match(base.css, /\[data-density="compact"\] \{[^}]*--hds-sem-measure-space-400: var\(--hds-prim-dimension-300\);/);
+  assert.throws(() => buildTheme({ density: 'tight' as never }), /density/);
+});
+
+test('line heights: on the 4px grid, never under 1.1 x the font size', () => {
+  const px = (v: string) => Number(v.replace('rem', '')) * 16;
+  assert.equal(px(base.other['hds/sem/typography/body/leading/md']), 24);
+  assert.equal(px(base.other['hds/sem/typography/label/leading/md']), 20);
+  assert.equal(px(base.other['hds/sem/typography/caption/leading/md']), 20);
+  assert.equal(px(base.other['hds/sem/typography/body/leading/lg']), 32);
+  assert.equal(px(base.other['hds/sem/typography/headline/leading/md']), 32);
+  assert.equal(px(base.other['hds/sem/typography/display/leading/md']), 44);
+  for (const t of [base, other]) {
+    for (const [name, v] of Object.entries(t.other)) {
+      if (!name.includes('/leading/')) continue;
+      assert.equal(Math.round(px(v) * 1000) % 4000, 0, `${name} = ${v}`);
+      const size = t.primitives.shared[t.other[name.replace('/leading/', '/size/')].slice(1, -1)];
+      assert.ok(px(v) >= px(size) * 1.1, name);
+    }
+  }
 });

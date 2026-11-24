@@ -1,7 +1,7 @@
 /*
  * Input/Field category: the text-control look shared by TextInput, Field.Control, Select trigger,
  * Combobox/Autocomplete input group and NumberInput.
- *   size      data-size = 800 | 1000 | 1200 (default 1000), measure/size steps
+ *   size      measure/control/1000; data-density on the control or an ancestor moves it one step
  *   hover     :hover
  *   focus     :focus-within, [data-popup-open]
  *   error     [data-invalid], [aria-invalid='true']
@@ -12,7 +12,7 @@
 
 @layer hds.components {
   .hds-control {
-    --_height: var(--hds-sem-measure-size-1000);
+    --_height: var(--hds-sem-measure-control-1000);
     --_padding-x: var(--hds-sem-measure-space-300);
     --_padding-y: var(--hds-sem-measure-space-200);
     --_radius: var(--hds-sem-radius-control);
@@ -30,25 +30,9 @@
     font-family: var(--hds-sem-typography-body-family);
     font-size: var(--hds-sem-typography-body-size-md);
     font-weight: var(--hds-sem-typography-body-weight);
-    line-height: var(--hds-sem-typography-label-leading);
+    line-height: var(--hds-sem-typography-label-leading-md);
     letter-spacing: var(--hds-sem-typography-body-tracking);
     text-align: start;
-  }
-
-  .hds-control[data-size='800'] {
-    --_height: var(--hds-sem-measure-size-800);
-    --_padding-x: var(--hds-sem-measure-space-200);
-    --_padding-y: var(--hds-sem-measure-space-100);
-    --_radius: var(--hds-sem-radius-control);
-    --_border-width: var(--hds-sem-border-control);
-  }
-
-  .hds-control[data-size='1200'] {
-    --_height: var(--hds-sem-measure-size-1200);
-    --_padding-x: var(--hds-sem-measure-space-400);
-    --_padding-y: var(--hds-sem-measure-space-300);
-    --_radius: var(--hds-sem-radius-control);
-    --_border-width: var(--hds-sem-border-control);
   }
 
   .hds-control::placeholder,

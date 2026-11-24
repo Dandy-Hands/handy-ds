@@ -6,8 +6,8 @@ import { Button, TextInput } from 'handy-ds';
 import { defaultDrivers, withDefaults, type DriverInput, type Drivers, type Pick, type RadiusStep, type BorderStep } from '../../../src/tokens/drivers.ts';
 import { contextPicks, defaultPicks } from '../../../src/tokens/picks.ts';
 import { ladder, wheel } from '../../../src/tokens/primitives.ts';
-import { BORDER_ROLE, COLOR_TOKENS, ELEVATION, SHAPE_ROLE, SPACE, SYSTEM_ROLES, TEXT_PROP, TEXT_ROLE, TEXT_SIZE } from '../../../src/tokens/names.ts';
-import { buildTheme, cssVar } from '../../../src/tokens/theme.ts';
+import { BORDER_ROLE, COLOR_TOKENS, DENSITY, ELEVATION, SHAPE_ROLE, SPACE, SYSTEM_ROLES, TEXT_PROP, TEXT_ROLE, TEXT_SIZE } from '../../../src/tokens/names.ts';
+import { buildTheme, cssVar, TEXT_STYLES } from '../../../src/tokens/theme.ts';
 import { ColorField, Reset, Slider, Steps, SwatchGrid, SLOTS, STOP_LIST } from './controls.tsx';
 import { bestFg, getIn, pairFailure, pickColor, setIn, withPickPart, type Path, type Theme } from './model.ts';
 
@@ -569,7 +569,12 @@ export function Typography({ state, d, theme, set, mode }: StepProps) {
       onChange={(x) => set(['typography', 'family', k], x)} />
   );
   // Resolved step of one text style token, read back from the semantic token template.
-  const step = (name: string) => theme.other[`hds/sem/typography/${name}`].replace(/[{}]/g, '').split('/').pop()!;
+  // Leading has no role token (one per size, in rem), so it reads the driver value.
+  const step = (name: string) => {
+    const [role, prop] = name.split('/') as [keyof typeof TEXT_STYLES, string];
+    if (prop === 'leading') return d.typography.styles[role]?.leading ?? TEXT_STYLES[role].leading;
+    return theme.other[`hds/sem/typography/${name}`].replace(/[{}]/g, '').split('/').pop()!;
+  };
   const pick = (role: string, label: string, name: string, path: string[], numeric: boolean) => {
     const full = ['typography', 'styles', role, ...path];
     return (
@@ -597,7 +602,7 @@ export function Typography({ state, d, theme, set, mode }: StepProps) {
       </Live>
 
       <h3>Text styles</h3>
-      <p className="tt-hint">Each role has one family, weight, leading, and tracking. Only the font size changes between sm, md, and lg.</p>
+      <p className="tt-hint">Each role has one family, weight, leading, and tracking. The font size changes between sm, md, and lg. Each line height snaps to the 4px grid.</p>
       <div className="tt-styles">
         {TEXT_ROLE.map((role) => {
           const t = `hds/sem/typography/${role}`;
@@ -605,13 +610,13 @@ export function Typography({ state, d, theme, set, mode }: StepProps) {
             <div key={role} className="tt-style">
               <Live mode={mode}>
                 {TEXT_SIZE.map((size) => (
-                  <span key={size} style={{ display: 'block', fontFamily: v(`${t}/family`), fontSize: v(`${t}/size/${size}`), fontWeight: v(`${t}/weight`) as never, lineHeight: v(`${t}/leading`), letterSpacing: v(`${t}/tracking`) }}>
+                  <span key={size} style={{ display: 'block', fontFamily: v(`${t}/family`), fontSize: v(`${t}/size/${size}`), fontWeight: v(`${t}/weight`) as never, lineHeight: v(`${t}/leading/${size}`), letterSpacing: v(`${t}/tracking`) }}>
                     {role} {size}: The quick brown fox
                   </span>
                 ))}
               </Live>
               <div className="tt-style__picks">
-                {TEXT_PROP.map((prop) => pick(role, prop, `${role}/${prop}`, [prop], false))}
+                {[...TEXT_PROP, 'leading'].map((prop) => pick(role, prop, `${role}/${prop}`, [prop], false))}
                 {TEXT_SIZE.map((size) => pick(role, `size ${size}`, `${role}/size/${size}`, ['size', size], true))}
               </div>
             </div>
@@ -642,10 +647,10 @@ function TextField({ label, value, def, onChange }: { label: string; value: stri
 export function Measure({ d, set, mode }: StepProps) {
   return (
     <>
-      <Slider label="Density" value={d.density} def={defaultDrivers.density} min={0.75} max={1.35} step={0.05}
-        onChange={(x) => set(['density'], x)} hint="Scales the 4px grid. About 0.85 is compact, 1.15 is roomy." />
+      <Steps label="Density" options={DENSITY} value={d.density} def={defaultDrivers.density} onChange={(x) => set(['density'], x)} />
+      <p className="tt-hint">Page default. Compact moves every space and control height one step down the scale. Comfortable moves them one step up. <code>data-density</code> sets it for one area.</p>
       <Slider label="Content width" value={d.layout.contentWidth} def={defaultDrivers.layout.contentWidth} min={960} max={1600} step={16}
-        onChange={(x) => set(['layout', 'contentWidth'], x)} hint="Maximum width of page content, in px. Density does not scale it." />
+        onChange={(x) => set(['layout', 'contentWidth'], x)} hint="Maximum width of page content, in px. The theme emits it in rem. Density does not change it." />
       <Slider label="Narrow content width" value={d.layout.contentWidthNarrow} def={defaultDrivers.layout.contentWidthNarrow} min={480} max={960} step={16}
         onChange={(x) => set(['layout', 'contentWidthNarrow'], x)} hint="Maximum width for reading text, in px. Never wider than the content width." />
       <Live mode={mode} className="tt-measure">
@@ -653,7 +658,7 @@ export function Measure({ d, set, mode }: StepProps) {
           <div key={s}><small>space/{s}</small><span style={{ width: v(`hds/sem/measure/space/${s}`) }} /></div>
         ))}
         <div className="tt-row">
-          <Button size="800">Small</Button><Button>Medium</Button><Button size="1200">Large</Button>
+          {DENSITY.map((x) => <Button key={x} data-density={x}>{x}</Button>)}
           <TextInput placeholder="Field" />
         </div>
       </Live>

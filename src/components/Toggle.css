@@ -1,7 +1,7 @@
-/* Track (ToggleGroup): Surface sunken. Its height is the Button size step. Toggles keep the Action look; pressed takes the group variant (set in Toggle.tsx). */
+/* Track (ToggleGroup): Surface sunken. Its height is the Button height (measure/control/1000). Toggles keep the Action look; pressed takes the group variant (set in Toggle.tsx). */
 @layer hds.components {
   .hds-toggle-group {
-    --_size: var(--hds-sem-measure-size-1000);
+    --_size: var(--hds-sem-measure-control-1000);
     --_padding: var(--hds-sem-measure-space-100);
 
     box-sizing: border-box;
@@ -13,15 +13,6 @@
     background: var(--hds-sem-color-surface-sunken-bg);
     border: var(--hds-sem-border-container) solid var(--hds-sem-color-surface-sunken-border);
     border-radius: var(--hds-sem-radius-container);
-  }
-
-  .hds-toggle-group[data-size='800'] {
-    --_size: var(--hds-sem-measure-size-800);
-    --_padding: var(--hds-sem-measure-space-050);
-  }
-
-  .hds-toggle-group[data-size='1200'] {
-    --_size: var(--hds-sem-measure-size-1200);
   }
 
   /* Vertical: the group grows with its toggles. Each toggle is one size step tall, minus the track border and padding. */

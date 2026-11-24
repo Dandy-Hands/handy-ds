@@ -1,11 +1,9 @@
 // Spec: docs/component-specs/password-input/spec.md
 import { useState } from 'react';
 import { Icon } from './Icon.tsx';
-import { Input, type InputProps, type InputSize } from './Input.tsx';
+import { Input, type InputProps } from './Input.tsx';
 import './PasswordInput.css';
 
-/** Control height: a `measure/size` step. */
-export type PasswordInputSize = InputSize;
 export type PasswordInputProps = Omit<InputProps, 'type' | 'end'>;
 
 /** Password field with a show/hide button. Starts hidden. Pass `autoComplete="new-password"` for a new password. */

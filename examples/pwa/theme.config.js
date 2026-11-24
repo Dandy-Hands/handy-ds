@@ -2,6 +2,6 @@
 export default {
   color: { primary: '#6d28d9', secondary: '#0d9488' },
   typography: { family: { heading: 'system-ui, sans-serif', body: 'system-ui, sans-serif' } },
-  density: 0.9,
+  density: 'compact',
   radius: { control: 'round', container: '400' },
 };

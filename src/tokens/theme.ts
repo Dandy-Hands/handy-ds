@@ -1,10 +1,10 @@
 // Driver config -> theme CSS. One call runs the whole pipeline: drivers -> primitives ->
 // picks -> semantic tokens -> CSS, and reports contrast failures for that config.
-import { type Context, type DriverInput, type Drivers, type Pick, type TextStyle, withDefaults } from './drivers.ts';
-import { DURATION, resolvePrimitives, SHADOW_ALPHA, type Primitives } from './primitives.ts';
+import { type Context, type Density, type DriverInput, type Drivers, type Pick, type TextStyle, withDefaults } from './drivers.ts';
+import { DURATION, LEADING, rem, resolvePrimitives, SHADOW_ALPHA, type Primitives } from './primitives.ts';
 import { checkPick, contextPicks, defaultPicks, resolveColors, type ColorPicks } from './picks.ts';
 import { checkContrast, type ContrastFailure } from './contrast.ts';
-import { BORDER_ROLE, ELEVATION, MEDIA_STRENGTH, MEDIA_TONE, SHAPE_ROLE, SIZE, SPACE, TEXT_PROP, TEXT_ROLE, TEXT_SIZE, WIDTH, WIDTH_PAGE } from './names.ts';
+import { BORDER_ROLE, CONTROL, DENSITY, DIMENSION, ELEVATION, MEDIA_STRENGTH, MEDIA_TONE, SHAPE_ROLE, SIZE, SPACE, TEXT_PROP, TEXT_ROLE, TEXT_SIZE, WIDTH, WIDTH_PAGE } from './names.ts';
 
 export type ColorMode = 'light' | 'dark';
 export const CONTEXTS: Context[] = ['on-primary', 'on-secondary'];
@@ -24,7 +24,7 @@ const cssValue = (template: string) => template.replace(REFS, (_, name) => `var(
 const colorRef = (pick: string) => (pick === 'transparent' ? 'transparent' : `{hds/prim/color/${pick}}`);
 
 // Default text styles (spec 7.7): role properties and the md scale step. sm and lg default to one step down and up.
-const TEXT: Record<string, Omit<TextStyle, 'size'> & { md: number }> = {
+export const TEXT_STYLES: Record<string, Omit<TextStyle, 'size'> & { md: number }> = {
   display: { family: 'heading', md: 7, weight: 'bold', leading: 'tight', tracking: 'tight' },
   headline: { family: 'heading', md: 5, weight: 'bold', leading: 'snug', tracking: 'normal' },
   body: { family: 'body', md: 3, weight: 'regular', leading: 'normal', tracking: 'normal' },
@@ -32,13 +32,30 @@ const TEXT: Record<string, Omit<TextStyle, 'size'> & { md: number }> = {
   caption: { family: 'body', md: 2, weight: 'regular', leading: 'normal', tracking: 'normal' },
 };
 
+/** Line heights snap to this grid, in px. Density does not change it. */
+const GRID = 4;
+/** Line height in px on the grid: font size x leading, rounded to the grid, never under 1.1 x the font size. */
+export function gridLeading(fontPx: number, leading: number): number {
+  const v = Math.round((fontPx * leading) / GRID) * GRID;
+  return v < fontPx * 1.1 ? Math.ceil((fontPx * 1.1) / GRID) * GRID : v;
+}
+
+/** Space and control tokens for one density: each one points one dimension step down (compact) or up (comfortable). */
+export function densityTokens(density: Density): [string, string][] {
+  const shift = density === 'compact' ? -1 : density === 'comfortable' ? 1 : 0;
+  const at = (step: string) => DIMENSION[Math.min(DIMENSION.length - 1, Math.max(0, DIMENSION.indexOf(step as never) + shift))];
+  return [
+    ...SPACE.map((s): [string, string] => [`hds/sem/measure/space/${s}`, `{hds/prim/dimension/${at(s)}}`]),
+    ...CONTROL.map((s): [string, string] => [`hds/sem/measure/control/${s}`, `{hds/prim/dimension/${at(s)}}`]),
+  ];
+}
+
 /** Semantic tokens other than color: the same in every mode and context. */
 function otherTokens(d: Drivers): Record<string, string> {
-  const out: Record<string, string> = {};
+  const out: Record<string, string> = Object.fromEntries(densityTokens(d.density));
   const put = (name: string, value: string) => (out[`hds/sem/${name}`] = value);
-  for (const s of SPACE) put(`measure/space/${s}`, `{hds/prim/dimension/${s}}`);
   for (const s of SIZE) put(`measure/size/${s}`, `{hds/prim/dimension/${s}}`);
-  for (const s of WIDTH) put(`measure/width/${s}`, `{hds/prim/dimension/${s}}`);
+  for (const s of WIDTH) put(`measure/width/${s}`, `{hds/prim/width/${s}}`);
   for (const w of WIDTH_PAGE) put(`measure/width/${w}`, `{hds/prim/width/${w}}`);
   for (const r of SHAPE_ROLE) put(`radius/${r}`, `{hds/prim/radius/${d.radius[r]}}`);
   for (const r of BORDER_ROLE) put(`border/${r}`, `{hds/prim/border/${d.border[r]}}`);
@@ -57,7 +74,7 @@ function otherTokens(d: Drivers): Record<string, string> {
   put('motion/enter/stagger', '{hds/prim/motion/duration/100}');
   for (const role of TEXT_ROLE) {
     const { size: sizes = {}, ...picks } = d.typography.styles[role] ?? {};
-    const { md: base, ...s } = { ...TEXT[role], ...picks };
+    const { md: base, ...s } = { ...TEXT_STYLES[role], ...picks };
     const md = sizes.md ?? base;
     const steps = { sm: md - 1, md, lg: md + 1, ...sizes };
     for (const prop of TEXT_PROP) put(`typography/${role}/${prop}`, `{hds/prim/typography/${prop}/${s[prop]}}`);
@@ -67,6 +84,8 @@ function otherTokens(d: Drivers): Record<string, string> {
         throw new Error(`typography.styles.${role}.size.${size}: expected a scale step 1-9, got ${step}`);
       }
       put(`typography/${role}/size/${size}`, `{hds/prim/typography/scale/${step}}`);
+      const { baseSize, ratio } = d.typography;
+      put(`typography/${role}/leading/${size}`, rem(gridLeading(baseSize * ratio ** (step - 3), Number(LEADING[s.leading]))));
     }
   }
   return out;
@@ -111,6 +130,7 @@ export function buildTheme({ meta: _meta, ...input }: DriverInput = {}) {
   if (!(contentWidthNarrow > 0 && contentWidth >= contentWidthNarrow)) {
     throw new Error(`layout: expected 0 < contentWidthNarrow <= contentWidth, got ${contentWidthNarrow} and ${contentWidth}`);
   }
+  if (!DENSITY.includes(drivers.density)) throw new Error(`density: expected ${DENSITY.join(' | ')}, got ${drivers.density}`);
   if (!(drivers.motion.duration >= 0)) throw new Error(`motion.duration: expected a number >= 0, got ${drivers.motion.duration}`);
   const primitives = resolvePrimitives(drivers);
   const colors = colorMap(drivers, primitives);
@@ -170,6 +190,9 @@ function toCss(d: Drivers, prims: Primitives, colors: ColorMap, other: Record<st
     block(lightScopes, modeDecls('light')),
     block(darkScopes, modeDecls('dark')),
   ];
+
+  // Density (data-density): re-declare space and control tokens so they resolve at the element.
+  for (const density of DENSITY) out.push(block([`[data-density="${density}"]`], densityTokens(density)));
 
   const changed = new Set<string>();
   for (const ctx of CONTEXTS) {

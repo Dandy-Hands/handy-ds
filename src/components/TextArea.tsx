@@ -1,10 +1,8 @@
 // Spec: docs/component-specs/text-area/spec.md
 import { useLayoutEffect, useRef, type Ref } from 'react';
-import { Input, type InputProps, type InputSize } from './Input.tsx';
+import { Input, type InputProps } from './Input.tsx';
 import './TextArea.css';
 
-/** Control size: a `measure/size` step. Sets padding, type size, and the height of one row. */
-export type TextAreaSize = InputSize;
 export type TextAreaProps = Omit<InputProps, 'type' | 'start' | 'end' | 'render' | 'ref'> & {
   ref?: Ref<HTMLTextAreaElement>;
   /** Rows shown before any growth. */

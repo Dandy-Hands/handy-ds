@@ -23,7 +23,7 @@ test('Stack.css repeats the breakpoint numbers', () => {
   const css = readFileSync(new URL('./Stack.css', import.meta.url), 'utf8').replace(/\/\*.*?\*\//g, '');
   const squash = (s: string) => s.replace(/\s+/g, '');
   for (const rule of responsiveCss('.hds-stack', 'gap', 'gap').split('\n').slice(1)) {
-    const [, bp, decl] = /min-width: (\d+)px\) \{ \S+ \{ (.*) \} \}/.exec(rule)!;
-    assert.ok(squash(css).includes(squash(`@media(min-width:${bp}px){.hds-stack{${decl}}}`)), rule);
+    const [, bp, decl] = /min-width: (\d+)em\) \{ \S+ \{ (.*) \} \}/.exec(rule)!;
+    assert.ok(squash(css).includes(squash(`@media(min-width:${bp}em){.hds-stack{${decl}}}`)), rule);
   }
 });

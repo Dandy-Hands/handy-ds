@@ -7,28 +7,28 @@
     color: var(--hds-sem-color-content-default-fg);
   }
   /* Breakpoints repeat src/tokens/primitives.ts `breakpoints`: custom properties do not work in @media. */
-  @media (min-width: 640px) { /* sm */
+  @media (min-width: 40em) { /* sm */
     .hds-aside {
       inline-size: var(--_width-sm);
       padding-block: var(--_padding-block-sm);
       padding-inline: var(--_padding-inline-sm);
     }
   }
-  @media (min-width: 768px) { /* md */
+  @media (min-width: 48em) { /* md */
     .hds-aside {
       inline-size: var(--_width-md);
       padding-block: var(--_padding-block-md);
       padding-inline: var(--_padding-inline-md);
     }
   }
-  @media (min-width: 1024px) { /* lg */
+  @media (min-width: 64em) { /* lg */
     .hds-aside {
       inline-size: var(--_width-lg);
       padding-block: var(--_padding-block-lg);
       padding-inline: var(--_padding-inline-lg);
     }
   }
-  @media (min-width: 1280px) { /* xl */
+  @media (min-width: 80em) { /* xl */
     .hds-aside {
       inline-size: var(--_width-xl);
       padding-block: var(--_padding-block-xl);

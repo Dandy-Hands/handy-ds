@@ -7,25 +7,21 @@ import './base.css';
 import './Icon.css';
 import './Radio.css';
 
-/** Icon width and height: a `measure/size` step. */
-export type RadioSize = '500' | '600' | '800';
 export type RadioGroupOrientation = 'horizontal' | 'vertical';
 
 export interface RadioProps
-  extends Omit<ComponentProps<typeof BaseRadio.Root>, 'className' | 'style' | 'children' | 'inputRef' | 'nativeButton'> {
-  size?: RadioSize;
-}
+  extends Omit<ComponentProps<typeof BaseRadio.Root>, 'className' | 'style' | 'children' | 'inputRef' | 'nativeButton'> {}
 
 export interface RadioGroupProps extends Omit<ComponentProps<typeof BaseRadioGroup>, 'className' | 'style' | 'inputRef'> {
   orientation?: RadioGroupOrientation;
 }
 
 /** Field category, `checked` state. One Material Symbols icon per state. Always inside a Radio.Group. */
-function RadioItem({ size = '500', ...props }: RadioProps) {
+function RadioItem(props: RadioProps) {
   return (
-    <BaseRadio.Root data-size={size} {...props} className="hds-radio">
-      <Icon size={size} className="hds-radio__unchecked">radio_button_unchecked</Icon>
-      <Icon size={size} className="hds-radio__checked">radio_button_checked</Icon>
+    <BaseRadio.Root {...props} className="hds-radio">
+      <Icon className="hds-radio__unchecked">radio_button_unchecked</Icon>
+      <Icon className="hds-radio__checked">radio_button_checked</Icon>
     </BaseRadio.Root>
   );
 }

@@ -1,6 +1,9 @@
 /* Radio is one Material Symbols icon per state. Colors match Checkbox. */
 @layer hds.components {
   .hds-radio {
+    inline-size: var(--hds-sem-measure-control-500);
+    block-size: var(--hds-sem-measure-control-500);
+    font-size: var(--hds-sem-measure-control-500); /* the state icon is 1em */
     display: inline-flex;
     flex-shrink: 0;
     padding: 0;
@@ -8,10 +11,6 @@
     color: var(--hds-sem-color-field-default-border);
     cursor: pointer;
   }
-
-  .hds-radio[data-size='500'] { inline-size: var(--hds-sem-measure-size-500); block-size: var(--hds-sem-measure-size-500); }
-  .hds-radio[data-size='600'] { inline-size: var(--hds-sem-measure-size-600); block-size: var(--hds-sem-measure-size-600); }
-  .hds-radio[data-size='800'] { inline-size: var(--hds-sem-measure-size-800); block-size: var(--hds-sem-measure-size-800); }
 
   /* One icon shows per state. */
   .hds-radio__checked,

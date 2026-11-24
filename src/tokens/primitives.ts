@@ -2,15 +2,15 @@
 // driver values, only their values do, so the name list is fixed.
 import { clampChroma, converter, displayable, parse, type Oklch } from 'culori';
 import type { Drivers } from './drivers.ts';
-import { ROLES, SLOT_COUNT, STOPS, SYSTEM_ROLES } from './names.ts';
+import { DIMENSION, ROLES, SLOT_COUNT, STOPS, SYSTEM_ROLES, WIDTH } from './names.ts';
 
 const N = SLOT_COUNT;
 // OKLCH lightness per stop (spec 4.1.2). Fixed, so a stop has the same contrast in every hue.
 const LADDER = [0.975, 0.94, 0.88, 0.8, 0.71, 0.62, 0.53, 0.45, 0.38, 0.3, 0.23];
 const ROLE_TARGET = { danger: 25, success: 145, warning: 70, info: 240 }; // assignment order (4.1.4)
 
-const DIMENSION = ['025', '050', '100', '200', '300', '400', '500', '600', '800', '1000', '1200', '1600', '2400', '3200', '6400', '8000', '9600', '12800'];
 const RADIUS = { none: 0, '050': 2, '100': 4, '200': 8, '300': 12, '400': 16, '600': 24, round: 9999 };
+// Stroke widths. px: hairlines must stay whole pixels.
 const BORDER = { none: 0, '025': 1, '050': 2, '100': 4 };
 // [x, y, blur, spread] px per level and layer (spec 4.5).
 const SHADOW = {
@@ -21,14 +21,16 @@ const SHADOW = {
 export const SHADOW_ALPHA = { umbra: 0.14, penumbra: 0.1, ambient: 0.08 };
 const TYPE_STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9]; // step 3 = body size
 const WEIGHT = { regular: '400', medium: '500', semibold: '600', bold: '700' };
-const LEADING = { tight: '1.1', snug: '1.25', normal: '1.5', relaxed: '1.65' };
+export const LEADING = { tight: '1.1', snug: '1.25', normal: '1.5', relaxed: '1.65' };
 const TRACKING = { tight: '-0.02em', normal: '0em', wide: '0.02em' };
 // Motion (spec 4.7): duration step = ms at motion.duration 1.
 export const DURATION = ['100', '150', '200', '300', '500', '800'];
 const EASING = { standard: 'cubic-bezier(0.2, 0, 0, 1)', decelerate: 'cubic-bezier(0.32, 0.72, 0, 1)' };
 
-/** Build-time only: breakpoints can't be custom properties (they don't work in @media). */
-export const breakpoints = { sm: 640, md: 768, lg: 1024, xl: 1280 } as const;
+/** Build-time only, in em: breakpoints can't be custom properties (they don't work in @media). */
+export const breakpoints = { sm: 40, md: 48, lg: 64, xl: 80 } as const;
+/** px -> rem at the 16px browser default. */
+export const rem = (px: number) => `${round(px / 16, 4)}rem`;
 
 const toOklch = converter('oklch');
 const mod = (h: number) => ((h % 360) + 360) % 360;
@@ -189,10 +191,12 @@ export function resolvePrimitives(d: Drivers): Primitives {
 
   const shared: Record<string, string> = {};
   const set = (name: string, value: string) => (shared[`hds/prim/${name}`] = value);
-  for (const step of DIMENSION) set(`dimension/${step}`, `${round((Number(step) / 100) * 4 * d.density, 2)}px`);
-  set('width/content', `${d.layout.contentWidth}px`);
-  set('width/content-narrow', `${d.layout.contentWidthNarrow}px`);
-  for (const [k, v] of Object.entries(RADIUS)) set(`radius/${k}`, `${v}px`);
+  // Space, size, widths, and radius in rem: they follow the user's default font size.
+  for (const step of DIMENSION) set(`dimension/${step}`, rem((Number(step) / 100) * 4));
+  for (const step of WIDTH) set(`width/${step}`, rem((Number(step) / 100) * 4));
+  set('width/content', rem(d.layout.contentWidth));
+  set('width/content-narrow', rem(d.layout.contentWidthNarrow));
+  for (const [k, v] of Object.entries(RADIUS)) set(`radius/${k}`, k === 'round' ? `${v}px` : rem(v));
   for (const [k, v] of Object.entries(BORDER)) set(`border/${k}`, `${v}px`);
   for (const [level, layers] of Object.entries(SHADOW)) {
     for (const [layer, geo] of Object.entries(layers)) {

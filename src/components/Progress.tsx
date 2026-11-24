@@ -4,8 +4,6 @@ import type { ReactNode } from 'react';
 import './base.css';
 import './Meter.css';
 
-/** Track height: measure/size/{size}. */
-export type ProgressSize = '200' | '300' | '400';
 
 /** Minimal by spec, as Meter: no className, render, style, ref, or native props on any part. */
 export interface ProgressRootProps {
@@ -17,12 +15,11 @@ export interface ProgressRootProps {
   locale?: Intl.LocalesArgument;
   'aria-valuetext'?: string;
   getAriaValueText?: (formattedValue: string | null, value: number | null) => string;
-  size?: ProgressSize;
   children?: ReactNode;
 }
 
-function ProgressRoot({ size = '300', ...props }: ProgressRootProps) {
-  return <BaseProgress.Root {...props} data-size={size} className="hds-meter hds-progress" />;
+function ProgressRoot(props: ProgressRootProps) {
+  return <BaseProgress.Root {...props} className="hds-meter hds-progress" />;
 }
 
 function ProgressLabel({ children }: { children?: ReactNode }) {

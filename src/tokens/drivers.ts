@@ -1,7 +1,7 @@
 // Driver config (token-system-spec.md section 3). This file IS the driver authoring method:
 // a client theme is a partial override of `defaultDrivers`, passed to buildTheme() or the
 // `hds-theme` CLI. Drivers are the only client input; there is no mapping level.
-import type { BORDER_ROLE, SHAPE_ROLE, SYSTEM_ROLES, TEXT_ROLE, TEXT_SIZE } from './names.ts';
+import type { BORDER_ROLE, DENSITY, SHAPE_ROLE, SYSTEM_ROLES, TEXT_ROLE, TEXT_SIZE } from './names.ts';
 
 export type Mode = 'light' | 'dark' | 'system';
 export type Context = 'on-primary' | 'on-secondary';
@@ -11,6 +11,7 @@ export type WeightStep = 'regular' | 'medium' | 'semibold' | 'bold';
 export type LeadingStep = 'tight' | 'snug' | 'normal' | 'relaxed';
 export type TrackingStep = 'tight' | 'normal' | 'wide';
 export type FamilyStep = 'heading' | 'body' | 'mono';
+export type Density = (typeof DENSITY)[number];
 
 /**
  * A color pick (spec 5.1): `{role}/{stop}` (`primary/600`, `neutral/50`), `white`, `black`,
@@ -74,9 +75,12 @@ export interface Drivers {
     /** Text style overrides, e.g. `{ headline: { weight: 'semibold', size: { lg: 6 } } }`. */
     styles: TextPicks;
   };
-  /** Multiplies the 4px grid. 1 = default, ~0.85 compact, ~1.15 roomy. */
-  density: number;
-  /** Page widths in px. Density does not scale them. `contentWidthNarrow` must not exceed `contentWidth`. */
+  /**
+   * Page default density. `compact` moves every space and control token one step down the
+   * dimension scale, `comfortable` one step up. `data-density` on an element sets it for that element's subtree.
+   */
+  density: Density;
+  /** Page widths in px, emitted in rem. Density does not change them. `contentWidthNarrow` must not exceed `contentWidth`. */
   layout: { contentWidth: number; contentWidthNarrow: number };
   radius: Record<(typeof SHAPE_ROLE)[number], RadiusStep>;
   border: Record<(typeof BORDER_ROLE)[number], BorderStep>;
@@ -112,7 +116,7 @@ export const defaultDrivers: Drivers = {
     ratio: 1.25,
     styles: {},
   },
-  density: 1,
+  density: 'default',
   layout: { contentWidth: 1152, contentWidthNarrow: 768 },
   radius: { control: '200', container: '300', indicator: '100', round: 'round' },
   border: { control: '025', container: '025', divider: '025', focus: '050' },

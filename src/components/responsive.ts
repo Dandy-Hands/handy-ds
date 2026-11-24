@@ -24,10 +24,10 @@ const keys = ['base', ...Object.keys(breakpoints)] as ('base' | Breakpoint)[];
  * The component's CSS picks them up mobile-first. Media queries cannot read custom properties, so
  * the CSS file repeats the numbers from `breakpoints`:
  *   .x { prop: var(--_name-base); }
- *   @media (min-width: 640px)  { .x { prop: var(--_name-sm); } }   // sm
- *   @media (min-width: 768px)  { .x { prop: var(--_name-md); } }   // md
- *   @media (min-width: 1024px) { .x { prop: var(--_name-lg); } }   // lg
- *   @media (min-width: 1280px) { .x { prop: var(--_name-xl); } }   // xl
+ *   @media (min-width: 40em)  { .x { prop: var(--_name-sm); } }   // sm
+ *   @media (min-width: 48em)  { .x { prop: var(--_name-md); } }   // md
+ *   @media (min-width: 64em) { .x { prop: var(--_name-lg); } }   // lg
+ *   @media (min-width: 80em) { .x { prop: var(--_name-xl); } }   // xl
  */
 export function responsive<T>(name: string, value: Responsive<T>, toCss: (v: T) => string = String): Record<string, string> {
   const obj = (typeof value === 'object' && value !== null ? value : { base: value }) as { base: T } & Partial<Record<Breakpoint, T>>;
@@ -43,7 +43,7 @@ export function responsive<T>(name: string, value: Responsive<T>, toCss: (v: T) 
 /** The CSS text for the pattern above, for tests that check a CSS file repeats the right numbers. */
 export function responsiveCss(selector: string, prop: string, name: string): string {
   const rules = (Object.keys(breakpoints) as Breakpoint[]).map(
-    (k) => `@media (min-width: ${breakpoints[k]}px) { ${selector} { ${prop}: var(--_${name}-${k}); } }`,
+    (k) => `@media (min-width: ${breakpoints[k]}em) { ${selector} { ${prop}: var(--_${name}-${k}); } }`,
   );
   return [`${selector} { ${prop}: var(--_${name}-base); }`, ...rules].join('\n');
 }

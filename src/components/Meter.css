@@ -2,7 +2,7 @@
 @layer hds.components {
   .hds-meter {
     --_fill: var(--hds-sem-color-feedback-info-icon);
-    --_height: var(--hds-sem-measure-size-300);
+    --_height: var(--hds-sem-measure-control-300);
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: baseline;
@@ -12,8 +12,6 @@
   .hds-meter[data-tone='success'] { --_fill: var(--hds-sem-color-feedback-success-icon); }
   .hds-meter[data-tone='warning'] { --_fill: var(--hds-sem-color-feedback-warning-icon); }
   .hds-meter[data-tone='danger'] { --_fill: var(--hds-sem-color-feedback-danger-icon); }
-  .hds-meter[data-size='200'] { --_height: var(--hds-sem-measure-size-200); }
-  .hds-meter[data-size='400'] { --_height: var(--hds-sem-measure-size-400); }
 
   .hds-progress { --_fill: var(--hds-sem-color-action-primary-default-bg); }
 
@@ -22,7 +20,7 @@
     font-family: var(--hds-sem-typography-label-family);
     font-size: var(--hds-sem-typography-label-size-md);
     font-weight: var(--hds-sem-typography-label-weight);
-    line-height: var(--hds-sem-typography-label-leading);
+    line-height: var(--hds-sem-typography-label-leading-md);
     letter-spacing: var(--hds-sem-typography-label-tracking);
   }
 
@@ -32,7 +30,7 @@
     font-family: var(--hds-sem-typography-caption-family);
     font-size: var(--hds-sem-typography-caption-size-md);
     font-weight: var(--hds-sem-typography-caption-weight);
-    line-height: var(--hds-sem-typography-caption-leading);
+    line-height: var(--hds-sem-typography-caption-leading-md);
     letter-spacing: var(--hds-sem-typography-caption-tracking);
     font-variant-numeric: tabular-nums;
   }

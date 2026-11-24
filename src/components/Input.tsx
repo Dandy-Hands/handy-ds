@@ -7,14 +7,11 @@ import './base.css';
 import './control.css';
 import './TextInput.css';
 
-/** Control height: a `measure/size` step. */
-export type InputSize = '800' | '1000' | '1200';
 export type InputType = 'text' | 'email' | 'tel' | 'url' | 'search' | 'password';
 
 export interface InputProps extends Omit<ComponentProps<typeof BaseInput>, 'type' | 'size' | 'style' | 'className'> {
   /** Omitted when `render` swaps the element for one without a type, such as a textarea. */
   type?: InputType;
-  size?: InputSize;
   /** Content before the text, inside the frame. */
   start?: ReactNode;
   /** Content after the text, inside the frame. */
@@ -24,7 +21,7 @@ export interface InputProps extends Omit<ComponentProps<typeof BaseInput>, 'type
 }
 
 /** Frame, input, and start and end slots. Each public input sets `type` (or `render`) and its own defaults. */
-export function Input({ size = '1000', start, end, className, ref, ...props }: InputProps) {
+export function Input({ start, end, className, ref, ...props }: InputProps) {
   const input = useRef<HTMLInputElement | null>(null);
   const setRef: Ref<HTMLInputElement> = (el) => {
     input.current = el;
@@ -38,7 +35,7 @@ export function Input({ size = '1000', start, end, className, ref, ...props }: I
     input.current?.focus();
   };
   return (
-    <div className={className ? `hds-control hds-text-input ${className}` : 'hds-control hds-text-input'} data-size={size} onPointerDown={focusInput}>
+    <div className={className ? `hds-control hds-text-input ${className}` : 'hds-control hds-text-input'} onPointerDown={focusInput}>
       {start != null && <span className="hds-text-input__start">{start}</span>}
       <BaseInput {...props} ref={setRef} className="hds-control__input" />
       {end != null && <span className="hds-text-input__end">{end}</span>}

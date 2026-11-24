@@ -1,9 +1,7 @@
 // Spec: docs/component-specs/url-input/spec.md
 import { Icon } from './Icon.tsx';
-import { Input, type InputProps, type InputSize } from './Input.tsx';
+import { Input, type InputProps } from './Input.tsx';
 
-/** Control height: a `measure/size` step. */
-export type UrlInputSize = InputSize;
 export type UrlInputProps = Omit<InputProps, 'type' | 'start' | 'multiple'>;
 
 const hasScheme = /^[a-z][a-z\d+.-]*:/i;

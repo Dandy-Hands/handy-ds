@@ -1,24 +1,24 @@
 // Actions
-export { Button, type ButtonProps, type ButtonVariant, type ButtonSize, type ButtonWidth } from './components/Button.tsx';
+export { Button, type ButtonProps, type ButtonVariant, type ButtonWidth } from './components/Button.tsx';
 export { LinkButton, type LinkButtonProps } from './components/LinkButton.tsx';
-export { ToggleGroup, Toggle, type ToggleGroupProps, type ToggleProps, type ToggleVariant, type ToggleSize } from './components/Toggle.tsx';
+export { ToggleGroup, Toggle, type ToggleGroupProps, type ToggleProps, type ToggleVariant } from './components/Toggle.tsx';
 export { Toolbar } from './components/Toolbar.tsx';
 // Form controls
-export { TextInput, type TextInputProps, type TextInputSize } from './components/TextInput.tsx';
-export { PasswordInput, type PasswordInputProps, type PasswordInputSize } from './components/PasswordInput.tsx';
-export { SearchInput, type SearchInputProps, type SearchInputSize } from './components/SearchInput.tsx';
-export { EmailInput, type EmailInputProps, type EmailInputSize } from './components/EmailInput.tsx';
-export { PhoneInput, type PhoneInputProps, type PhoneInputSize, type PhoneInputCountry } from './components/PhoneInput.tsx';
-export { UrlInput, type UrlInputProps, type UrlInputSize } from './components/UrlInput.tsx';
-export { TextArea, type TextAreaProps, type TextAreaSize } from './components/TextArea.tsx';
-export { NumberInput, type NumberInputProps, type NumberInputSize } from './components/NumberInput.tsx';
-export { OtpInput, type OtpInputProps, type OtpInputSize } from './components/OtpInput.tsx';
+export { TextInput, type TextInputProps } from './components/TextInput.tsx';
+export { PasswordInput, type PasswordInputProps } from './components/PasswordInput.tsx';
+export { SearchInput, type SearchInputProps } from './components/SearchInput.tsx';
+export { EmailInput, type EmailInputProps } from './components/EmailInput.tsx';
+export { PhoneInput, type PhoneInputProps, type PhoneInputCountry } from './components/PhoneInput.tsx';
+export { UrlInput, type UrlInputProps } from './components/UrlInput.tsx';
+export { TextArea, type TextAreaProps } from './components/TextArea.tsx';
+export { NumberInput, type NumberInputProps } from './components/NumberInput.tsx';
+export { OtpInput, type OtpInputProps } from './components/OtpInput.tsx';
 export { Checkbox } from './components/Checkbox.tsx';
-export type { CheckboxProps, CheckboxGroupProps, CheckboxSize, CheckboxGroupOrientation } from './components/Checkbox.tsx';
+export type { CheckboxProps, CheckboxGroupProps, CheckboxGroupOrientation } from './components/Checkbox.tsx';
 export { Radio } from './components/Radio.tsx';
-export type { RadioProps, RadioGroupProps, RadioSize, RadioGroupOrientation } from './components/Radio.tsx';
-export { Switch, type SwitchProps, type SwitchSize } from './components/Switch.tsx';
-export { Slider, type SliderRootProps, type SliderControlProps, type SliderSize } from './components/Slider.tsx';
+export type { RadioProps, RadioGroupProps, RadioGroupOrientation } from './components/Radio.tsx';
+export { Switch, type SwitchProps } from './components/Switch.tsx';
+export { Slider, type SliderRootProps, type SliderControlProps } from './components/Slider.tsx';
 export { Select } from './components/Select.tsx';
 export { Combobox, Autocomplete } from './components/Combobox.tsx';
 // Form structure
@@ -36,8 +36,8 @@ export { PreviewCard, type PreviewCardProps } from './components/PreviewCard.tsx
 // Feedback
 export { Alert, type AlertProps, type Sentiment } from './components/Alert.tsx';
 export { ToastProvider, useToast, type ToastProviderProps, type ToastOptions, type ToastTone } from './components/Toast.tsx';
-export { Meter, type MeterRootProps, type MeterTone, type MeterSize } from './components/Meter.tsx';
-export { Progress, type ProgressRootProps, type ProgressSize } from './components/Progress.tsx';
+export { Meter, type MeterRootProps, type MeterTone } from './components/Meter.tsx';
+export { Progress, type ProgressRootProps } from './components/Progress.tsx';
 // Content
 export { Text, type TextProps, type TextSize, type TextTone, type TextVariant } from './components/Text.tsx';
 export { Icon, type IconProps, type IconTone, type IconSize } from './components/Icon.tsx';

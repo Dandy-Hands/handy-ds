@@ -1,10 +1,8 @@
 // Spec: docs/component-specs/phone-input/spec.md
 import { useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { Icon } from './Icon.tsx';
-import { Input, type InputProps, type InputSize } from './Input.tsx';
+import { Input, type InputProps } from './Input.tsx';
 
-/** Control height: a `measure/size` step. */
-export type PhoneInputSize = InputSize;
 /** Country that sets the mask. */
 export type PhoneInputCountry = 'US';
 export type PhoneInputProps = Omit<InputProps, 'type' | 'start' | 'multiple'> & {

@@ -1,4 +1,4 @@
-/* Icon. Tone reads Content/Feedback tokens, size reads measure/size. Glyph font is loaded by the client. */
+/* Icon. Tone reads Content/Feedback tokens, size (sm | md | lg) reads measure/size. Density does not change it. Glyph font is loaded by the client. */
 @layer hds.theme, hds.base, hds.components;
 
 @layer hds.components {
@@ -44,32 +44,14 @@
   .hds-icon[data-tone='success'] { color: var(--hds-sem-color-feedback-success-icon); }
   .hds-icon[data-tone='info'] { color: var(--hds-sem-color-feedback-info-icon); }
 
-  .hds-icon[data-size='400'] { inline-size: var(--hds-sem-measure-size-400); block-size: var(--hds-sem-measure-size-400); font-size: var(--hds-sem-measure-size-400); }
-  .hds-icon[data-size='500'] { inline-size: var(--hds-sem-measure-size-500); block-size: var(--hds-sem-measure-size-500); font-size: var(--hds-sem-measure-size-500); }
-  .hds-icon[data-size='600'] { inline-size: var(--hds-sem-measure-size-600); block-size: var(--hds-sem-measure-size-600); font-size: var(--hds-sem-measure-size-600); }
-  .hds-icon[data-size='800'] { inline-size: var(--hds-sem-measure-size-800); block-size: var(--hds-sem-measure-size-800); font-size: var(--hds-sem-measure-size-800); }
-  .hds-icon[data-size='1000'] { inline-size: var(--hds-sem-measure-size-1000); block-size: var(--hds-sem-measure-size-1000); font-size: var(--hds-sem-measure-size-1000); }
-  .hds-icon[data-size='1200'] { inline-size: var(--hds-sem-measure-size-1200); block-size: var(--hds-sem-measure-size-1200); font-size: var(--hds-sem-measure-size-1200); }
-  .hds-icon[data-size='1600'] { inline-size: var(--hds-sem-measure-size-1600); block-size: var(--hds-sem-measure-size-1600); font-size: var(--hds-sem-measure-size-1600); }
-  .hds-icon[data-size='2400'] { inline-size: var(--hds-sem-measure-size-2400); block-size: var(--hds-sem-measure-size-2400); font-size: var(--hds-sem-measure-size-2400); }
-  .hds-icon[data-size='3200'] { inline-size: var(--hds-sem-measure-size-3200); block-size: var(--hds-sem-measure-size-3200); font-size: var(--hds-sem-measure-size-3200); }
+  .hds-icon[data-size='sm'] { inline-size: var(--hds-sem-measure-size-500); block-size: var(--hds-sem-measure-size-500); font-size: var(--hds-sem-measure-size-500); }
+  .hds-icon[data-size='md'] { inline-size: var(--hds-sem-measure-size-600); block-size: var(--hds-sem-measure-size-600); font-size: var(--hds-sem-measure-size-600); }
+  .hds-icon[data-size='lg'] { inline-size: var(--hds-sem-measure-size-800); block-size: var(--hds-sem-measure-size-800); font-size: var(--hds-sem-measure-size-800); }
 
-  .hds-icon[data-glyph][data-size='400'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
-  .hds-icon[data-glyph][data-size='400'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
-  .hds-icon[data-glyph][data-size='500'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
-  .hds-icon[data-glyph][data-size='500'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
-  .hds-icon[data-glyph][data-size='600'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  .hds-icon[data-glyph][data-size='600'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  .hds-icon[data-glyph][data-size='800'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  .hds-icon[data-glyph][data-size='800'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  .hds-icon[data-glyph][data-size='1000'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 32; }
-  .hds-icon[data-glyph][data-size='1000'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 32; }
-  .hds-icon[data-glyph][data-size='1200'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 40; }
-  .hds-icon[data-glyph][data-size='1200'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 40; }
-  .hds-icon[data-glyph][data-size='1600'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
-  .hds-icon[data-glyph][data-size='1600'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
-  .hds-icon[data-glyph][data-size='2400'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
-  .hds-icon[data-glyph][data-size='2400'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
-  .hds-icon[data-glyph][data-size='3200'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
-  .hds-icon[data-glyph][data-size='3200'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
+  .hds-icon[data-glyph][data-size='sm'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+  .hds-icon[data-glyph][data-size='sm'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+  .hds-icon[data-glyph][data-size='md'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .hds-icon[data-glyph][data-size='md'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .hds-icon[data-glyph][data-size='lg'] { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .hds-icon[data-glyph][data-size='lg'][data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
 }

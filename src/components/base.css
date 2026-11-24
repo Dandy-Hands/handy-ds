@@ -19,7 +19,7 @@
     font-family: var(--hds-sem-typography-body-family);
     font-size: var(--hds-sem-typography-body-size-md);
     font-weight: var(--hds-sem-typography-body-weight);
-    line-height: var(--hds-sem-typography-body-leading);
+    line-height: var(--hds-sem-typography-body-leading-md);
     letter-spacing: var(--hds-sem-typography-body-tracking);
   }
 

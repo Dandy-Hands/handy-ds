@@ -15,15 +15,11 @@
     background: var(--hds-sem-color-surface-sunken-bg);
   }
 
-  .hds-avatar[data-size='800'] {
+  .hds-avatar[data-size='sm'] {
     --_size: var(--hds-sem-measure-size-800);
     --_font-size: var(--hds-sem-typography-label-size-sm);
   }
-  .hds-avatar[data-size='1200'] {
-    --_size: var(--hds-sem-measure-size-1200);
-    --_font-size: var(--hds-sem-typography-label-size-lg);
-  }
-  .hds-avatar[data-size='1600'] {
+  .hds-avatar[data-size='lg'] {
     --_size: var(--hds-sem-measure-size-1600);
     --_font-size: var(--hds-sem-typography-label-size-lg);
   }
@@ -39,7 +35,7 @@
     font-family: var(--hds-sem-typography-label-family);
     font-size: var(--_font-size);
     font-weight: var(--hds-sem-typography-label-weight);
-    line-height: var(--hds-sem-typography-label-leading);
+    line-height: var(--hds-sem-typography-label-leading-md);
     letter-spacing: var(--hds-sem-typography-label-tracking);
     user-select: none;
   }

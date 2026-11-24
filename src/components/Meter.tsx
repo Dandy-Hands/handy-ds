@@ -6,8 +6,6 @@ import './Meter.css';
 
 /** Feedback fill tone: color/feedback/{tone}/icon. */
 export type MeterTone = 'info' | 'success' | 'warning' | 'danger';
-/** Track height: measure/size/{size}. */
-export type MeterSize = '200' | '300' | '400';
 
 /** Minimal by spec: no className, render, style, ref, or native props on any part. */
 export interface MeterRootProps {
@@ -19,12 +17,11 @@ export interface MeterRootProps {
   'aria-valuetext'?: string;
   getAriaValueText?: (formattedValue: string, value: number) => string;
   tone?: MeterTone;
-  size?: MeterSize;
   children?: ReactNode;
 }
 
-function MeterRoot({ tone = 'info', size = '300', ...props }: MeterRootProps) {
-  return <BaseMeter.Root {...props} data-tone={tone} data-size={size} className="hds-meter" />;
+function MeterRoot({ tone = 'info', ...props }: MeterRootProps) {
+  return <BaseMeter.Root {...props} data-tone={tone} className="hds-meter" />;
 }
 
 function MeterLabel({ children }: { children?: ReactNode }) {

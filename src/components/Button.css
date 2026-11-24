@@ -1,7 +1,7 @@
-/* Size comes from `data-size` (a measure/size step). No data-size = 1000. */
+/* Height: measure/control/1000. data-density on the button or an ancestor moves it one step. */
 @layer hds.components {
   .hds-button {
-    --_height: var(--hds-sem-measure-size-1000);
+    --_height: var(--hds-sem-measure-control-1000);
     --_gap: var(--hds-sem-measure-space-200);
     --_padding-x: var(--hds-sem-measure-space-400);
     --_font-size: var(--hds-sem-typography-label-size-md);
@@ -17,19 +17,6 @@
     border-radius: var(--hds-sem-radius-control);
     font-size: var(--_font-size);
     white-space: nowrap;
-  }
-
-  .hds-button[data-size='800'] {
-    --_height: var(--hds-sem-measure-size-800);
-    --_gap: var(--hds-sem-measure-space-100);
-    --_padding-x: var(--hds-sem-measure-space-300);
-    --_font-size: var(--hds-sem-typography-label-size-sm);
-  }
-
-  .hds-button[data-size='1200'] {
-    --_height: var(--hds-sem-measure-size-1200);
-    --_padding-x: var(--hds-sem-measure-space-600);
-    --_font-size: var(--hds-sem-typography-label-size-lg);
   }
 
   .hds-button[data-width='full'] {

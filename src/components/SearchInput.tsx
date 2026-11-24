@@ -1,11 +1,9 @@
 // Spec: docs/component-specs/search-input/spec.md
 import { useRef, useState, type Ref } from 'react';
 import { Icon } from './Icon.tsx';
-import { Input, type InputProps, type InputSize } from './Input.tsx';
+import { Input, type InputProps } from './Input.tsx';
 import './SearchInput.css';
 
-/** Control height: a `measure/size` step. */
-export type SearchInputSize = InputSize;
 export type SearchInputProps = Omit<InputProps, 'type' | 'start' | 'end'>;
 type KeyDownEvent = Parameters<NonNullable<SearchInputProps['onKeyDown']>>[0];
 

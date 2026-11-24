@@ -4,13 +4,9 @@ import { createContext, useContext, type ComponentProps, type ReactNode } from '
 import './base.css';
 import './Slider.css';
 
-/** Track height: measure/size/{size}. The thumb is two steps larger. */
-export type SliderSize = '200' | '300' | '400';
 
 export interface SliderRootProps
-  extends Omit<ComponentProps<typeof BaseSlider.Root>, 'className' | 'style' | 'thumbAlignment'> {
-  size?: SliderSize;
-}
+  extends Omit<ComponentProps<typeof BaseSlider.Root>, 'className' | 'style' | 'thumbAlignment'> {}
 
 export interface SliderControlProps {
   getAriaLabel?: (index: number) => string;
@@ -20,12 +16,12 @@ export interface SliderControlProps {
 /** Number of thumbs. The Root sets it from `value ?? defaultValue`. */
 const ThumbCount = createContext(1);
 
-function SliderRoot({ size = '300', ...props }: SliderRootProps) {
+function SliderRoot(props: SliderRootProps) {
   const initial = props.value ?? props.defaultValue;
   const count = Array.isArray(initial) ? initial.length : 1;
   return (
     <ThumbCount.Provider value={count}>
-      <BaseSlider.Root thumbAlignment="edge" data-size={size} {...props} className="hds-slider" />
+      <BaseSlider.Root thumbAlignment="edge" {...props} className="hds-slider" />
     </ThumbCount.Provider>
   );
 }

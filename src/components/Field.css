@@ -21,7 +21,7 @@
     font-family: var(--hds-sem-typography-label-family);
     font-size: var(--hds-sem-typography-label-size-md);
     font-weight: var(--hds-sem-typography-label-weight);
-    line-height: var(--hds-sem-typography-label-leading);
+    line-height: var(--hds-sem-typography-label-leading-md);
   }
 
   .hds-field {
@@ -43,7 +43,7 @@
     font-family: var(--hds-sem-typography-label-family);
     font-size: var(--hds-sem-typography-label-size-md);
     font-weight: var(--hds-sem-typography-label-weight);
-    line-height: var(--hds-sem-typography-label-leading);
+    line-height: var(--hds-sem-typography-label-leading-md);
     letter-spacing: var(--hds-sem-typography-label-tracking);
   }
 
@@ -53,7 +53,7 @@
     font-family: var(--hds-sem-typography-caption-family);
     font-size: var(--hds-sem-typography-caption-size-md);
     font-weight: var(--hds-sem-typography-caption-weight);
-    line-height: var(--hds-sem-typography-caption-leading);
+    line-height: var(--hds-sem-typography-caption-leading-md);
     letter-spacing: var(--hds-sem-typography-caption-tracking);
   }
 

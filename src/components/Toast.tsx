@@ -44,10 +44,10 @@ function ToastArea() {
           return (
             <BaseToast.Root key={t.id} toast={t} className="hds-surface hds-toast" data-elevation="floating" data-mode="dark" data-tone={tone}>
               <BaseToast.Content className="hds-toast__content">
-                <Icon tone={tone} size="500">{GLYPH[tone]}</Icon>
+                <Icon tone={tone} size="sm">{GLYPH[tone]}</Icon>
                 <BaseToast.Title className="hds-toast__title" />
-                {t.actionProps && <BaseToast.Action render={<Button variant="secondary" size="800" />} />}
-                <BaseToast.Close render={<Button variant="tertiary" size="800" aria-label="Close" data-close="" />}>
+                {t.actionProps && <BaseToast.Action render={<Button variant="secondary" data-density="compact" />} />}
+                <BaseToast.Close render={<Button variant="tertiary" data-density="compact" aria-label="Close" data-close="" />}>
                   <XIcon />
                 </BaseToast.Close>
               </BaseToast.Content>

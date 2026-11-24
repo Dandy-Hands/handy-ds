@@ -9,23 +9,20 @@ import './Toggle.css';
 
 /** Look of a pressed `Toggle`. An idle button uses the next weaker look. */
 export type ToggleVariant = 'primary' | 'secondary';
-/** Button height: a `measure/size` step. */
-export type ToggleSize = '800' | '1000' | '1200';
 
 const idleVariant = { primary: 'secondary', secondary: 'tertiary' } as const;
 
-const ToggleContext = createContext<{ variant: ToggleVariant; size: ToggleSize } | null>(null);
+const ToggleContext = createContext<{ variant: ToggleVariant } | null>(null);
 
 export interface ToggleGroupProps extends Omit<ComponentProps<typeof BaseToggleGroup>, 'className' | 'style' | 'loopFocus'> {
   variant?: ToggleVariant;
-  size?: ToggleSize;
 }
 
 /** Group of toggles in a filled track: single or `multiple` selection. */
-export function ToggleGroup({ variant = 'secondary', size = '1000', ...props }: ToggleGroupProps) {
+export function ToggleGroup({ variant = 'secondary', ...props }: ToggleGroupProps) {
   return (
-    <ToggleContext.Provider value={{ variant, size }}>
-      <BaseToggleGroup data-variant={variant} data-size={size} {...props} className="hds-toggle-group" />
+    <ToggleContext.Provider value={{ variant }}>
+      <BaseToggleGroup data-variant={variant} {...props} className="hds-toggle-group" />
     </ToggleContext.Provider>
   );
 }
@@ -39,7 +36,6 @@ export function Toggle({ render, ...props }: ToggleProps) {
   if (!ctx) throw new Error('Toggle must sit inside a ToggleGroup.');
   return (
     <BaseToggle
-      data-size={ctx.size}
       {...props}
       className="hds-button hds-action hds-toggle"
       render={(p, state) => {

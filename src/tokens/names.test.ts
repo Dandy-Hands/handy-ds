@@ -28,7 +28,7 @@ test('every spec example name is valid', () => {
     'hds/prim/color/hue-3/600',
     'hds/prim/color/danger/600',
     'hds/prim/color/neutral/50',
-    'hds/prim/dimension/025',
+    'hds/prim/dimension/050',
     'hds/prim/radius/round',
     'hds/prim/shadow/raised/umbra/blur',
     'hds/prim/typography/scale/3',

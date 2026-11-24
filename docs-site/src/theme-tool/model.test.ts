@@ -19,19 +19,19 @@ test('withPickPart collapses a pick with no dark part', () => {
 
 test('history: a slider drag is one undo step; undo and redo round-trip', () => {
   let h: History = { past: [], present: {}, future: [] };
-  h = reduce(h, { type: 'set', path: ['density'], value: 1.1, at: 0 });
-  h = reduce(h, { type: 'set', path: ['density'], value: 1.2, at: 100 });
+  h = reduce(h, { type: 'set', path: ['density'], value: 'compact', at: 0 });
+  h = reduce(h, { type: 'set', path: ['density'], value: 'comfortable', at: 100 });
   assert.equal(h.past.length, 1);
   h = reduce(h, { type: 'undo' });
   assert.deepEqual(h.present, {});
   h = reduce(h, { type: 'redo' });
-  assert.deepEqual(h.present, { density: 1.2 });
+  assert.deepEqual(h.present, { density: 'comfortable' });
 });
 
 test('configText is an ES module whose default export round-trips', async () => {
-  const text = configText({ density: 1.2 }, 'Acme', '1.0.0');
+  const text = configText({ density: 'comfortable' }, 'Acme', '1.0.0');
   const mod = await import(`data:text/javascript,${encodeURIComponent(text)}`);
-  assert.deepEqual(mod.default, { meta: { client: 'Acme', version: '1.0.0' }, density: 1.2 });
+  assert.deepEqual(mod.default, { meta: { client: 'Acme', version: '1.0.0' }, density: 'comfortable' });
 });
 
 test('pairFailure blocks a text color that fails on its background', () => {

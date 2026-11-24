@@ -33,7 +33,7 @@ export function Dialog({ open, onOpenChange, title, width = '9600', actions, dis
           <BaseDialog.Popup className="hds-surface hds-popup hds-modal hds-dialog" data-elevation="modal" data-width={width}>
             <div className="hds-modal__header">
               <BaseDialog.Title className="hds-modal__title">{title}</BaseDialog.Title>
-              <BaseDialog.Close render={<Button variant="tertiary" size="800" aria-label="Close" data-close="" />}>
+              <BaseDialog.Close render={<Button variant="tertiary" data-density="compact" aria-label="Close" data-close="" />}>
                 <XIcon />
               </BaseDialog.Close>
             </div>
@@ -78,8 +78,8 @@ export function AlertDialog({
             <BaseAlertDialog.Title className="hds-modal__title">{title}</BaseAlertDialog.Title>
             <BaseAlertDialog.Description className="hds-alert-dialog__description">{description}</BaseAlertDialog.Description>
             <div className="hds-modal__actions">
-              <BaseAlertDialog.Close ref={cancelRef} render={<Button variant="secondary" size="1000" />}>{cancel}</BaseAlertDialog.Close>
-              <Button variant={variant} size="1000" onClick={() => onConfirm()}>{confirm}</Button>
+              <BaseAlertDialog.Close ref={cancelRef} render={<Button variant="secondary" />}>{cancel}</BaseAlertDialog.Close>
+              <Button variant={variant} onClick={() => onConfirm()}>{confirm}</Button>
             </div>
           </BaseAlertDialog.Popup>
         </BaseAlertDialog.Viewport>

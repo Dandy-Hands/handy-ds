@@ -45,7 +45,7 @@ export function Popover({
           >
             <div className="hds-popover__header">
               <BasePopover.Title className="hds-popover__title">{title}</BasePopover.Title>
-              <BasePopover.Close render={<Button variant="tertiary" size="800" aria-label="Close" data-close="" />}>
+              <BasePopover.Close render={<Button variant="tertiary" data-density="compact" aria-label="Close" data-close="" />}>
                 <XIcon />
               </BasePopover.Close>
             </div>

@@ -5,8 +5,8 @@ import './Icon.css';
 /** Content tones plus Feedback tones. Unset inherits the surrounding text color. */
 export type IconTone = 'strong' | 'default' | 'muted' | 'accent' | 'danger' | 'warning' | 'success' | 'info';
 
-/** measure/size steps. Unset uses the surrounding font size. */
-export type IconSize = '400' | '500' | '600' | '800' | '1000' | '1200' | '1600' | '2400' | '3200';
+/** Like Text sizes: sm = measure/size/500, md = 600, lg = 800. Unset uses the surrounding font size. */
+export type IconSize = 'sm' | 'md' | 'lg';
 
 export interface IconProps extends Omit<ComponentProps<'span'>, 'style' | 'children'> {
   tone?: IconTone;

@@ -45,7 +45,7 @@ export function Drawer({
             {side === 'bottom' && <div className="hds-drawer__grab" aria-hidden="true" />}
             <div className="hds-modal__header">
               <BaseDrawer.Title className="hds-modal__title">{title}</BaseDrawer.Title>
-              <BaseDrawer.Close render={<Button variant="tertiary" size="800" aria-label="Close" data-close="" />}>
+              <BaseDrawer.Close render={<Button variant="tertiary" data-density="compact" aria-label="Close" data-close="" />}>
                 <XIcon />
               </BaseDrawer.Close>
             </div>

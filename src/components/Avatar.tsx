@@ -4,8 +4,8 @@ import type { ReactElement, ReactNode } from 'react';
 import './base.css';
 import './Avatar.css';
 
-/** Width and height: measure/size/{size}. */
-export type AvatarSize = '800' | '1000' | '1200' | '1600';
+/** Width and height, like Text sizes: sm = measure/size/800, md = 1000, lg = 1600. Density does not change it. */
+export type AvatarSize = 'sm' | 'md' | 'lg';
 
 /** Minimal by spec, as Meter: no className, style, ref, or other native props on any part. */
 export interface AvatarRootProps {
@@ -31,7 +31,7 @@ export interface AvatarFallbackProps {
   children?: ReactNode;
 }
 
-function AvatarRoot({ size = '1000', children }: AvatarRootProps) {
+function AvatarRoot({ size = 'md', children }: AvatarRootProps) {
   return <BaseAvatar.Root data-size={size} className="hds-avatar">{children}</BaseAvatar.Root>;
 }
 

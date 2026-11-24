@@ -1,8 +1,8 @@
-/* Slider (spec 2026-10-15). Track height = size step; the thumb is two steps larger. Colors match Checkbox. */
+/* Slider (spec 2026-10-15). Track height measure/control/300; the thumb is two steps larger. Density moves both. Colors match Checkbox. */
 @layer hds.components {
   .hds-slider {
-    --_track: var(--hds-sem-measure-size-300);
-    --_thumb: var(--hds-sem-measure-size-500);
+    --_track: var(--hds-sem-measure-control-300);
+    --_thumb: var(--hds-sem-measure-control-500);
     --_fill: var(--hds-sem-color-field-checked-bg);
     --_track-bg: var(--hds-sem-color-surface-sunken-bg);
     display: grid;
@@ -10,9 +10,6 @@
     align-items: baseline;
     gap: var(--hds-sem-measure-space-100) var(--hds-sem-measure-space-200);
   }
-
-  .hds-slider[data-size='200'] { --_track: var(--hds-sem-measure-size-200); --_thumb: var(--hds-sem-measure-size-400); }
-  .hds-slider[data-size='400'] { --_track: var(--hds-sem-measure-size-400); --_thumb: var(--hds-sem-measure-size-600); }
 
   /* A vertical slider fills the height of its parent: label and value above, control below. */
   .hds-slider[data-orientation='vertical'] {
@@ -34,7 +31,7 @@
     font-family: var(--hds-sem-typography-label-family);
     font-size: var(--hds-sem-typography-label-size-md);
     font-weight: var(--hds-sem-typography-label-weight);
-    line-height: var(--hds-sem-typography-label-leading);
+    line-height: var(--hds-sem-typography-label-leading-md);
     letter-spacing: var(--hds-sem-typography-label-tracking);
   }
 
@@ -44,7 +41,7 @@
     font-family: var(--hds-sem-typography-caption-family);
     font-size: var(--hds-sem-typography-caption-size-md);
     font-weight: var(--hds-sem-typography-caption-weight);
-    line-height: var(--hds-sem-typography-caption-leading);
+    line-height: var(--hds-sem-typography-caption-leading-md);
     letter-spacing: var(--hds-sem-typography-caption-tracking);
     font-variant-numeric: tabular-nums;
   }

@@ -5,16 +5,16 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_min)), 1fr));
   }
   /* Breakpoints repeat src/tokens/primitives.ts `breakpoints`: custom properties do not work in @media. */
-  @media (min-width: 640px) { /* sm */
+  @media (min-width: 40em) { /* sm */
     .hds-tiles { gap: var(--_gap-sm); }
   }
-  @media (min-width: 768px) { /* md */
+  @media (min-width: 48em) { /* md */
     .hds-tiles { gap: var(--_gap-md); }
   }
-  @media (min-width: 1024px) { /* lg */
+  @media (min-width: 64em) { /* lg */
     .hds-tiles { gap: var(--_gap-lg); }
   }
-  @media (min-width: 1280px) { /* xl */
+  @media (min-width: 80em) { /* xl */
     .hds-tiles { gap: var(--_gap-xl); }
   }
 }

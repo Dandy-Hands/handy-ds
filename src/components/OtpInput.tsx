@@ -6,20 +6,16 @@ import './base.css';
 import './control.css';
 import './OtpInput.css';
 
-/** Box height: a `measure/size` step. Each box is a square. */
-export type OtpInputSize = '800' | '1000' | '1200';
-
 export interface OtpInputProps
   extends Omit<BaseOTPField.Root.Props, 'render' | 'style' | 'className' | 'length' | 'normalizeValue' | 'inputMode' | 'autoSubmit' | 'children'> {
   /** Boxes per group; the sum is the code length. A separator sits between groups. */
   groups?: number[];
-  size?: OtpInputSize;
   /** Class for the outer row. */
   className?: string;
 }
 
 /** Row of single-character boxes for a one-time code, themed by `hds/sem/color/field/*`. */
-export function OtpInput({ groups = [6], size = '1000', className, ...props }: OtpInputProps) {
+export function OtpInput({ groups = [6], className, ...props }: OtpInputProps) {
   if (process.env.NODE_ENV !== 'production' && groups.some((n) => !Number.isInteger(n) || n < 1)) {
     console.warn('<OtpInput> `groups` takes positive whole numbers.');
   }
@@ -30,7 +26,6 @@ export function OtpInput({ groups = [6], size = '1000', className, ...props }: O
       {...props}
       length={length}
       className={className ? `hds-otp-input ${className}` : 'hds-otp-input'}
-      data-size={size}
     >
       {groups.map((count, group) => (
         <Fragment key={group}>
@@ -42,7 +37,6 @@ export function OtpInput({ groups = [6], size = '1000', className, ...props }: O
               <BaseOTPField.Input
                 key={i}
                 className="hds-control hds-otp-input__slot"
-                data-size={size}
                 aria-label={i === 0 ? undefined : `Character ${i + 1} of ${length}`}
               />
             );

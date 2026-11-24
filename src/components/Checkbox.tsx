@@ -7,8 +7,6 @@ import './base.css';
 import './Icon.css';
 import './Checkbox.css';
 
-/** Box width and height: a `measure/size` step. */
-export type CheckboxSize = '500' | '600' | '800';
 export type CheckboxGroupOrientation = 'horizontal' | 'vertical';
 
 export interface CheckboxProps
@@ -16,7 +14,6 @@ export interface CheckboxProps
     ComponentProps<typeof BaseCheckbox.Root>,
     'className' | 'style' | 'children' | 'parent' | 'uncheckedValue' | 'inputRef' | 'nativeButton'
   > {
-  size?: CheckboxSize;
 }
 
 export interface CheckboxGroupProps extends Omit<ComponentProps<typeof BaseCheckboxGroup>, 'className' | 'style' | 'allValues'> {
@@ -24,12 +21,12 @@ export interface CheckboxGroupProps extends Omit<ComponentProps<typeof BaseCheck
 }
 
 /** Field category, `checked` state. One Material Symbols icon per state. Label it with Field.Label or a wrapping <label>. */
-function CheckboxBox({ size = '500', ...props }: CheckboxProps) {
+function CheckboxBox(props: CheckboxProps) {
   return (
-    <BaseCheckbox.Root data-size={size} {...props} className="hds-checkbox">
-      <Icon size={size} className="hds-checkbox__blank">check_box_outline_blank</Icon>
-      <Icon size={size} fill className="hds-checkbox__checked">check_box</Icon>
-      <Icon size={size} fill className="hds-checkbox__mixed">indeterminate_check_box</Icon>
+    <BaseCheckbox.Root {...props} className="hds-checkbox">
+      <Icon className="hds-checkbox__blank">check_box_outline_blank</Icon>
+      <Icon fill className="hds-checkbox__checked">check_box</Icon>
+      <Icon fill className="hds-checkbox__mixed">indeterminate_check_box</Icon>
     </BaseCheckbox.Root>
   );
 }

@@ -6,12 +6,12 @@ import './base.css';
 import './control.css';
 import './Field.css';
 
-/** Label, control, description and error for one form value. Size a control with `data-size` (`800`, `1000`, `1200`). */
+/** Label, control, description and error for one form value. Set `data-density` on the field or an ancestor to make the control smaller or larger. */
 export const Field = {
   ...BaseField,
   Root: part(BaseField.Root, 'hds-field'),
   Label: part(BaseField.Label, 'hds-field__label'),
-  Control: part(BaseField.Control, 'hds-control', { 'data-size': '1000' }),
+  Control: part(BaseField.Control, 'hds-control'),
   Description: part(BaseField.Description, 'hds-field__description'),
   Error: part(BaseField.Error, 'hds-field__error'),
   Item: part(BaseField.Item, 'hds-field__item'),

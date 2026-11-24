@@ -8,9 +8,6 @@ import './control.css';
 import './TextInput.css';
 import './NumberInput.css';
 
-/** Control height: a `measure/size` step. */
-export type NumberInputSize = '800' | '1000' | '1200';
-
 // Props that belong to `Root`. Every other prop goes to the `<input>`.
 const ROOT_KEYS = [
   'value', 'defaultValue', 'onValueChange', 'onValueCommitted',
@@ -22,7 +19,6 @@ type RootProps = Pick<BaseNumberField.Root.Props, (typeof ROOT_KEYS)[number]>;
 type InputAttributes = Omit<ComponentProps<typeof BaseNumberField.Input>, keyof RootProps | 'type' | 'size' | 'style' | 'className' | 'render' | 'children'>;
 
 export interface NumberInputProps extends RootProps, InputAttributes {
-  size?: NumberInputSize;
   /** Shows the − button at the start edge and the + button at the end edge. */
   steppers?: boolean;
   /** Content before the number, inside the frame. */
@@ -42,7 +38,7 @@ const focusInput = (e: PointerEvent<HTMLDivElement>) => {
 };
 
 /** Single-line number field, themed by `hds/sem/color/field/*`. Arrow keys step the value; `steppers` adds buttons. */
-export function NumberInput({ size = '1000', steppers = false, start, end, className, ...props }: NumberInputProps) {
+export function NumberInput({ steppers = false, start, end, className, ...props }: NumberInputProps) {
   const root: Record<string, unknown> = {};
   const input: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(props)) {
@@ -52,7 +48,6 @@ export function NumberInput({ size = '1000', steppers = false, start, end, class
     <BaseNumberField.Root {...root} className="hds-number-input">
       <BaseNumberField.Group
         className={className ? `hds-control hds-text-input ${className}` : 'hds-control hds-text-input'}
-        data-size={size}
         data-steppers={steppers ? '' : undefined}
         onPointerDown={focusInput}
       >
