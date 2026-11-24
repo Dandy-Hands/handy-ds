@@ -1,5 +1,7 @@
 # Internal Spec: Toolbar
 
+> **Update 2026-11-23 (dimension grid plan).** Inner controls no longer take `size="800"`. The component sets `data-density="compact"` on them. Line heights read `typography/{role}/leading/{size}`. Rules: `docs/api-conventions.md` section 5.3.
+
 - Status: docs-built
 - Date: 2026-09-23
 - Interview: `interview-guide-2026-09-23.md`

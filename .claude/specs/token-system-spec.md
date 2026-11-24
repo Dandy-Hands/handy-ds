@@ -96,8 +96,8 @@ The complete driver list. Section 4 defines how the palette drivers build primit
 | `typography.ratio` | number | 1.25 |
 | `typography.styles.{role}.{family\|weight\|leading\|tracking}` | a typography pick (7.7) | section 7.7 |
 | `typography.styles.{role}.size.{sm\|md\|lg}` | a type scale step, 1–9 | `md` per section 7.7; `sm` and `lg` one step down and up |
-| `density` | number, multiplies the grid | 1 |
-| `layout.contentWidth` | number, px. The maximum width of page content | 1152 |
+| `density` | `compact`, `default`, or `comfortable`. The page default. Moves every space and control token one dimension step (7.5) | `default` |
+| `layout.contentWidth` | number, px, emitted in rem. The maximum width of page content | 1152 |
 | `layout.contentWidthNarrow` | number, px. The maximum width for reading text. Not wider than `contentWidth` | 768 |
 | `radius.control`, `.container`, `.indicator`, `.round` | a radius step | `200`, `300`, `100`, `round` *tunable* |
 | `border.control`, `.container`, `.divider`, `.focus` | a border step | `025`, `025`, `025`, `050` *tunable* |
@@ -195,19 +195,30 @@ Role aliases point at slot values: `--hds-prim-color-danger-600: var(--hds-prim-
 ### 4.2 Dimension
 
 ```
-hds/prim/dimension/{step}  =  step ÷ 100 × 4px × density
+hds/prim/dimension/{step}  =  step ÷ 100 × 4px, in rem (÷ 16)
 ```
 
-Steps *tunable*: `025, 050, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1600, 2400, 3200, 6400, 8000, 9600, 12800`. Examples at density 1: `025` = 1px, `100` = 4px, `400` = 16px, `8000` = 320px. The steps `6400` to `12800` (256 to 512px) are component widths (7.5).
+Steps *tunable*: `050, 100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1600, 2400, 3200`. Examples: `100` = 0.25rem (4px), `400` = 1rem (16px), `1000` = 2.5rem (40px). Density does not change the primitives. It changes which primitive a semantic token points at (7.5).
+
+**Units (decided 2026-11-23).** The unit follows the input that the value must follow:
+
+| Unit | Primitives | Reason |
+|---|---|---|
+| rem | dimension, width, radius steps, type scale, line heights | They follow the user's default font size. |
+| px | border (stroke), shadow, `radius/round` | Hairlines and decoration stay whole pixels. |
+| em | tracking, breakpoints in `@media` | Tracking follows the element font size. In `@media`, em is the usual convention. |
+
+Breakpoints: `sm` 40em, `md` 48em, `lg` 64em, `xl` 80em (640, 768, 1024, 1280px at the 16px default).
 
 ### 4.2.1 Page width
 
 ```
-hds/prim/width/content          =  layout.contentWidth (px)
-hds/prim/width/content-narrow   =  layout.contentWidthNarrow (px)
+hds/prim/width/{6400|8000|9600|12800}   =  step ÷ 100 × 4px, in rem (16 to 32rem)
+hds/prim/width/content          =  layout.contentWidth ÷ 16, in rem
+hds/prim/width/content-narrow   =  layout.contentWidthNarrow ÷ 16, in rem
 ```
 
-Page widths are drivers, so a client sets them. Density does not scale them: a page width must not change when the spacing grid changes (decided 2026-10-20).
+The `width` group holds component widths and page widths. Page widths are drivers, so a client sets them. A large user font size makes a width larger, so each line keeps the same number of words. Density does not change widths: a page width must not change when the spacing grid changes (decided 2026-10-20).
 
 ### 4.3 Radius
 
@@ -215,7 +226,7 @@ Page widths are drivers, so a client sets them. Density does not scale them: a p
 hds/prim/radius/{none|050|100|200|300|400|600|round}
 ```
 
-Fixed values *tunable*: 0, 2, 4, 8, 12, 16, 24px, 9999px. Density does not change them.
+Fixed values *tunable*: 0, 2, 4, 8, 12, 16, 24px, emitted in rem; `round` is 9999px. Density does not change them.
 
 ### 4.4 Border
 
@@ -223,7 +234,7 @@ Fixed values *tunable*: 0, 2, 4, 8, 12, 16, 24px, 9999px. Density does not chang
 hds/prim/border/{none|025|050|100}
 ```
 
-Fixed values: 0, 1, 2, 4px. Density does not change them. Solid only; there is no border-style token.
+Fixed values: 0, 1, 2, 4px, in px. This is the stroke group. Density does not change them. Solid only; there is no border-style token.
 
 ### 4.5 Shadow
 
@@ -253,7 +264,7 @@ hds/prim/typography/leading/{tight|snug|normal|relaxed}        1.1, 1.25, 1.5, 1
 hds/prim/typography/tracking/{tight|normal|wide}               −0.02em, 0, 0.02em
 ```
 
-The families come from the family drivers. Weight, leading, and tracking are fixed *tunable*.
+The families come from the family drivers. Weight, leading, and tracking are fixed *tunable*. The leading ratios are inputs: the build turns each one into a line height on the grid (7.7).
 
 Breakpoints are build-time values, not tokens, because CSS custom properties do not work inside `@media`.
 
@@ -485,7 +496,8 @@ All *tunable*:
 
 ```
 hds/sem/measure/space/{step}     padding, gaps, layout spacing
-hds/sem/measure/size/{step}      heights, icon and control sizes
+hds/sem/measure/control/{step}   control heights and control parts (box, track, thumb). Density moves it
+hds/sem/measure/size/{step}      fixed sizes: icons, avatars, indicators. Density does not move it
 hds/sem/measure/width/{step}     component widths: minimum tile and column width, Aside width
 hds/sem/measure/width/content    maximum width of page content (Section)
 hds/sem/measure/width/content-narrow   maximum width for reading text (Section)
@@ -493,11 +505,14 @@ hds/sem/radius/{role}
 hds/sem/border/{role}
 ```
 
-**Measure.** Each token points at the dimension primitive with the same step. Names are grid steps. Each group exposes a subset *tunable*:
+**Measure.** Names are grid steps. At `default` density, each token points at the primitive with the same step. Each group exposes a subset *tunable*:
 
 - `space`: `050, 100, 200, 300, 400, 600, 800, 1000, 1200, 1600, 2400`.
+- `control`: `200, 300, 400, 500, 600, 800, 1000, 1200`.
 - `size`: `200, 300, 400, 500, 600, 800, 1000, 1200, 1600, 2400, 3200`.
-- `width`: `6400, 8000, 9600, 12800`, 256 to 512px at density 1 (point at the dimension primitive with the same step), and the two named page widths `content` and `content-narrow` (point at the width primitives, driven by `layout.contentWidth` and `layout.contentWidthNarrow`). `size` stops at 128px, too small for a width.
+- `width`: `6400, 8000, 9600, 12800` (16 to 32rem) and the two named page widths `content` and `content-narrow`. Each points at the width primitive of the same name. `size` stops at 128px, too small for a width.
+
+**Density (decided 2026-11-23).** `compact`, `default`, `comfortable`. `compact` points every `space` and `control` token at the next lower dimension step; `comfortable` at the next higher step. The ends of the scale clamp. The `density` driver sets the `:root` values. The theme also emits one `[data-density="{name}"]` rule for each density, which re-declares the `space` and `control` tokens on that element, so the value applies to its subtree. Density does not change `size`, `width`, type, radius, or stroke. Controls have no size prop: a control reads `measure/control`, and density sets its height. The size scale has no minimum. The hit area of an interactive element is 24px or more (WCAG 2.5.8); the component CSS adds it where the visible box is smaller.
 
 Form gaps, field gaps, and table cell padding read `space` steps.
 
@@ -532,14 +547,16 @@ Each token is one composite `box-shadow` value with three layers (4.5). The elev
 ### 7.7 Typography
 
 ```
-hds/sem/typography/{role}/{family|weight|leading|tracking}
+hds/sem/typography/{role}/{family|weight|tracking}
 hds/sem/typography/{role}/size/{sm|md|lg}
+hds/sem/typography/{role}/leading/{sm|md|lg}
 ```
 
 - Roles: `display`, `headline`, `body`, `label`, `caption`.
-- Sizes: `sm`, `md`, `lg`. Only the font size changes by size step. Family, weight, leading, and tracking belong to the role.
-- Leading is unitless and tracking is in `em`, so both follow the font size of each step.
-- 5 roles × 4 role properties + 5 roles × 3 sizes = 35 tokens.
+- Sizes: `sm`, `md`, `lg`. The font size and the line height change by size step. Family, weight, tracking, and the leading pick belong to the role.
+- Line height (decided 2026-11-23): a rem length on the 4px grid, one for each size. Value = `round(font px × leading ÷ 4) × 4`. If the result is less than 1.1 × the font size, the build rounds up to the next grid step. Thus N lines of text are N × the line height, and a container with padding on the grid is on the grid. Density does not change the grid.
+- Tracking is in `em`, so it follows the font size of each step.
+- 5 roles × 3 role properties + 5 roles × 3 sizes × 2 = 45 tokens.
 - Each token is a pick with a default. The family pick is `heading`, `body`, or `mono`. Each size pick is a scale step. Weight, leading, and tracking picks are steps on their scales.
 
 Default picks *tunable*. The `sm` and `lg` sizes default to one scale step below and above `md`.
@@ -578,13 +595,13 @@ The roles `control` and `container` match the radius and border roles. A compone
 | Type | Tokens |
 |---|---|
 | color | 153 |
-| measure | 28 |
+| measure | 36 |
 | radius | 4 |
 | border | 4 |
 | elevation | 3 |
-| typography | 35 |
+| typography | 45 |
 | motion | 7 |
-| **total** | **234** |
+| **total** | **252** |
 
 ---
 

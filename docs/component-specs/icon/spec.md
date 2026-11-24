@@ -1,5 +1,7 @@
 # Internal Spec: Icon
 
+> **Update 2026-11-23 (dimension grid plan).** `size` takes `sm`, `md`, or `lg`, the same names as Text. `sm` = `measure/size/500`, `md` = `600`, `lg` = `800`. Density does not change it. Rules: `docs/api-conventions.md` sections 5.3 and 6.
+
 Status:
 - spec: reviewed
 - code: built

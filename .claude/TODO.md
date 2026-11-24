@@ -23,6 +23,12 @@ Running list of planned work. Add an item when the user asks for new work. Check
 - [x] Rename the typography role `heading` to `headline` (token spec 7.7, `src/tokens/`, Text, tests). The font family pick `typography.family.heading` keeps its name. Decided in `docs/api-conventions.md`.
 - [x] Change the typography tokens to 35 (Text spec interview, 2026-10-12): per role `typography/{role}/{family|weight|leading|tracking}`, per role and step `typography/{role}/size/{sm|md|lg}`. Update token spec 7.7 (record the "property last" exception), `src/tokens/`, the driver interface, and the Figma variables and text styles. Do before the Text code.
 - [x] Add `measure/size` steps `200` and `300` (8, 12px) for the Meter track height (Meter spec interview, 2026-10-12). Update token spec 7.5, API conventions 5.2, `src/tokens/`, and the Figma variables. Do before the Meter code.
+- [ ] Dimension grid plan (`docs/proposals/2026-11-23-dimension-grid-plan.md`, approved 2026-11-24).
+  - [x] Token code: rem units, width group, named density with `[data-density]` rules, `measure/control`, line heights on the 4px grid, breakpoints in em.
+  - [x] Remove `size` from 12 controls; Icon and Avatar take `sm | md | lg`; inner controls use `data-density="compact"`.
+  - [x] Docs pages, API docs, API conventions, rules, token spec, theme tool spec, component spec update notes.
+  - [ ] Figma: density as a variable mode, `measure/control` and leading variables, remove the `size` variant from the 12 control components, Icon and Avatar `sm | md | lg`.
+  - [ ] Hit area of 24px for controls whose box is smaller (Checkbox, Radio, Switch at compact).
 - [ ] Add a contrast check for Feedback `fg` on page surfaces (`surface/base`, `surface/raised`, both modes). Text `tone` uses Feedback `fg` as text color.
 - [ ] Decide the order of the token rework and the component re-interviews. Each interview records a token mapping, so a later token change can force parts of every interview to run again.
 

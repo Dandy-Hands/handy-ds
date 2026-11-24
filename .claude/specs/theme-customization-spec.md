@@ -142,7 +142,7 @@ Drivers: `typography.family.*`, `typography.baseSize`, `typography.ratio`, `typo
 
 ### Step 5: Measure
 
-Drivers: `density`, `layout.contentWidth`, `layout.contentWidthNarrow`. One control scales the 4px grid. The preview shows spacing and control heights at the current density. Two sliders set the page widths in px (content width 960 to 1600, narrow content width 480 to 960, step 16). The ranges do not overlap, so the narrow width is never wider than the content width. Density does not scale the page widths.
+Drivers: `density`, `layout.contentWidth`, `layout.contentWidthNarrow`. One control picks the page density: `compact`, `default`, or `comfortable`. Each one moves every space and control token one step on the dimension scale. The preview shows spacing and control heights at each density. Two sliders set the page widths in px (the theme emits them in rem) (content width 960 to 1600, narrow content width 480 to 960, step 16). The ranges do not overlap, so the narrow width is never wider than the content width. Density does not scale the page widths.
 
 ### Step 6: Radius
 
@@ -193,7 +193,7 @@ The prototype in section 8 shows a first version of the color preview: text role
 - The tool never offers a value that the token spec does not allow. Example: a non-data-visualization pick cannot select a hue slot.
 - Undo and redo apply to every driver change (interview H4).
 - A changes panel lists every driver that differs from its default, each with a reset control. The list is the same as the export content (interview H4).
-- Slider ranges and steps (density, base size, shadow strength) are *tunable* (interview I5).
+- Slider ranges and steps (base size, shadow strength) are *tunable* (interview I5).
 
 ## 7. Current state
 

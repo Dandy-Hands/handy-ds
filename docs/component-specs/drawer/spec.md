@@ -6,6 +6,8 @@ Status:
 
 # Internal Spec: Drawer
 
+> **Update 2026-11-23 (dimension grid plan).** Inner controls no longer take `size="800"`. The component sets `data-density="compact"` on them. Line heights read `typography/{role}/leading/{size}`. Rules: `docs/api-conventions.md` section 5.3.
+
 - Date: 2026-10-28
 - Interview: `interview-guide-2026-10-28.md`
 - Base UI version documented from: `@base-ui/react` 1.8.0 (`@base-ui/react/drawer`)

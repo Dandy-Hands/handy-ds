@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('steppers change the value and stop at the limits', async ({ page }) => {
   await page.goto('number-input');
-  const input = page.getByLabel('Steppers 1000');
+  const input = page.getByLabel('Steppers default');
   await expect(input).toHaveValue('2');
   const group = page.getByRole('group').filter({ has: input });
   await group.getByRole('button', { name: 'Increase' }).click();
@@ -16,17 +16,17 @@ test('steppers change the value and stop at the limits', async ({ page }) => {
 
 test('a field without steppers has no buttons and the arrow keys step', async ({ page }) => {
   await page.goto('number-input');
-  const input = page.getByLabel('Size 1000');
+  const input = page.getByLabel('Default', { exact: true });
   const group = page.getByRole('group').filter({ has: input });
   await expect(group.getByRole('button')).toHaveCount(0);
   await input.focus();
   await input.press('ArrowUp');
-  await expect(input).toHaveValue('1,001');
+  await expect(input).toHaveValue('41');
 });
 
 test('a stepper is a square inside the frame', async ({ page }) => {
   await page.goto('number-input');
-  const group = page.getByRole('group').filter({ has: page.getByLabel('Steppers 1000') });
+  const group = page.getByRole('group').filter({ has: page.getByLabel('Steppers default') });
   const box = await group.getByRole('button', { name: 'Increase' }).boundingBox();
   const frame = await group.boundingBox();
   expect(Math.abs(box!.width - box!.height)).toBeLessThan(1);

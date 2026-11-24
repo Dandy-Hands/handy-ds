@@ -18,9 +18,9 @@ test('the boxes after the first have character labels', async ({ page }) => {
   await expect(group.getByLabel('Character 6 of 6')).toBeVisible();
 });
 
-test('each box is a square of the size step', async ({ page }) => {
+test('each box is a square of the density step', async ({ page }) => {
   await page.goto('otp-input');
-  for (const [label, px] of [['Size 800', 32], ['Size 1000', 40], ['Size 1200', 48]] as const) {
+  for (const [label, px] of [['Compact', 32], ['Default', 40], ['Comfortable', 48]] as const) {
     const box = await row(page, label).getByRole('textbox').first().boundingBox();
     expect(box?.width).toBeCloseTo(px, 0);
     expect(box?.height).toBeCloseTo(px, 0);

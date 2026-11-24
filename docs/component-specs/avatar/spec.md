@@ -6,6 +6,8 @@ Status:
 
 # Internal Spec: Avatar
 
+> **Update 2026-11-23 (dimension grid plan).** `size` takes `sm`, `md`, or `lg`, the same names as Text. `sm` = `measure/size/800`, `md` = `1000`, `lg` = `1600`. Density does not change it. Rules: `docs/api-conventions.md` sections 5.3 and 6.
+
 - Date: 2026-10-12
 - Interview: `interview-guide-2026-10-12.md`
 - Base UI version documented from: `@base-ui/react` 1.8.0 (`@base-ui/react/avatar`)

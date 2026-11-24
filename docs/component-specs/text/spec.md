@@ -1,5 +1,7 @@
 # Internal Spec: Text
 
+> **Update 2026-11-23 (dimension grid plan).** Each size has its own line height: `typography/{role}/leading/{sm|md|lg}`, a rem length on the 4px grid. `size` on Text is no longer an exception: Icon and Avatar use the same names.
+
 Status:
 - spec: reviewed
 - code: built

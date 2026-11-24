@@ -1,8 +1,8 @@
 # Plan: dimension units, scales, and the line-height grid
 
 - Date: 2026-11-23
-- Status: idea only. Do not start work. The user did not approve this plan.
-- Tracking: not in `.claude/TODO.md`. The user decides whether to go forward.
+- Status: approved 2026-11-24 ("Build it"). Built on `feat/dimension-grid`. Figma is not done.
+- Tracking: `.claude/TODO.md`.
 
 ## 1. Goal
 
@@ -170,7 +170,7 @@ None.
 4. **Future scale of `data-density`.** CSS custom properties inherit, so nested elements work. Each new density value adds one CSS rule and no new tokens.
 5. **Density and type size.** Resolved by decision 14. Density does not change type.
 
-## 9. Work steps if approved
+## 9. Work steps
 
 All decisions in section 7 are made.
 

@@ -8,7 +8,7 @@ A **member** is a prop on a component or one of its parts. **Base UI members** p
 
 Add a member only when at least one of these holds:
 
-- It selects a value on a semantic token axis (`variant`, `tone`, `elevation`, ...) or a measure (`size`, `gap`, ...).
+- It selects a value on a semantic token axis (`variant`, `tone`, `elevation`, ...) or a measure (`gap`, `padding`, ...).
 - It controls behavior Base UI does not provide.
 
 Do not add:
@@ -45,7 +45,7 @@ A slot prop is named for its position with logical names, `start` and `end`, nev
 | Category | What it does | Examples |
 |---|---|---|
 | Axis | Selects a role on a token category axis | `variant`, `tone`, `elevation` |
-| Measure | Selects a `measure/size` or `measure/space` step, or a keyword | `size`, `gap`, `padding`, `paddingInline`, `width` |
+| Measure | Selects a `measure/space` or `measure/width` step, or a keyword | `gap`, `padding`, `paddingInline`, `width` |
 | State | Holds component state, Base UI pattern | `open` / `defaultOpen` / `onOpenChange`, `disabled` |
 | Content | Places content | `children`, and the slot props `start` and `end`; other named content is a part, not a prop |
 | Event | Reports something that happened | `onValueChange`, `onOpenChange` |
@@ -55,14 +55,15 @@ A member belongs to exactly one category. If a member seems to fit two, split it
 
 ## 3. Member names
 
-- **One name means one thing everywhere in the library.** `size` always means a `measure/size` step on the component's main dimension; `variant` always means the component's role or priority; `tone` always means semantic color. Never reuse a name for a different meaning, and never give one meaning two names. Where the rule bites, fix the prop, not the rule.
+- **One name means one thing everywhere in the library.** `size` always means `sm`, `md`, or `lg` on text or a graphic; `variant` always means the component's role or priority; `tone` always means semantic color. Never reuse a name for a different meaning, and never give one meaning two names. Where the rule bites, fix the prop, not the rule.
 - **Axis** props take the axis noun from section 6. New axes are added to that table when their component's spec is written. Two axes are library-wide:
   - `variant` changes the role or priority of the component: `primary`/`secondary`/`tertiary` buttons, or typography roles on Text.
   - `tone` changes color in a semantic way: `danger`, `success`, and so on. It never changes role or priority.
   - Exception: Action has no tone, so a destructive Button is `variant="danger"`, matching the Action token slot `color/action/danger/...`.
 - **Measure** props depend on the kind of component:
   - **Layout components and containers** (Stack, Grid, Container, Card, ...) take props close to individual CSS properties, in camelCase: `gap`, `padding`, `paddingInline`, `paddingBlock`, `width`, `height`. Use logical names (`inline`/`block`), not `x`/`y` or `left`/`right`.
-  - **Controls and graphics** (Button, TextInput, Icon, ...) take one `size` prop for their main dimension (control height, icon glyph box). Their padding, gaps, and type size follow from the `size` step in component CSS, not from separate props.
+  - **Controls** (Button, TextInput, Checkbox, Slider, ...) have no size prop. Density sets their height and padding (section 5.3).
+  - **Text and graphics** (Text, Icon, Avatar) take `size`: `sm`, `md`, or `lg`. The value gives the intended use, not a length. Density does not change them.
 - **Boolean** props are a bare adjective or participle, no `is`/`has` prefix, as in HTML and Base UI: `disabled`, `required`, `inline`. A boolean must be a real two-state flag; anything with three or more states is an axis.
 - **State** props follow Base UI: `x` (controlled), `defaultX` (uncontrolled), `onXChange`.
 - **Event** props are `on` + subject + verb: `onValueChange`, `onOpenChange`. Not `onChange` for a non-input value.
@@ -71,7 +72,7 @@ A member belongs to exactly one category. If a member seems to fit two, split it
 
 ## 4. Value types
 
-- **Enumerated values are typed string unions**, never `string`. Export the union with the component (`export type ButtonSize = '800' | '1000' | '1200'`).
+- **Enumerated values are typed string unions**, never `string`. Export the union with the component (`export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger'`).
 - **Measure values are strings**, never numbers: `"400"`, not `400`. The string matches the token name and the data attribute, and keeps the leading zero in `"050"`.
 - **No raw numbers and no CSS lengths** in a handy-ds member, with these exceptions:
   - **Counts** are numbers: `cols`, `colSpan`, `rowSpan`, `colStart`, `rowStart` (Grid and Grid.Item), and Text `maxLines`. A count is a number of things, not a size.
@@ -80,7 +81,7 @@ A member belongs to exactly one category. If a member seems to fit two, split it
   - Every other size, space, or width is a measure step (section 5.2).
 - **Content** is `ReactNode`. **Events** are functions. **Booleans** are only for true two-state flags.
 - **Measure props and layout props accept responsive values** (section 5.3). A layout prop sets how a Flex or Grid places its items: `Flex` `direction`, `Grid` `cols`, and every `Grid.Item` and `Flex.Item` prop. Axis props do not; they take one value.
-- Every handy-ds member with values has a documented default, applied as a data attribute (`data-size="1000"`) or private custom property, so the current value shows in the DOM.
+- Every handy-ds member with values has a documented default, applied as a data attribute (`data-variant="primary"`) or private custom property, so the current value shows in the DOM.
 
 ## 5. Value names
 
@@ -92,10 +93,20 @@ Axis values appear verbatim in the axis slot of the token names the component re
 
 Measure values are the token step names, verbatim:
 
-- `size` takes `measure/size` steps: `"200"`, `"300"`, `"400"`, `"500"`, `"600"`, `"800"`, `"1000"`, `"1200"`, `"1600"`, `"2400"`, `"3200"`.
 - Space props (`gap`, `padding`, `paddingInline`, ...) take `measure/space` steps: `"050"`, `"100"`, `"200"`, `"300"`, `"400"`, `"600"`, `"800"`, `"1000"`, `"1200"`, `"1600"`, `"2400"`.
-- Width props (`Tiles` `minTileWidth`, `Grid` `minColWidth`, `Aside` `width`) take `measure/width` steps: `"6400"`, `"8000"`, `"9600"`, `"12800"` (256 to 512px at density 1). The page widths `content` and `content-narrow` are not prop values: `Section` `contentWidth` takes the keywords `"default"`, `"narrow"`, and `"full"`.
-- **Each component allows a subset.** Its spec lists the allowed steps and the union type rejects the rest (for example, Button `size`: `"800" | "1000" | "1200"`). For a control, `size` sets the height from `measure/size/{step}`; the component spec defines padding and type size for each allowed step.
+- Width props (`Tiles` `minTileWidth`, `Grid` `minColWidth`, `Aside` `width`) take `measure/width` steps: `"6400"`, `"8000"`, `"9600"`, `"12800"` (16rem to 32rem, 256 to 512px at the 16px default; density does not change them). The page widths `content` and `content-narrow` are not prop values: `Section` `contentWidth` takes the keywords `"default"`, `"narrow"`, and `"full"`.
+- **Each component allows a subset.** Its spec lists the allowed steps and the union type rejects the rest.
+
+### 5.3 Density
+
+A control has no size prop. Its CSS reads `measure/control/{step}` for heights and `measure/space/{step}` for padding and gaps.
+
+- `data-density` takes `compact`, `default`, or `comfortable`. Put it on the control or on any element that holds controls. It applies to the whole subtree, like `data-context`.
+- `compact` moves every space and control token one step down the dimension scale. `comfortable` moves them one step up. The theme driver `density` sets the page default.
+- Density does not change type, `measure/size`, `measure/width`, radius, or stroke.
+- Limit: a control cannot be shorter than its line height.
+- A component that puts a smaller control inside itself (a close button, a toolbar input) sets `data-density="compact"` on that control.
+- The hit area of an interactive element is 24px or more (WCAG 2.5.8). The visible box can be smaller. The component CSS adds the hit area.
 
 Measure props may also take these keywords where the spec allows them:
 
@@ -129,6 +140,6 @@ A measure prop or a layout prop takes one value or an object keyed by breakpoint
 | `tone` | per category. Feedback: `danger`, `warning`, `success`, `info`. Content (Icon, Text color): `default`, `muted`, `accent`. Graphic divider (Separator): `default`, `strong` | Semantic color. Values match the token slot (`color/feedback/danger/...`, `color/content/muted/...`). |
 | `elevation` | `base`, `raised`, `floating`, `modal` (`sunken` where a spec needs it) | Surface level: distance above the page plane. Reads Surface color and `elevation/*` shadow. |
 | `surface` | `sunken`, `base`, `primary`, `secondary` on Section, Header, and Footer. `Aside` also takes `raised`. | Background color of a band or column. `sunken` — below the page. `base` — the page. `raised` — above the page. `primary` and `secondary` — the brand color; they also set `data-context="on-primary"` or `"on-secondary"` on the element, so the content re-resolves to its on-brand tokens. Reads Surface color only, with no shadow; this differs from `elevation`. Added in the Section spec (2026-10-20). |
-| `size` on Text | `sm`, `md`, `lg` | Font size step inside a typography role. Text reads `typography/{role}/size/{size}`, so the slot rule gives `sm`/`md`/`lg`, not measure steps. Recorded exception to "one name, one meaning" (section 3), decided in Text's spec interview (2026-10-12). |
+| `size` | `sm`, `md`, `lg` | Text, Icon, Avatar. The intended use, not a length. Text reads `typography/{role}/size/{size}` and `typography/{role}/leading/{size}`. Icon reads `measure/size/500`, `600`, `800`. Avatar reads `measure/size/800`, `1000`, `1600`. Controls have no `size` (section 5.3). |
 
 A component uses an axis when its definition matches, decided by the token category the component's spec assigns — not by copying another component's choice.

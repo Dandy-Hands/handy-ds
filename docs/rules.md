@@ -13,7 +13,7 @@ npm install handy-ds react react-dom       # private package: install from the t
 export default {
   color: { primary: '#0f766e', secondary: '#be185d' },
   typography: { family: { heading: '"Fraunces", Georgia, serif', body: 'Inter, system-ui, sans-serif' } },
-  density: 1,
+  density: 'default',
   radius: { control: '100' },
 };
 ```
@@ -56,7 +56,7 @@ Drivers are the only way to theme a client. There is no mapping level. Change on
 | `roles.danger/warning/success/info` | Which ramp each system color uses (`'hue-3'`). Default: nearest hue to red, amber, green, blue. |
 | `typography.family.heading/body/mono` | Font stacks. |
 | `typography.baseSize`, `ratio` | Body size in px and type-scale ratio (1.2 tight, 1.25 default, 1.333 dramatic). |
-| `density` | Multiplies all spacing. 0.85 compact, 1 default, 1.15 roomy. |
+| `density` | Page default: `compact`, `default`, or `comfortable`. Moves every space and control height one step on the scale. `data-density` on an element sets it for that area. Type does not change. |
 | `radius.control/container/indicator/round` | Radius step per shape role: `none`, `050`, `100`, `200`, `300`, `400`, `600`, `round`. Pill buttons: `radius: { control: 'round' }`. |
 | `border.control/container/divider/focus` | Border step per role: `none`, `025`, `050`, `100`. |
 | `shadow.strength` | 0 flat, 1 default, 2 heavy. |
@@ -149,11 +149,13 @@ Compound components (`Select`, `Menu`, `Dialog`, ...) have the same parts and pr
 - Inside a colored section, `data-context="default"` on an element restores root colors for its subtree (a light card in a hero). Put forms in such a card: field error text is only contrast-checked in the default context.
 - Only `default`, `on-primary` and `on-secondary` exist. Don't invent new `data-context` values.
 
+- Density: set `data-density="compact"` or `"comfortable"` on an area (a toolbar, a data table, a hero form) to change control heights and spacing there. Never add a size prop to a control. Text, Icon, and Avatar take `size="sm|md|lg"`.
+
 ## 6. Writing app code against the library
 
 - Place content with the layout components (section 4). Write the app's own CSS only for a layout they do not cover. Leave component internals alone.
 - When app CSS needs a design value, read a semantic token: `color: var(--hds-sem-color-content-muted-fg)`, `gap: var(--hds-sem-measure-space-400)`. Never a primitive, never a hex code.
-- Token names: `hds/sem/{type}/[category]/[axis]/[state]/{property}`. Types: `color`, `measure` (`space/{step}`, `size/{step}`), `radius/{role}`, `border/{role}`, `elevation/{raised|floating|modal}`, `typography/{role}/{sm|md|lg}/{property}`.
+- Token names: `hds/sem/{type}/[category]/[axis]/[state]/{property}`. Types: `color`, `measure` (`space/{step}`, `control/{step}`, `size/{step}`, `width/{step}`), `radius/{role}`, `border/{role}`, `elevation/{raised|floating|modal}`, `typography/{role}/{family|weight|tracking}`, `typography/{role}/{size|leading}/{sm|md|lg}`.
 - For color, choose the **category first**: clickable is Action, data entry is Field, container is Surface (level `sunken`, `base`, `raised`, `floating`, `modal`), text and icons are Content, lines and charts are Graphic, status is Feedback. Then the axis and the state. Full list: `SEM_TOKENS` in `handy-ds/tokens`.
 - Charts read `graphic/categorical/{1…8}`, `graphic/sequential/{1…9}` or `graphic/diverging/{1…9}`.
 - Reuse before adding. A new token needs a real, repeated purpose and a spec change (`.claude/specs/token-system-spec.md`, then `names.ts` and `picks.ts`). One-off needs use an existing token or app-local CSS.
