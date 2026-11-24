@@ -180,3 +180,66 @@ All decisions in section 7 are made.
 4. Change `src/tokens/names.ts`: leading for each size, and the semantic control height tokens.
 5. Change each control component: remove the `size` prop, read density, and update the docs and the Figma component.
 6. Run `npm test` and `npm run test:e2e`.
+
+## 10. Inventory
+
+Made 2026-11-23 from `feat/overlays` at `a47ac11`. The counts are file counts.
+
+### 10.1 Token code
+
+| File | Change |
+| --- | --- |
+| `src/tokens/drivers.ts` | Change `density` from a number to a named density. Keep `layout` widths as numbers, but emit them in rem. |
+| `src/tokens/primitives.ts` | Emit `dimension` in rem. Move `WIDTH` steps to a layout group. Add a stroke group in px. Emit radius steps in rem. |
+| `src/tokens/names.ts` | Add `typography/{role}/leading/{size}`. Add the stroke and layout groups. Add semantic control height tokens. |
+| `src/tokens/theme.ts` | Calculate line heights on the 4px grid. Emit one CSS rule for each named density (`[data-density]`). |
+| `src/tokens/tokens.test.ts`, `src/tokens/names.test.ts` | Update the expected values and names. Add a check that each line height is on the grid. |
+| `examples/pwa/theme.config.js` | Change the `density` value to a name. |
+
+### 10.2 Specs and conventions
+
+| File | Change |
+| --- | --- |
+| `.claude/specs/token-system-spec.md` | Driver list, measure sections, typography sections, units, densities. |
+| `.claude/specs/theme-customization-spec.md` | The density control becomes a choice of names. |
+| `.claude/specs/design-system-vision-spec.md` | Check the density text. |
+| `docs/api-conventions.md` | Remove `size` from controls. Add the `data-density` rule. Text and graphics keep `size`. |
+| `docs/rules.md` | Agent rules for density. |
+| `docs/component-specs/*/spec.md` | 19 specs refer to density or `size`. Update each one. |
+
+### 10.3 Components
+
+| Group | Files | Change |
+| --- | --- | --- |
+| Controls with a `size` prop | Button, LinkButton, Input, NumberInput, OtpInput, Toggle, Checkbox, Radio, Switch, Slider, Progress, Meter (12) | Remove the `size` prop and its type. Read the control height token. |
+| Graphics with a `size` prop | Icon, Avatar (2) | Change to `sm | md | lg`, the same as Text (decision 8). |
+| Text | Text (1) | No API change. Reads the new leading tokens. |
+| Other files that set `data-size` | Combobox, Field, Select, Toolbar (4) | Remove or change the `data-size` value. |
+| CSS that reads `measure/size` | 11 files, `control.css` included | Read the control height token. |
+| CSS that reads `measure/space` | 24 files | No change. Density changes the token values. |
+| CSS that reads line height | 14 files | Read the new leading tokens. |
+| CSS that reads radius | 16 files | No change. Only the unit changes. |
+| CSS that reads border width | 12 files | Read the stroke tokens. |
+| CSS that reads `measure/width` | Dialog, Drawer, Popover, Toast, Tooltip (5) | Read the layout group. |
+
+### 10.4 Docs site and Figma
+
+| Area | Change |
+| --- | --- |
+| `docs/components/*.mdx` | 25 pages show `size`. Change the controls to `data-density` examples. |
+| `docs/api/*.md` | 21 API docs list `size`. |
+| `docs/components/tokens/drivers.mdx` | Density driver text. |
+| Theme tool (`docs-site/src/theme-tool/`) | `steps.tsx`, `ThemeTool.tsx`, `model.test.ts`: the density control. |
+| Figma | Add density as a variable mode. Add the leading variables. Remove the `size` variant from 12 control components. |
+
+### 10.5 Tests
+
+| File | Change |
+| --- | --- |
+| `src/components/render.test.ts`, `components.test.ts` | Remove control `size` cases. Add `data-density` cases. |
+| `e2e/*.spec.ts` | Check the 13 files for `size` use. |
+| `npm test`, `npm run test:e2e` | Run both at the end. |
+
+### 10.6 Size of the work
+
+The largest part is the removal of `size` from 12 controls, with their specs, API docs, docs pages, and Figma components. The token code change is small: 4 source files and 2 test files.
