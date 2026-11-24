@@ -55,7 +55,7 @@ Wraps Base UI's `Avatar`. Each part takes only the props listed below.
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `'800' \| '1000' \| '1200' \| '1600'` | `'1000'` | Width and height. `800`: small, for dense lists. `1000`: the standard avatar. `1200`: large, for headers. `1600`: extra large, for profile cards. The initials size follows. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Width and height. `sm` (32px): dense lists. `md` (40px): the standard avatar. `lg` (64px): headers and profile cards. The initials size follows. |
 | `children` | `ReactNode` | — | The parts: `Avatar.Image` and `Avatar.Fallback`. |
 
 ### Avatar.Image
@@ -79,39 +79,32 @@ Wraps Base UI's `Avatar`. Each part takes only the props listed below.
 
 ## Size
 
-The size sets the width and the height. The initials and an icon in the Fallback
-follow: `800` uses the small label size, `1000` the medium, `1200` and `1600` the large.
+`size` takes `sm`, `md`, or `lg`, the same names as Text. It sets the width and the
+height. The initials and an icon in the Fallback follow the label size of the same name.
+Density does not change it.
 
-### size="800"
+### size="sm"
 
 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-  <Avatar.Root size="800"><Avatar.Image src={photo} alt="" /><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="800"><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="800"><Avatar.Fallback><PersonIcon /></Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="sm"><Avatar.Image src={photo} alt="" /><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="sm"><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="sm"><Avatar.Fallback><PersonIcon /></Avatar.Fallback></Avatar.Root>
 </div>
 
-### size="1000"
+### size="md"
 
 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-  <Avatar.Root size="1000"><Avatar.Image src={photo} alt="" /><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="1000"><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="1000"><Avatar.Fallback><PersonIcon /></Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="md"><Avatar.Image src={photo} alt="" /><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="md"><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="md"><Avatar.Fallback><PersonIcon /></Avatar.Fallback></Avatar.Root>
 </div>
 
-### size="1200"
+### size="lg"
 
 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-  <Avatar.Root size="1200"><Avatar.Image src={photo} alt="" /><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="1200"><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="1200"><Avatar.Fallback><PersonIcon /></Avatar.Fallback></Avatar.Root>
-</div>
-
-### size="1600"
-
-<div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-  <Avatar.Root size="1600"><Avatar.Image src={photo} alt="" /><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="1600"><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
-  <Avatar.Root size="1600"><Avatar.Fallback><PersonIcon /></Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="lg"><Avatar.Image src={photo} alt="" /><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="lg"><Avatar.Fallback>RL</Avatar.Fallback></Avatar.Root>
+  <Avatar.Root size="lg"><Avatar.Fallback><PersonIcon /></Avatar.Fallback></Avatar.Root>
 </div>
 
 ## Fallback
@@ -131,19 +124,18 @@ The Fallback shows when there is no `src`, or when the image fails to load. With
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Root size | `hds/sem/measure/size/{size}` (width and height) |
+| Root size | `hds/sem/measure/size/800`, `1000`, `1600` for `sm`, `md`, `lg` (width and height) |
 | Root radius | `hds/sem/radius/round` |
 | Root ground | `hds/sem/color/surface/sunken/bg` |
 | Image | No tokens. Fills the Root, `object-fit: cover`. |
 | Fallback color | `hds/sem/color/content/muted/fg` |
-| Fallback font | `hds/sem/typography/label/*`; size `sm` at `800`, `md` at `1000`, `lg` at `1200` and `1600` |
+| Fallback font | `hds/sem/typography/label/*`; the same size name as the Avatar |
 
 ## Owner notes
 
 - Base UI mapping: wraps `@base-ui/react/avatar`. The Image renders only after the
   photo loads; until then, or on error, the Fallback renders.
-- Extension decisions: `size` takes `measure/size` steps `800`, `1000`, `1200`, `1600`
-  (32 to 64px). There is no shape prop: Avatar is always round, and a client changes
+- Extension decisions: `size` takes `sm`, `md`, `lg` (32, 40, 64px), the same names as Text. There is no shape prop: Avatar is always round, and a client changes
   the shape with the `radius.round` driver. There is no `tone`. The removal of
   `className`, `style`, and `ref` is a recorded break of the escape-hatch rule, as for
   Meter.

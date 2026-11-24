@@ -62,24 +62,24 @@ through unchanged, styled via `part()`.
 
 `render`, standard attributes, and every remaining Base UI prop are passthrough — they appear here only, never get their own section.
 
-## Size
+## Density
 
-The size axis on `Field.Control`. It sets height, padding, radius, and border
-width from `hds/sem/measure/space/*`, `hds/sem/measure/size/*`, `hds/sem/radius/control`, `hds/sem/border/control`. `Field.Control` defaults to
-`1000`. Give it `data-size` to match a neighbouring control. `TextInput` has
-its own page, `text-input`, with the same axis as the `size` prop.
+`Field.Control` reads its height and padding from `hds/sem/measure/control/1000` and
+`hds/sem/measure/space/*`. Set `data-density` on the control, on `Field.Root`, or on an area.
+`compact` moves the height and padding one step down. `comfortable` moves them one step up.
+The text size does not change.
 
-### data-size="800"
+### compact
 
-<Field.Control data-size="800" placeholder="Compact control" />
+<Field.Control data-density="compact" placeholder="Compact control" />
 
-### data-size="1000"
+### default
 
 <Field.Control placeholder="Default control" />
 
-### data-size="1200"
+### comfortable
 
-<Field.Control data-size="1200" placeholder="Large control" />
+<Field.Control data-density="comfortable" placeholder="Comfortable control" />
 
 ## Invalid
 
@@ -136,7 +136,7 @@ scale with density.
 - Base UI mapping: wraps `@base-ui/react/field`, `field/set`, and
   `form`; namespaces are mirrored so the underlying docs apply part for part.
   Every part passes props through, `render` included.
-- Extension decisions: `Field.Control` takes `data-size` (`800`, `1000`, `1200`) so the part
+- Extension decisions: `Field.Control` follows `data-density` so the part
   stays prop-free. No extension props on `Field`, `Fieldset`, or `Form`.
 - Known constraints: layout gaps borrow Input/Field measure tokens because the
   spec has no layout-spacing tokens yet (gap 13, needs review). Error text

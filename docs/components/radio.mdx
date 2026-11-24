@@ -51,7 +51,6 @@ component. `Radio.Group` is the group.
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `'500' \| '600' \| '800'` | `'500'` | Size of the icon. `500`: the standard radio. `600`: roomy forms. `800`: large, for touch layouts. |
 | `value` | `string` | — | Identifies the radio in its `Radio.Group`, and is the value submitted when it is selected. Required. |
 | `disabled` | `boolean` | `false` | Makes the radio visible but inert. |
 | `readOnly` | `boolean` | `false` | Shows the state but blocks changes. |
@@ -74,17 +73,16 @@ component. `Radio.Group` is the group.
 
 Event handlers, form props, `value`, `render`, and `children` appear here only. They have no section below.
 
-## Size
+## Density
 
-The icon size axis. Each step is a `measure/size` token. The circle drawn inside the icon is
-about three quarters of the step.
+Radio has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <Field.Root>
   <Fieldset.Root render={<Radio.Group defaultValue="a" orientation="horizontal" />}>
     <Fieldset.Legend>Sizes</Fieldset.Legend>
-    <Field.Item><Field.Label><Radio size="500" value="a" />500</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio size="600" value="b" />600</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio size="800" value="c" />800</Field.Label></Field.Item>
+    <Field.Item><Field.Label><Radio data-density="compact" value="a" />Compact</Field.Label></Field.Item>
+    <Field.Item><Field.Label><Radio value="b" />Default</Field.Label></Field.Item>
+    <Field.Item><Field.Label><Radio data-density="comfortable" value="c" />Comfortable</Field.Label></Field.Item>
   </Fieldset.Root>
 </Field.Root>
 
@@ -133,7 +131,7 @@ row that wraps.
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Icon size and box | `hds/sem/measure/size/{size}` |
+| Icon size and box | `hds/sem/measure/control/500` (density moves it one step) |
 | Not selected icon | `hds/sem/color/field/default/border`, hover `hds/sem/color/field/hover/border` |
 | Selected icon | `hds/sem/color/field/checked/bg` |
 | Invalid icon | `hds/sem/color/field/error/border` |
@@ -145,7 +143,7 @@ row that wraps.
 ## Owner notes
 
 - Base UI mapping: wraps `@base-ui/react/radio` and `@base-ui/react/radio-group` 1.8.0.
-- Extension decisions: `size` and `orientation` set data attributes. `Radio` has no
+- Extension decisions: `orientation` sets a data attribute. `data-density` replaces the `size` prop. `Radio` has no
   `Indicator` part. It renders two `Icon` elements and the CSS shows one. The group owns the
   selection, so `Radio` has no `checked` prop.
 - Known constraints: the icons need the Material Symbols font, and the client loads it. If

@@ -47,7 +47,6 @@ Wraps Base UI's `Switch`. `Switch` renders the root and the icons in one compone
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `'500' \| '600' \| '800'` | `'500'` | Size of the icon. `500`: the standard switch. `600`: roomy forms. `800`: large, for touch layouts. |
 | `checked` / `defaultChecked` | `boolean` | `false` | The controlled / initial on state. |
 | `onCheckedChange` | `(checked: boolean, eventDetails) => void` | — | Called when the switch flips. |
 | `disabled` | `boolean` | `false` | Makes the switch visible but inert. |
@@ -59,14 +58,14 @@ Wraps Base UI's `Switch`. `Switch` renders the root and the icons in one compone
 
 Event handlers, form props, and `render` appear here only. They have no section below.
 
-## Size
+## Density
 
-The icon size axis. Each step is a `measure/size` token.
+Switch has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={row}>
-  <Field.Root><Field.Label><Switch size="500" defaultChecked />500</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Switch size="600" defaultChecked />600</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Switch size="800" defaultChecked />800</Field.Label></Field.Root>
+  <Field.Root><Field.Label><Switch data-density="compact" defaultChecked />Compact</Field.Label></Field.Root>
+  <Field.Root><Field.Label><Switch defaultChecked />Default</Field.Label></Field.Root>
+  <Field.Root><Field.Label><Switch data-density="comfortable" defaultChecked />Comfortable</Field.Label></Field.Root>
 </div>
 
 ## Checked
@@ -94,7 +93,7 @@ A disabled switch keeps its size and takes no input. It uses
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Icon size and box | `hds/sem/measure/size/{size}` |
+| Icon size and box | `hds/sem/measure/control/500` (density moves it one step) |
 | Off icon | `hds/sem/color/field/default/border`, hover `hds/sem/color/field/hover/border` |
 | On icon | `hds/sem/color/field/checked/bg` |
 | Invalid icon | `hds/sem/color/field/error/border` |
@@ -105,7 +104,7 @@ A disabled switch keeps its size and takes no input. It uses
 ## Owner notes
 
 - Base UI mapping: wraps `@base-ui/react/switch` 1.8.0.
-- Extension decisions: `size` sets a data attribute. `Switch` has no `Thumb` part. It
+- Extension decisions: `data-density` replaces the `size` prop. `Switch` has no `Thumb` part. It
   renders two `Icon` elements and the CSS shows one.
 - Known constraints: the icons need the Material Symbols font, and the client loads it. If
   the font does not load, the switch shows the words "toggle_off". The switch takes no

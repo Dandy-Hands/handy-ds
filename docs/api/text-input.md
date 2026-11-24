@@ -8,7 +8,6 @@ TextInput is a single-line field for free text, such as a name, a title, or a co
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `start` | `ReactNode` | — | Content before the text, such as an icon. |
 | `end` | `ReactNode` | — | Content after the text, such as a unit or a button. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial text. |
@@ -33,7 +32,7 @@ All other standard input attributes (`id`, `maxLength`, `inputMode`, `autoComple
 ```
 
 ```tsx
-<TextInput aria-label="Weight" size="800" end="kg" />
+<TextInput aria-label="Weight" data-density="compact" end="kg" />
 ```
 
 ```tsx

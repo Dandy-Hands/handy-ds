@@ -51,7 +51,6 @@ Built on the shared input base, which wraps Base UI's `Input`. The base is inter
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `country` | `'US'` | `'US'` | Sets the mask, the digit count, and the default `pattern`. |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `end` | `ReactNode` | — | Content after the text, such as a badge or a button. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial digits. |
 | `onValueChange` | `(digits: string, eventDetails) => void` | — | Called when the digits change. |
@@ -67,14 +66,14 @@ Built on the shared input base, which wraps Base UI's `Input`. The base is inter
 
 Event handlers, form props, and `render` appear here only. They have no section below.
 
-## Size
+## Density
 
-The size axis. Each step is a `measure/size` token and sets the height.
+PhoneInput has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={col}>
-  <PhoneInput size="800" aria-label="Size 800" />
-  <PhoneInput size="1000" aria-label="Size 1000" />
-  <PhoneInput size="1200" aria-label="Size 1200" />
+  <PhoneInput data-density="compact" aria-label="Compact" />
+  <PhoneInput aria-label="Default" />
+  <PhoneInput data-density="comfortable" aria-label="Comfortable" />
 </div>
 
 ## Mask

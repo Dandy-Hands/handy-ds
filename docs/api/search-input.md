@@ -8,7 +8,6 @@ SearchInput is a single-line field for a search query. It has a search icon and 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts and toolbars. `1000`: standard. `1200`: large, for touch layouts. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial text. |
 | `onValueChange` | `(value: string, eventDetails) => void` | — | Called when the text changes, and when the clear button or `Escape` clears it. |
 | `placeholder` | `string` | — | Hint text shown when the field is empty. |
@@ -29,7 +28,7 @@ The browser hints are set for search: `inputMode`, `enterKeyHint`, `autoComplete
 ```
 
 ```tsx
-<SearchInput aria-label="Filter" size="800" value={query} onValueChange={setQuery} />
+<SearchInput aria-label="Filter" data-density="compact" value={query} onValueChange={setQuery} />
 ```
 
 ## Contexts

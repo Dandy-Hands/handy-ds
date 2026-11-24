@@ -49,7 +49,6 @@ Wraps Base UI's `OTPField`. The component renders `Root`, one `Input` per box, a
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `groups` | `number[]` | `[6]` | The number of boxes in each group. `[3, 3]` is two groups of three, with a dash between them. The sum is the code length. |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of each box. Each box is a square. `800`: compact. `1000`: standard. `1200`: large, for touch layouts. |
 | `validationType` | `'numeric' \| 'alpha' \| 'alphanumeric' \| 'none'` | `'numeric'` | Which characters a box accepts. `numeric`: digits, with a number keyboard. `alpha`: letters. `alphanumeric`: letters and digits. `none`: any character. |
 | `mask` | `boolean` | `false` | Shows each entered character as a dot. |
 | `value` / `defaultValue` | `string` | — | The controlled / initial code. |
@@ -65,15 +64,14 @@ Wraps Base UI's `OTPField`. The component renders `Root`, one `Input` per box, a
 
 Event handlers and form props appear here only. They have no section below.
 
-## Size
+## Density
 
-The size axis. Each step is a `measure/size` token. It sets the width and the height of each
-box.
+OtpInput has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={col}>
-  <Field.Root><Field.Label>Size 800</Field.Label><OtpInput size="800" groups={[4]} defaultValue="80" /></Field.Root>
-  <Field.Root><Field.Label>Size 1000</Field.Label><OtpInput size="1000" groups={[4]} defaultValue="10" /></Field.Root>
-  <Field.Root><Field.Label>Size 1200</Field.Label><OtpInput size="1200" groups={[4]} defaultValue="12" /></Field.Root>
+  <Field.Root><Field.Label>Compact</Field.Label><OtpInput data-density="compact" groups={[4]} defaultValue="12" /></Field.Root>
+  <Field.Root><Field.Label>Default</Field.Label><OtpInput groups={[4]} defaultValue="12" /></Field.Root>
+  <Field.Root><Field.Label>Comfortable</Field.Label><OtpInput data-density="comfortable" groups={[4]} defaultValue="12" /></Field.Root>
 </div>
 
 ## Groups
@@ -130,7 +128,7 @@ The boxes show the invalid state when the `Field` is invalid.
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Box | The TextInput frame tokens, `hds/sem/color/field/*`; width and height `hds/sem/measure/size/{size}` |
+| Box | The TextInput frame tokens, `hds/sem/color/field/*`; width and height `hds/sem/measure/control/1000` (density moves it one step) |
 | Gap between boxes | `hds/sem/measure/space/200` |
 | Dash between groups | `hds/sem/color/graphic/divider/strong`, `hds/sem/border/divider`, width `hds/sem/measure/space/300` |
 | Focus ring | `hds/sem/color/focus/ring`, `hds/sem/border/focus` |

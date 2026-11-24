@@ -16,7 +16,7 @@ Field is one labelled form value: label, control, description, and error, wired 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data-size` | `'800' \| '1000' \| '1200'` | `'1000'` | Control size. `800` — dense rows and compact layouts. `1000` — default. `1200` — large or hero forms. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | inherited | Control height and padding. `compact` — dense rows. `comfortable` — large or hero forms. Also works on `Field.Root` or an area. |
 
 ### Field.Error
 
@@ -46,7 +46,7 @@ Field is one labelled form value: label, control, description, and error, wired 
 ```
 
 ```tsx
-<Field.Control data-size="800" placeholder="Compact" />
+<Field.Control data-density="compact" placeholder="Compact" />
 <Fieldset.Root>
   <Fieldset.Legend>Billing address</Fieldset.Legend>
   <Field.Root><Field.Label>City</Field.Label><Field.Control /></Field.Root>

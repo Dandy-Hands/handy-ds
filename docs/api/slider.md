@@ -20,7 +20,6 @@ Slider picks a number, or a range of two or more numbers, by dragging a thumb al
 | `largeStep` | `number` | `10` | The distance for Page Up, Page Down, and Shift with an arrow key. |
 | `minStepsBetweenValues` | `number` | `0` | The smallest number of steps between two thumbs in a range slider. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `horizontal`: the track runs left to right. `vertical`: the track runs bottom to top and fills the height of its parent. |
-| `size` | `'200' \| '300' \| '400'` | `'300'` | Track height. `200`: a thin track. `300`: the standard track. `400`: a thick track. The thumb is larger than the track in every size. Text size does not change. |
 | `disabled` | `boolean` | `false` | The user cannot change the value. |
 | `name` | `string` | — | The field name when a form is submitted. |
 | `form` | `string` | — | The `id` of the form that owns the slider, when the slider is outside the form. |
@@ -56,7 +55,7 @@ Slider picks a number, or a range of two or more numbers, by dragging a thumb al
   min={0}
   max={200}
   step={5}
-  size="400"
+  data-density="comfortable"
   format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
   onValueCommitted={(range) => saveFilter(range)}
 >

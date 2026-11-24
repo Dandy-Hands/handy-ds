@@ -42,7 +42,6 @@ Wraps Base UI's `Progress`. Each part takes only the props listed below.
 | `value` | `number \| null` | — | Required. The current value. `null`: the duration is unknown, and the fill slides. |
 | `min` | `number` | `0` | The low end of the range. |
 | `max` | `number` | `100` | The high end of the range. |
-| `size` | `'200' \| '300' \| '400'` | `'300'` | Track height. `200`: a thin bar. `300`: the standard bar. `400`: a thick bar. Text size does not change. |
 | `format` | `Intl.NumberFormatOptions` | percent | Formats the number that `Progress.Value` shows and screen readers announce. |
 | `locale` | `Intl.LocalesArgument` | the user's locale | The locale for `format`. |
 | `aria-valuetext` | `string` | — | Text that screen readers announce in place of the number. |
@@ -71,21 +70,21 @@ Wraps Base UI's `Progress`. Each part takes only the props listed below.
 
 Progress.Indicator takes no props.
 
-## Size
+## Density
 
-The size sets the track height. The label and value text keep their size.
+Progress has no size prop. Set `data-density` on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change. The track height follows the density.
 
-### size="200"
+### compact
 
-<Progress.Root value={40} size="200"><Progress.Label>Uploading photos</Progress.Label><Progress.Value /><Progress.Track><Progress.Indicator /></Progress.Track></Progress.Root>
+<div data-density="compact"><Progress.Root value={40}><Progress.Label>Uploading photos</Progress.Label><Progress.Value /><Progress.Track><Progress.Indicator /></Progress.Track></Progress.Root></div>
 
-### size="300"
+### default
 
-<Progress.Root value={40} size="300"><Progress.Label>Uploading photos</Progress.Label><Progress.Value /><Progress.Track><Progress.Indicator /></Progress.Track></Progress.Root>
+<Progress.Root value={40}><Progress.Label>Uploading photos</Progress.Label><Progress.Value /><Progress.Track><Progress.Indicator /></Progress.Track></Progress.Root>
 
-### size="400"
+### comfortable
 
-<Progress.Root value={40} size="400"><Progress.Label>Uploading photos</Progress.Label><Progress.Value /><Progress.Track><Progress.Indicator /></Progress.Track></Progress.Root>
+<div data-density="comfortable"><Progress.Root value={40}><Progress.Label>Uploading photos</Progress.Label><Progress.Value /><Progress.Track><Progress.Indicator /></Progress.Track></Progress.Root></div>
 
 ## Value
 
@@ -107,7 +106,7 @@ unknown: a 40%-wide bar slides across the track, and Value shows nothing. Under
 | ---- | -------------- |
 | Root gaps | `hds/sem/measure/space/100` (rows), `hds/sem/measure/space/200` (Label to Value) |
 | Track color | `hds/sem/color/surface/sunken/bg` |
-| Track height | `hds/sem/measure/size/{size}` |
+| Track height | `hds/sem/measure/control/300` (density moves it one step) |
 | Track radius | `hds/sem/radius/round` |
 | Indicator (fill) | `hds/sem/color/action/primary/default/bg` |
 | Label | `hds/sem/color/content/default/fg`, `hds/sem/typography/label/*` at `md` |
@@ -117,8 +116,7 @@ unknown: a 40%-wide bar slides across the track, and Value shows nothing. Under
 
 - Base UI mapping: wraps `@base-ui/react/progress`. It shares the CSS of Meter; only the
   fill color differs.
-- Extension decisions: `size` takes `measure/size` steps `200`, `300`, `400` (8, 12,
-  16px), as Meter. There is no `tone`: the fill always reads the primary action color.
+- Extension decisions: The track height follows `data-density`, as Meter. The `size` prop is removed. There is no `tone`: the fill always reads the primary action color.
   The default track is 12px; the old one was 8px. The removal of `render` and
   `className` is a recorded break of the escape-hatch rule, as for Meter.
 - Known constraints: the complete state looks the same as a full bar. The fill width

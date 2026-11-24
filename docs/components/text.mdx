@@ -83,9 +83,9 @@ Small supporting text. Renders `small`. Color `muted`.
 
 ## Size
 
-`size` changes only the font size. Family, weight, line height, and letter
-spacing stay the role's own; line height and letter spacing scale with the font
-size.
+`size` changes the font size and the line height. Family, weight, and letter spacing stay
+the role's own. Each size has its own line height on the 4px grid, so N lines of text are
+N times that line height. Density does not change text.
 
 ### sm
 
@@ -167,7 +167,8 @@ No `weight` prop — emphasize words with plain `<strong>` and `<em>` inside
 | Part | Semantic token |
 | ---- | -------------- |
 | Family, weight | `hds/sem/typography/{role}/family`, `.../weight` |
-| Line height, letter spacing | `hds/sem/typography/{role}/leading`, `.../tracking` |
+| Line height | `hds/sem/typography/{role}/leading/{sm\|md\|lg}` |
+| Letter spacing | `hds/sem/typography/{role}/tracking` |
 | Font size | `hds/sem/typography/{role}/size/{sm\|md\|lg}` |
 | Role color (tone unset) | `hds/sem/color/content/{strong\|default\|muted}/fg` |
 | Content tones | `hds/sem/color/content/{tone}/fg` |
@@ -176,6 +177,6 @@ No `weight` prop — emphasize words with plain `<strong>` and `<em>` inside
 ## Owner notes
 
 - Base UI mapping: no Base UI primitive — single-part `useRender` component with the same `render` semantics as Base UI parts.
-- Extension decisions: `size` takes `sm`/`md`/`lg` to match the token slot (a recorded exception: on other components `size` is a measure step). `tone` covers Content and Feedback colors; `link` is left out. `maxLines` takes a number. `weight` is rejected.
+- Extension decisions: `size` takes `sm`/`md`/`lg` to match the token slot (Icon and Avatar use the same names). `tone` covers Content and Feedback colors; `link` is left out. `maxLines` takes a number. `weight` is rejected.
 - Known constraints: cut text gets a native `title`, so keyboard and touch users cannot see the full text; it changes to Tooltip after the Tooltip spec. Feedback `fg` colors are contrast-checked on Feedback backgrounds only, not on page surfaces (TODO item).
 - Accessibility: context-passive — color tokens re-resolve under an ancestor's `data-context` or `data-section`. Keep heading levels in document order with `render`.

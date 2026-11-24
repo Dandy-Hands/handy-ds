@@ -9,7 +9,6 @@ PhoneInput is a single-line field for one phone number. It shows a phone icon an
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `country` | `'US'` | `'US'` | Sets the mask, the digit count, and the default `pattern`. |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `end` | `ReactNode` | — | Content after the text, such as a badge or a button. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial digits. Non-digits are ignored. |
 | `onValueChange` | `(digits: string, eventDetails) => void` | — | Called when the digits change. The first argument is digits only. |

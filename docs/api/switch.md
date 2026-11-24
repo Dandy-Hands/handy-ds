@@ -8,7 +8,6 @@ Switch is an on/off control whose change applies the moment it flips. Use it for
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'500' \| '600' \| '800'` | `'500'` | Size of the switch icon. `500`: standard. `600`: roomy forms. `800`: large, for touch layouts. |
 | `checked` / `defaultChecked` | `boolean` | `false` | The controlled / initial on state. |
 | `onCheckedChange` | `(checked: boolean, eventDetails) => void` | — | Called when the switch flips. |
 | `disabled` | `boolean` | `false` | Makes the switch visible but inert. |
@@ -27,7 +26,7 @@ All other standard attributes (`id`, `form`, `aria-*`, ...) and `ref` are also a
 ```
 
 ```tsx
-<Field.Label><Switch size="800" disabled />Sync (unavailable)</Field.Label>
+<Field.Label><Switch data-density="comfortable" disabled />Sync (unavailable)</Field.Label>
 ```
 
 ## Contexts

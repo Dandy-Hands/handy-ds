@@ -43,7 +43,6 @@ Wraps Base UI's `Meter`. Each part takes only the props listed below.
 | `min` | `number` | `0` | The low end of the range. |
 | `max` | `number` | `100` | The high end of the range. |
 | `tone` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Fill color. `info`: a neutral reading. `success`: a good level. `warning`: near a limit. `danger`: over a limit. |
-| `size` | `'200' \| '300' \| '400'` | `'300'` | Track height. `200`: a thin bar. `300`: the standard bar. `400`: a thick bar. Text size does not change. |
 | `format` | `Intl.NumberFormatOptions` | percent | Formats the number that `Meter.Value` shows and screen readers announce. |
 | `locale` | `Intl.LocalesArgument` | the user's locale | The locale for `format`. |
 | `aria-valuetext` | `string` | — | Text that screen readers announce in place of the number. |
@@ -93,21 +92,21 @@ the same.
 
 <Meter.Root value={94} tone="danger" format={{ style: 'decimal' }}><Meter.Label>Seats used</Meter.Label><Meter.Value>{(formatted) => `${formatted} of 100`}</Meter.Value><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root>
 
-## Size
+## Density
 
-The size sets the track height. The label and value text keep their size.
+Meter has no size prop. Set `data-density` on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change. The track height follows the density.
 
-### size="200"
+### compact
 
-<Meter.Root value={72} size="200"><Meter.Label>Storage</Meter.Label><Meter.Value /><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root>
+<div data-density="compact"><Meter.Root value={72}><Meter.Label>Storage</Meter.Label><Meter.Value /><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root></div>
 
-### size="300"
+### default
 
-<Meter.Root value={72} size="300"><Meter.Label>Storage</Meter.Label><Meter.Value /><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root>
+<Meter.Root value={72}><Meter.Label>Storage</Meter.Label><Meter.Value /><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root>
 
-### size="400"
+### comfortable
 
-<Meter.Root value={72} size="400"><Meter.Label>Storage</Meter.Label><Meter.Value /><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root>
+<div data-density="comfortable"><Meter.Root value={72}><Meter.Label>Storage</Meter.Label><Meter.Value /><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root></div>
 
 ## Anatomy
 
@@ -115,7 +114,7 @@ The size sets the track height. The label and value text keep their size.
 | ---- | -------------- |
 | Root gaps | `hds/sem/measure/space/100` (rows), `hds/sem/measure/space/200` (Label to Value) |
 | Track color | `hds/sem/color/surface/sunken/bg` |
-| Track height | `hds/sem/measure/size/{size}` |
+| Track height | `hds/sem/measure/control/300` (density moves it one step) |
 | Track radius | `hds/sem/radius/round` |
 | Indicator (fill) | `hds/sem/color/feedback/{tone}/icon` |
 | Label | `hds/sem/color/content/default/fg`, `hds/sem/typography/label/*` at `md` |
@@ -126,8 +125,8 @@ The size sets the track height. The label and value text keep their size.
 - Base UI mapping: wraps `@base-ui/react/meter`. Progress shares its CSS; only the fill
   color differs.
 - Extension decisions: `tone` replaces the old `sentiment` and uses the library-wide
-  `tone` axis. `size` takes `measure/size` steps `200`, `300`, `400` (8, 12, 16px). The
-  steps `200` and `300` were added to the token set for this. The removal of `render`
+  `tone` axis. The track height is `measure/control/300` (12px). `data-density` on an area moves it
+  to `200` or `400`. The `size` prop is removed. The removal of `render`
   and `className` is a recorded break of the escape-hatch rule, as for Separator.
 - Known constraints: the caller picks `tone`; there are no `low`, `high`, or `optimum`
   thresholds. The fill width moves with a 300ms transition, off under

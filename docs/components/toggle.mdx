@@ -49,7 +49,6 @@ Set on `ToggleGroup`. Every Toggle inside takes the values from context.
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `variant` | `'primary' \| 'secondary'` | `'secondary'` | Look of a pressed button. An idle button uses the next weaker look. |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the whole group, the same as a Button of that size. The Toggles fill the inside. The label size and the container padding follow. |
 | `multiple` | `boolean` | `false` | Lets several buttons be pressed at once. |
 | `value` / `defaultValue` | `string[]` | — | The controlled / initial values of the pressed buttons. |
 | `onValueChange` | `(value: string[], eventDetails) => void` | — | Called when a button is pressed or released. |
@@ -58,7 +57,7 @@ Set on `ToggleGroup`. Every Toggle inside takes the values from context.
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
 
 Toggle takes `value` (a required string), `disabled`, `render`, and `children`. It has
-no `variant` or `size` prop.
+no `variant` prop. `data-density` on the group or an area sets the height.
 
 Event handlers, `value` props, and `render` appear here only. They have no section below.
 
@@ -82,21 +81,21 @@ not a destructive action.
   </ToggleGroup>
 </div>
 
-## Size
+## Density
 
-The height of the whole group. It matches a Button of the same size. Each step is a `measure/size` token. The Toggles fill the inside of the group. A vertical group has no fixed height: each Toggle is one size step tall minus the track border and padding.
+ToggleGroup has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change. The group height follows the density, the same as a Button. The Toggles fill the inside of the group.
 
 <div style={col}>
-  <ToggleGroup size="800" defaultValue={['a']}>
-    <Toggle value="a">800</Toggle>
+  <ToggleGroup data-density="compact" defaultValue={['a']}>
+    <Toggle value="a">Compact</Toggle>
     <Toggle value="b">Idle</Toggle>
   </ToggleGroup>
-  <ToggleGroup size="1000" defaultValue={['a']}>
-    <Toggle value="a">1000</Toggle>
+  <ToggleGroup defaultValue={['a']}>
+    <Toggle value="a">Default</Toggle>
     <Toggle value="b">Idle</Toggle>
   </ToggleGroup>
-  <ToggleGroup size="1200" defaultValue={['a']}>
-    <Toggle value="a">1200</Toggle>
+  <ToggleGroup data-density="comfortable" defaultValue={['a']}>
+    <Toggle value="a">Comfortable</Toggle>
     <Toggle value="b">Idle</Toggle>
   </ToggleGroup>
 </div>
@@ -125,7 +124,7 @@ By default, pressing a button releases the others. `multiple` lets several butto
 
 A button holds text, an `Icon`, or both. Give an icon-only button an `aria-label`.
 
-<ToggleGroup size="800" multiple defaultValue={['grid']}>
+<ToggleGroup data-density="compact" multiple defaultValue={['grid']}>
   <Toggle value="grid" aria-label="Grid view"><Icon>grid_view</Icon></Toggle>
   <Toggle value="list" aria-label="List view"><Icon>list</Icon></Toggle>
 </ToggleGroup>
@@ -154,14 +153,14 @@ A disabled button keeps its size and takes no input. `disabled` on `ToggleGroup`
 | Container shape and padding | `hds/sem/radius/container`, `hds/sem/measure/space/{050,100}` |
 | Button colors (pressed: `variant`, idle: next weaker) | `hds/sem/color/action/{variant}/{default,hover,active,disabled}/{bg,fg,border}` |
 | Button shape | `hds/sem/radius/control`, `hds/sem/border/control` |
-| Container height (horizontal) | `hds/sem/measure/size/{size}` |
+| Container height (horizontal) | `hds/sem/measure/control/1000` (density moves it one step) |
 | Label type | `hds/sem/typography/label/*` |
 | Focus ring | `hds/sem/color/focus/ring`, `hds/sem/border/focus` |
 
 ## Owner notes
 
 - Base UI mapping: wraps `@base-ui/react/toggle-group` and `@base-ui/react/toggle` 1.8.0.
-  Toggle reads `variant` and `size` from a React context that `ToggleGroup` provides.
+  Toggle reads `variant` from a React context that `ToggleGroup` provides.
 - Extension decisions: the pressed look is the group `variant`. The idle look is the next
   weaker variant. The `selected` Action tokens are not used, because the pressed fill of
   `secondary` and `tertiary` was almost the same color as the container.

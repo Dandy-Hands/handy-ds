@@ -8,7 +8,6 @@ PasswordInput is a single-line field for a password. It starts hidden and has a 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `start` | `ReactNode` | — | Content before the text, such as a lock icon. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial text. |
 | `onValueChange` | `(value: string, eventDetails) => void` | — | Called when the text changes. |

@@ -13,7 +13,6 @@ Progress shows how much of a running task is complete, such as an upload or an i
 | `value` | `number \| null` | — | Required. The current value. `null`: the duration is unknown, and the fill slides. |
 | `min` | `number` | `0` | The low end of the range. |
 | `max` | `number` | `100` | The high end of the range. |
-| `size` | `'200' \| '300' \| '400'` | `'300'` | Track height. `200`: a thin bar. `300`: the standard bar. `400`: a thick bar. Text size does not change. |
 | `format` | `Intl.NumberFormatOptions` | percent | Formats the number that `Progress.Value` shows and screen readers announce. |
 | `locale` | `Intl.LocalesArgument` | the user's locale | The locale for `format`. |
 | `aria-valuetext` | `string` | — | Text that screen readers announce in place of the number. |
@@ -42,7 +41,7 @@ Progress and its parts accept no other props. Set the space around a Progress wi
 ```
 
 ```tsx
-<Progress.Root value={null} size="200">
+<Progress.Root value={null} data-density="compact">
   <Progress.Label>Preparing export</Progress.Label>
   <Progress.Track><Progress.Indicator /></Progress.Track>
 </Progress.Root>

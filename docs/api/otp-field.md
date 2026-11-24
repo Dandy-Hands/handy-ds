@@ -9,7 +9,6 @@ OtpInput is a row of single-character boxes for a one-time code or a verificatio
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `groups` | `number[]` | `[6]` | The number of boxes in each group. `[6]` is six boxes. `[3, 3]` is two groups of three, with a separator between them. The sum is the code length. |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of each box. Each box is a square. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `validationType` | `'numeric' \| 'alpha' \| 'alphanumeric' \| 'none'` | `'numeric'` | Which characters a box accepts. `numeric`: digits 0 to 9, with a number keyboard. `alpha`: letters only. `alphanumeric`: letters and digits. `none`: any character. |
 | `mask` | `boolean` | `false` | Shows each entered character as a dot, for a PIN. The value stays the real text. |
 | `value` / `defaultValue` | `string` | — | The controlled / initial code. `''` is an empty field. |
@@ -39,7 +38,7 @@ A paste fills the boxes from the focused box. Paste a full code into the first b
 ```tsx
 <Field.Root>
   <Field.Label>PIN</Field.Label>
-  <OtpInput groups={[4]} mask size="1200" />
+  <OtpInput groups={[4]} mask data-density="comfortable" />
 </Field.Root>
 ```
 

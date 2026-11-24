@@ -52,7 +52,6 @@ Wraps Base UI's `Button`. Button takes only the members below.
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `variant` | `'primary' \| 'secondary' \| 'tertiary' \| 'danger'` | `'primary'` | Role and weight. `primary`: the view's main action. `secondary`: supporting actions next to the main one. `tertiary`: low-weight inline actions. `danger`: destructive actions. |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Button height. `800`: dense toolbars and compact layouts. `1000`: the standard button. `1200`: large, for hero and marketing areas. The label size follows. |
 | `width` | `'auto' \| 'full'` | `'auto'` | `auto`: fits the content. `full`: fills the width of its container. |
 | `loading` | `boolean` | `false` | Shows a spinner, sets `aria-busy="true"`, and blocks clicks while the action runs. The width does not change. |
 | `disabled` | `boolean` | — | Makes the button visible but inert. |
@@ -75,14 +74,14 @@ The role and weight axis. It picks the `hds/sem/color/action/{variant}/*` set.
   <Button variant="danger">Delete project</Button>
 </div>
 
-## Size
+## Density
 
-The height axis. Each step is a `measure/size` token. Padding, gap, and label size follow the step.
+Button has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={row}>
-  <Button size="800">Small</Button>
-  <Button size="1000">Standard</Button>
-  <Button size="1200">Large</Button>
+  <Button data-density="compact">Small</Button>
+  <Button>Standard</Button>
+  <Button data-density="comfortable">Large</Button>
 </div>
 
 ## Width
@@ -129,7 +128,7 @@ An icon-only button keeps the standard padding. Give it an `aria-label`.
 | Part | Semantic token |
 | ---- | -------------- |
 | Background, border, text | `hds/sem/color/action/{variant}/{default,hover,active,disabled}/{bg,border,fg}` |
-| Height | `hds/sem/measure/size/{size}` |
+| Height | `hds/sem/measure/control/1000` (density moves it one step) |
 | Inline padding, gap | `hds/sem/measure/space/*` |
 | Radius, border width | `hds/sem/radius/control`, `hds/sem/border/control` |
 | Label type | `hds/sem/typography/label/*` |
@@ -139,6 +138,6 @@ An icon-only button keeps the standard padding. Give it an `aria-label`.
 ## Owner notes
 
 - Base UI mapping: wraps `@base-ui/react/button` 1.8.0.
-- Extension decisions: `variant`, `size`, and `width` set data attributes. The CSS maps them to tokens. `loading` is new. `type="button"` is the default.
+- Extension decisions: `variant` and `width` set data attributes. `data-density` replaces the `size` prop. The CSS maps them to tokens. `loading` is new. `type="button"` is the default.
 - Known constraints: Button takes no `className` or `style`. Dialog and Menu triggers do not look like a Button by default. Use `render`. The `selected` state tokens belong to Toggle and Tab, not Button.
 - Accessibility: native button semantics and the focus ring come with the element. The spinner is `aria-hidden`. The loading state is announced through `aria-busy`. The spinner stops under `prefers-reduced-motion`. An icon-only button needs an `aria-label`.

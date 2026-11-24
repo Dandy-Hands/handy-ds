@@ -8,7 +8,6 @@ TextArea is a multi-line field for free text, such as a message, a note, or a de
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Padding, type size, and the height of one row. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `rows` | `number` | `3` | Rows shown at the start. |
 | `autoGrow` | `boolean` | `false` | The height follows the text, from `rows` up to `maxRows`. The drag handle is off. |
 | `maxRows` | `number` | — | With `autoGrow`, the most rows before the field scrolls. No limit by default. |

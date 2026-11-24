@@ -55,7 +55,6 @@ Wraps Base UI's `NumberField`. The component renders `Root`, `Group`, `Input`, a
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `steppers` | `boolean` | `false` | Shows a − button at the start edge and a + button at the end edge. The arrow keys step the value with or without the buttons. |
 | `start` | `ReactNode` | — | Content before the number, such as an icon. |
 | `end` | `ReactNode` | — | Content after the number, such as a unit or a button. |
@@ -77,15 +76,14 @@ Wraps Base UI's `NumberField`. The component renders `Root`, `Group`, `Input`, a
 
 Event handlers and form props appear here only. They have no section below.
 
-## Size
+## Density
 
-The size axis. Each step is a `measure/size` token. It sets the height, the padding, and the
-stepper size.
+NumberInput has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={col}>
-  <NumberInput size="800" aria-label="Size 800" defaultValue={800} />
-  <NumberInput size="1000" aria-label="Size 1000" defaultValue={1000} />
-  <NumberInput size="1200" aria-label="Size 1200" defaultValue={1200} />
+  <NumberInput data-density="compact" aria-label="Compact" defaultValue={40} />
+  <NumberInput aria-label="Default" defaultValue={40} />
+  <NumberInput data-density="comfortable" aria-label="Comfortable" defaultValue={40} />
 </div>
 
 ## Steppers
@@ -94,9 +92,9 @@ With `steppers`, a − button sits at the start edge and a + button at the end e
 is disabled at its limit.
 
 <div style={col}>
-  <NumberInput steppers size="800" aria-label="Steppers 800" defaultValue={2} min={0} max={5} />
-  <NumberInput steppers aria-label="Steppers 1000" defaultValue={2} min={0} max={5} />
-  <NumberInput steppers size="1200" aria-label="Steppers 1200" defaultValue={0} min={0} max={5} />
+  <NumberInput steppers data-density="compact" aria-label="Steppers compact" defaultValue={2} min={0} max={5} />
+  <NumberInput steppers aria-label="Steppers default" defaultValue={2} min={0} max={5} />
+  <NumberInput steppers data-density="comfortable" aria-label="Steppers comfortable" defaultValue={0} min={0} max={5} />
 </div>
 
 ## Format

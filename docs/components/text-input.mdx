@@ -47,7 +47,6 @@ Wraps Base UI's `Input`. The frame and the slots are handy-ds markup around it.
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `start` | `ReactNode` | — | Content before the text, such as an icon. |
 | `end` | `ReactNode` | — | Content after the text, such as a unit or a button. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial text. |
@@ -62,14 +61,14 @@ Wraps Base UI's `Input`. The frame and the slots are handy-ds markup around it.
 
 Event handlers, form props, and `render` appear here only. They have no section below.
 
-## Size
+## Density
 
-The size axis. Each step is a `measure/size` token and sets the height.
+TextInput has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={col}>
-  <TextInput size="800" aria-label="Size 800" placeholder="800" />
-  <TextInput size="1000" aria-label="Size 1000" placeholder="1000" />
-  <TextInput size="1200" aria-label="Size 1200" placeholder="1200" />
+  <TextInput data-density="compact" aria-label="Compact" placeholder="Compact" />
+  <TextInput aria-label="Default" placeholder="Default" />
+  <TextInput data-density="comfortable" aria-label="Comfortable" placeholder="Comfortable" />
 </div>
 
 ## Start and end
@@ -102,7 +101,7 @@ looks. The focus ring shows only for keyboard focus.
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Height | `hds/sem/measure/size/{size}` |
+| Height | `hds/sem/measure/control/1000` (density moves it one step) |
 | Padding and gap | `hds/sem/measure/space/{step}` |
 | Frame colors, by state | `hds/sem/color/field/{default,hover,focus,error,disabled}/{bg,fg,border}` |
 | Placeholder | `hds/sem/color/field/{state}/placeholder` |
@@ -114,7 +113,7 @@ looks. The focus ring shows only for keyboard focus.
 ## Owner notes
 
 - Base UI mapping: wraps `@base-ui/react/input` 1.8.0.
-- Extension decisions: `size` sets a data attribute. `start` and `end` are slot props, the
+- Extension decisions: `data-density` replaces the `size` prop. `start` and `end` are slot props, the
   first use of that rule in `docs/api-conventions.md`. `type` is removed, and each typed
   field is its own component.
 - Known constraints: the `Icon` glyph names need the Material Symbols font, and the client

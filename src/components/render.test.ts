@@ -28,8 +28,8 @@ test('Button: Base UI button with action classes and variant', () => {
 test('every component renders with its hds classes', () => {
   const H = hds;
   const cases: [string, ReturnType<typeof h>, RegExp[]][] = [
-    ['TextInput', h(H.TextInput, { placeholder: 'x', start: 's', end: 'e' }),
-      [/<div[^>]*class="hds-control hds-text-input"/, /hds-text-input__start/, /<input[^>]*type="text"[^>]*class="hds-control__input"/, /hds-text-input__end/]],
+    ['TextInput', h(H.TextInput, { 'data-density': 'compact', placeholder: 'x', start: 's', end: 'e' }),
+      [/<div[^>]*class="hds-control hds-text-input"[^>]*data-density="compact"/, /hds-text-input__start/, /<input[^>]*type="text"[^>]*class="hds-control__input"/, /hds-text-input__end/]],
     ['PasswordInput', h(H.PasswordInput, { start: 's' }),
       [/hds-control hds-text-input"/, /<input[^>]*type="password"/, /autoComplete="current-password"|autocomplete="current-password"/, /aria-pressed="false"/, /aria-label="Show password"/, />visibility</]],
     ['SearchInput', h(H.SearchInput, { defaultValue: 'q' }),

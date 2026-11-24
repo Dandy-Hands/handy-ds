@@ -52,7 +52,6 @@ in one component. `Checkbox.Group` is the group.
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `'500' \| '600' \| '800'` | `'500'` | Size of the icon. `500`: the standard checkbox. `600`: roomy forms. `800`: large, for touch layouts. |
 | `checked` / `defaultChecked` | `boolean` | — | The controlled / initial tick state. |
 | `indeterminate` | `boolean` | `false` | Shows the indeterminate icon: the box stands for a partly selected set. |
 | `onCheckedChange` | `(checked: boolean, eventDetails) => void` | — | Called when the box is ticked or unticked. |
@@ -76,15 +75,14 @@ in one component. `Checkbox.Group` is the group.
 
 Event handlers, form props, `render`, and `children` appear here only. They have no section below.
 
-## Size
+## Density
 
-The icon size axis. Each step is a `measure/size` token. The square drawn inside the icon is
-about three quarters of the step.
+Checkbox has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={row}>
-  <Field.Root><Field.Label><Checkbox size="500" defaultChecked />500</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox size="600" defaultChecked />600</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox size="800" defaultChecked />800</Field.Label></Field.Root>
+  <Field.Root><Field.Label><Checkbox data-density="compact" defaultChecked />Compact</Field.Label></Field.Root>
+  <Field.Root><Field.Label><Checkbox defaultChecked />Default</Field.Label></Field.Root>
+  <Field.Root><Field.Label><Checkbox data-density="comfortable" defaultChecked />Comfortable</Field.Label></Field.Root>
 </div>
 
 ## Checked
@@ -141,7 +139,7 @@ in every state.
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Icon size and box | `hds/sem/measure/size/{size}` |
+| Icon size and box | `hds/sem/measure/control/500` (density moves it one step) |
 | Unticked icon | `hds/sem/color/field/default/border`, hover `hds/sem/color/field/hover/border` |
 | Ticked and indeterminate icon | `hds/sem/color/field/checked/bg` |
 | Invalid icon | `hds/sem/color/field/error/border` |
@@ -153,7 +151,7 @@ in every state.
 ## Owner notes
 
 - Base UI mapping: wraps `@base-ui/react/checkbox` and `@base-ui/react/checkbox-group` 1.8.0.
-- Extension decisions: `size` and `orientation` set data attributes. `Checkbox` has no
+- Extension decisions: `orientation` sets a data attribute. `data-density` replaces the `size` prop. `Checkbox` has no
   `Indicator` part. It renders three `Icon` elements and the CSS shows one.
 - Known constraints: the icons need the Material Symbols font, and the client loads it. If
   the font does not load, the box shows the words "check_box". The checkbox takes no

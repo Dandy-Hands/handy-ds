@@ -10,7 +10,7 @@ Avatar shows a person's photo in a round frame, with initials or an icon when th
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'800' \| '1000' \| '1200' \| '1600'` | `'1000'` | Width and height. `800`: small, for dense lists and inline use. `1000`: the standard avatar. `1200`: large, for headers. `1600`: extra large, for profile cards. The initials size follows. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Width and height, the same names as Text. `sm` (32px): dense lists and inline use. `md` (40px): the standard avatar. `lg` (64px): headers and profile cards. The initials size follows. |
 | `children` | `ReactNode` | — | The parts: `Avatar.Image` and `Avatar.Fallback`. |
 
 ### Parts
@@ -39,7 +39,7 @@ Avatar and its parts accept no other props.
 ```
 
 ```tsx
-<Avatar.Root size="1600">
+<Avatar.Root size="lg">
   <Avatar.Fallback><Icon>person</Icon></Avatar.Fallback>
 </Avatar.Root>
 ```

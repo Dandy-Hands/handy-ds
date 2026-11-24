@@ -47,7 +47,6 @@ Built on the shared input base, which wraps Base UI's `Input`. The base is inter
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `end` | `ReactNode` | — | Content after the text, such as a badge or a button. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial text. |
 | `onValueChange` | `(value: string, eventDetails) => void` | — | Called when the text changes. |
@@ -63,14 +62,14 @@ Built on the shared input base, which wraps Base UI's `Input`. The base is inter
 
 Event handlers, form props, and `render` appear here only. They have no section below.
 
-## Size
+## Density
 
-The size axis. Each step is a `measure/size` token and sets the height.
+EmailInput has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={col}>
-  <EmailInput size="800" aria-label="Size 800" placeholder="800" />
-  <EmailInput size="1000" aria-label="Size 1000" placeholder="1000" />
-  <EmailInput size="1200" aria-label="Size 1200" placeholder="1200" />
+  <EmailInput data-density="compact" aria-label="Compact" placeholder="Compact" />
+  <EmailInput aria-label="Default" placeholder="Default" />
+  <EmailInput data-density="comfortable" aria-label="Comfortable" placeholder="Comfortable" />
 </div>
 
 ## Validation

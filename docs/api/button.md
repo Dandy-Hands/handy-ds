@@ -9,7 +9,6 @@ Button triggers an action the user takes in place, such as submitting a form, sa
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `'primary' \| 'secondary' \| 'tertiary' \| 'danger'` | `'primary'` | Role and weight. `primary`: the view's main action. `secondary`: supporting actions next to the main one. `tertiary`: low-weight inline actions. `danger`: destructive actions. |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Button height. `800`: dense toolbars and compact layouts. `1000`: the standard button. `1200`: large, for hero and marketing areas. The label size follows. |
 | `width` | `'auto' \| 'full'` | `'auto'` | `auto`: fits the content. `full`: fills the width of its container. |
 | `loading` | `boolean` | `false` | Shows a spinner, sets `aria-busy="true"`, and blocks clicks while the action runs. The width does not change. |
 | `disabled` | `boolean` | — | Makes the button visible but inert. |
@@ -28,7 +27,7 @@ All other standard button attributes (`aria-*`, `form*`, `name`, `id`, ...) and 
 ```
 
 ```tsx
-<Button variant="secondary" size="1200" width="full" loading={isSaving}>
+<Button variant="secondary" data-density="comfortable" width="full" loading={isSaving}>
   {isSaving ? 'Saving…' : 'Save draft'}
 </Button>
 ```

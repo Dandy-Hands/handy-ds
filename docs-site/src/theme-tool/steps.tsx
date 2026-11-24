@@ -571,7 +571,7 @@ export function Typography({ state, d, theme, set, mode }: StepProps) {
   // Resolved step of one text style token, read back from the semantic token template.
   // Leading has no role token (one per size, in rem), so it reads the driver value.
   const step = (name: string) => {
-    const [role, prop] = name.split('/') as [keyof typeof TEXT_STYLES, string];
+    const [role, prop] = name.split('/') as [(typeof TEXT_ROLE)[number], string];
     if (prop === 'leading') return d.typography.styles[role]?.leading ?? TEXT_STYLES[role].leading;
     return theme.other[`hds/sem/typography/${name}`].replace(/[{}]/g, '').split('/').pop()!;
   };

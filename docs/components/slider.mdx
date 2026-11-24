@@ -55,7 +55,6 @@ thumbs, so those three parts are not exported.
 | `largeStep` | `number` | `10` | The distance for Page Up, Page Down, and Shift with an arrow key. |
 | `minStepsBetweenValues` | `number` | `0` | The smallest number of steps between two thumbs in a range slider. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `horizontal`: the track runs left to right. `vertical`: the track runs bottom to top and fills the height of its parent. |
-| `size` | `'200' \| '300' \| '400'` | `'300'` | Track height. `200`: a thin track. `300`: the standard track. `400`: a thick track. The thumb is larger than the track in every size. Text size does not change. |
 | `disabled` | `boolean` | `false` | The user cannot change the value. |
 | `name` | `string` | — | The field name when a form is submitted. |
 | `form` | `string` | — | The `id` of the form that owns the slider, when the slider is outside the form. |
@@ -83,22 +82,21 @@ thumbs, so those three parts are not exported.
 | `getAriaLabel` | `(index: number) => string` | — | Returns the screen reader name of the thumb at `index`. Set it for a range slider. |
 | `getAriaValueText` | `(formattedValue, value, index) => string` | — | Returns the text that screen readers announce for a thumb in place of the number. |
 
-## Size
+## Density
 
-The size sets the track height. The thumb is two steps larger than the track. The
-label and value text keep their size.
+Slider has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change. The track and thumb heights follow the density.
 
-### size="200"
+### compact
 
-<Slider.Root defaultValue={40} size="200"><Slider.Label>Volume</Slider.Label><Slider.Value /><Slider.Control /></Slider.Root>
+<Slider.Root defaultValue={40} data-density="compact"><Slider.Label>Volume</Slider.Label><Slider.Value /><Slider.Control /></Slider.Root>
 
-### size="300"
+### default
 
-<Slider.Root defaultValue={40} size="300"><Slider.Label>Volume</Slider.Label><Slider.Value /><Slider.Control /></Slider.Root>
+<Slider.Root defaultValue={40}><Slider.Label>Volume</Slider.Label><Slider.Value /><Slider.Control /></Slider.Root>
 
-### size="400"
+### comfortable
 
-<Slider.Root defaultValue={40} size="400"><Slider.Label>Volume</Slider.Label><Slider.Value /><Slider.Control /></Slider.Root>
+<Slider.Root defaultValue={40} data-density="comfortable"><Slider.Label>Volume</Slider.Label><Slider.Value /><Slider.Control /></Slider.Root>
 
 ## Range
 
@@ -130,7 +128,7 @@ A vertical Slider fills the height of its parent. The parent below is 200px high
 | ---- | -------------- |
 | Root gaps | `hds/sem/measure/space/100` (rows), `hds/sem/measure/space/200` (Label to Value) |
 | Track color | `hds/sem/color/surface/sunken/bg`, disabled `hds/sem/color/field/disabled/bg` |
-| Track height | `hds/sem/measure/size/{size}` |
+| Track height | `hds/sem/measure/control/300` (density moves it one step) |
 | Track radius | `hds/sem/radius/round` |
 | Fill | `hds/sem/color/field/checked/bg`, invalid `hds/sem/color/field/error/border`, disabled `hds/sem/color/field/disabled/fg` |
 | Thumb size | `hds/sem/measure/size/{size + 2 steps}` (400, 500, 600) |
@@ -145,8 +143,8 @@ A vertical Slider fills the height of its parent. The parent below is 200px high
 
 - Base UI mapping: wraps `@base-ui/react/slider`. `Slider.Control` renders the track,
   the fill, and one thumb for each value, so a caller cannot assemble them wrongly.
-- Extension decisions: `size` is the track height with the same steps as Meter and
-  Progress (`200`, `300`, `400`). The thumb is two steps larger. There is no length prop:
+- Extension decisions: The track height follows `data-density`, as Meter and Progress.
+  The thumb is two steps larger. The `size` prop is removed. There is no length prop:
   a vertical Slider fills its parent. The removal of `className` and `style` is a
   recorded break of the escape-hatch rule.
 - Known constraints: the track is low contrast on purpose (`surface/sunken/bg`). The

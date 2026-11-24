@@ -8,7 +8,6 @@ NumberInput is a single-line field for an exact number, such as a price, an amou
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `steppers` | `boolean` | `false` | Shows a − button at the start edge and a + button at the end edge. The arrow keys step the value with or without the buttons. |
 | `start` | `ReactNode` | — | Content before the number, such as an icon. |
 | `end` | `ReactNode` | — | Content after the number, such as a unit or a button. |

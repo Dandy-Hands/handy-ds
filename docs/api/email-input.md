@@ -8,7 +8,6 @@ EmailInput is a single-line field for one email address. It shows a mail icon, a
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'800' \| '1000' \| '1200'` | `'1000'` | Height of the field. `800`: compact, for dense layouts. `1000`: standard. `1200`: large, for touch layouts. |
 | `end` | `ReactNode` | — | Content after the text, such as a badge or a button. |
 | `value` / `defaultValue` | `string` | `''` | The controlled / initial text. The browser trims spaces at both ends. |
 | `onValueChange` | `(value: string, eventDetails) => void` | — | Called when the text changes. |

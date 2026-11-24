@@ -119,7 +119,7 @@ function Dashboard() {
           </tbody>
         </Table>
         <Separator />
-        <div className="row"><Button size="800">Export</Button><Button size="800" variant="secondary">Filter</Button><Button size="800" variant="danger">Delete</Button></div>
+        <div className="row" data-density="compact"><Button>Export</Button><Button variant="secondary">Filter</Button><Button variant="danger">Delete</Button></div>
       </Card>
     </main>
   );

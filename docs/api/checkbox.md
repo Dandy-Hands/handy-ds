@@ -10,7 +10,6 @@ Checkbox is a yes/no control, or one of several picked from a few options. Use i
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'500' \| '600' \| '800'` | `'500'` | Size of the checkbox icon. `500`: standard. `600`: roomy forms. `800`: large, for touch layouts. |
 | `checked` / `defaultChecked` | `boolean` | — | The controlled / initial tick state. |
 | `indeterminate` | `boolean` | `false` | Shows a dash: the box stands for a partly selected set. |
 | `onCheckedChange` | `(checked: boolean, eventDetails) => void` | — | Called when the box is ticked or unticked. |

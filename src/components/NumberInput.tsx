@@ -27,6 +27,8 @@ export interface NumberInputProps extends RootProps, InputAttributes {
   end?: ReactNode;
   /** Class for the outer frame. */
   className?: string;
+  /** Goes on the outer frame, so the frame height and padding follow it. */
+  'data-density'?: 'compact' | 'default' | 'comfortable';
 }
 
 // A press on the frame or on plain slot content focuses the input; a button or link keeps its own press.
@@ -38,7 +40,7 @@ const focusInput = (e: PointerEvent<HTMLDivElement>) => {
 };
 
 /** Single-line number field, themed by `hds/sem/color/field/*`. Arrow keys step the value; `steppers` adds buttons. */
-export function NumberInput({ steppers = false, start, end, className, ...props }: NumberInputProps) {
+export function NumberInput({ steppers = false, start, end, className, 'data-density': density, ...props }: NumberInputProps) {
   const root: Record<string, unknown> = {};
   const input: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(props)) {
@@ -48,6 +50,7 @@ export function NumberInput({ steppers = false, start, end, className, ...props 
     <BaseNumberField.Root {...root} className="hds-number-input">
       <BaseNumberField.Group
         className={className ? `hds-control hds-text-input ${className}` : 'hds-control hds-text-input'}
+        data-density={density}
         data-steppers={steppers ? '' : undefined}
         onPointerDown={focusInput}
       >

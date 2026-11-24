@@ -18,10 +18,12 @@ export interface InputProps extends Omit<ComponentProps<typeof BaseInput>, 'type
   end?: ReactNode;
   /** Class for the outer frame. */
   className?: string;
+  /** Goes on the outer frame, so the frame height and padding follow it. */
+  'data-density'?: 'compact' | 'default' | 'comfortable';
 }
 
 /** Frame, input, and start and end slots. Each public input sets `type` (or `render`) and its own defaults. */
-export function Input({ start, end, className, ref, ...props }: InputProps) {
+export function Input({ start, end, className, ref, 'data-density': density, ...props }: InputProps) {
   const input = useRef<HTMLInputElement | null>(null);
   const setRef: Ref<HTMLInputElement> = (el) => {
     input.current = el;
@@ -35,7 +37,7 @@ export function Input({ start, end, className, ref, ...props }: InputProps) {
     input.current?.focus();
   };
   return (
-    <div className={className ? `hds-control hds-text-input ${className}` : 'hds-control hds-text-input'} onPointerDown={focusInput}>
+    <div className={className ? `hds-control hds-text-input ${className}` : 'hds-control hds-text-input'} data-density={density} onPointerDown={focusInput}>
       {start != null && <span className="hds-text-input__start">{start}</span>}
       <BaseInput {...props} ref={setRef} className="hds-control__input" />
       {end != null && <span className="hds-text-input__end">{end}</span>}

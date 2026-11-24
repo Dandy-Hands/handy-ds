@@ -78,7 +78,7 @@ and the other parts compose the widget.
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `data-size` | `'800' \| '1000' \| '1200'` | `'1000'` | Input group control size. `800` — dense layouts. `1000` — default. `1200` — large form contexts. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | inherited | Input group height and padding. `compact` — dense layouts. `comfortable` — large form contexts. Also works on an ancestor. |
 
 `render`, `ref`, and standard attributes are passthrough on every part — they appear here only, never get their own section.
 
@@ -150,17 +150,17 @@ With `multiple`, each selection becomes a chip with its own remove button.
   </Combobox.Portal>
 </Combobox.Root>
 
-## Input group size
+## Input group density
 
-The input group reads the Input/Field control look. `data-size` picks the
+The input group reads the Input/Field control look. `data-density` picks the
 control height and padding; options always read the md action measure.
 
-### 800
+### compact
 
 Dense layouts and compact forms.
 
 <Combobox.Root items={['Japan', 'Norway', 'Portugal']} defaultValue="Norway">
-  <Combobox.InputGroup data-size="800">
+  <Combobox.InputGroup data-density="compact">
     <Combobox.Input placeholder="Filter…" />
     <Combobox.Trigger />
   </Combobox.InputGroup>
@@ -180,12 +180,12 @@ Dense layouts and compact forms.
   </Combobox.Portal>
 </Combobox.Root>
 
-### 1000
+### default
 
 Default.
 
 <Combobox.Root items={['Japan', 'Norway', 'Portugal']} defaultValue="Norway">
-  <Combobox.InputGroup data-size="1000">
+  <Combobox.InputGroup>
     <Combobox.Input placeholder="Filter…" />
     <Combobox.Trigger />
   </Combobox.InputGroup>
@@ -205,12 +205,12 @@ Default.
   </Combobox.Portal>
 </Combobox.Root>
 
-### 1200
+### comfortable
 
 Large form contexts.
 
 <Combobox.Root items={['Japan', 'Norway', 'Portugal']} defaultValue="Norway">
-  <Combobox.InputGroup data-size="1200">
+  <Combobox.InputGroup data-density="comfortable">
     <Combobox.Input placeholder="Filter…" />
     <Combobox.Trigger />
   </Combobox.InputGroup>
@@ -281,7 +281,7 @@ value does not have to come from the list. No chips parts, no item indicator.
   Autocomplete the same way. Types like `Combobox.Root.Props` come from Base UI.
 - Extension decisions: deliberately none — "no handy-ds props" is the
   components.md contract. Overrides go through part props (e.g.
-  `data-size="1200"` on `InputGroup`). Chips read Action secondary via the
+  `data-density="comfortable"` on `InputGroup`). Chips read Action secondary via the
   no-priority Action default, per the Wave 5 part table.
 - Known constraints: the chip cross-borrows two input measure tokens for
   padding/gap — if a spacing token set lands (open gap 13), chips should move

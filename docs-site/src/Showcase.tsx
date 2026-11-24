@@ -59,7 +59,7 @@ export function ShowcaseBody() {
           <Button>Primary</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="tertiary">Tertiary</Button>
-          <Icon tone="accent" size="800" label="Accent icon"><Star /></Icon>
+          <Icon tone="accent" size="lg" label="Accent icon"><Star /></Icon>
         </div>
         <div className="row">
           <TextInput placeholder="Email in a hero" />
@@ -124,7 +124,7 @@ export function ShowcaseBody() {
             <Field.Root><Field.Label><Checkbox defaultChecked />Subscribe</Field.Label></Field.Root>
             <Field.Root><Field.Label><Checkbox indeterminate />Some selected</Field.Label></Field.Root>
             <Field.Root disabled><Field.Label><Checkbox defaultChecked />Disabled checked</Field.Label></Field.Root>
-            <div className="row"><TextInput size="800" placeholder="800" /><TextInput placeholder="1000" /><TextInput size="1200" placeholder="1200" /></div>
+            <div className="row"><TextInput data-density="compact" placeholder="Compact" /><TextInput placeholder="Default" /><TextInput data-density="comfortable" placeholder="Comfortable" /></div>
             <TextInput disabled placeholder="Disabled" />
             <Button type="submit">Submit</Button>
           </Form>
@@ -289,9 +289,9 @@ export function ShowcaseBody() {
           <Text variant="label">Label</Text> <Text variant="caption">Caption</Text>
           <Separator tone="strong" />
           <div className="row">
-            <Icon tone="default" size="800" label="Default"><Star /></Icon>
-            <Icon tone="muted" size="800" label="Secondary"><Star /></Icon>
-            <Icon tone="accent" size="800" label="Accent"><Star /></Icon>
+            <Icon tone="default" size="lg" label="Default"><Star /></Icon>
+            <Icon tone="muted" size="lg" label="Secondary"><Star /></Icon>
+            <Icon tone="accent" size="lg" label="Accent"><Star /></Icon>
           </div>
         </Card>
       </main>

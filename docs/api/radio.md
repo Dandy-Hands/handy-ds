@@ -11,7 +11,6 @@ Radio is one choice out of two to five options that stay visible. Use it when th
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `string` | — | Identifies the radio in its `Radio.Group`, and is the value submitted when it is selected. Required. |
-| `size` | `'500' \| '600' \| '800'` | `'500'` | Size of the radio icon. `500`: standard. `600`: roomy forms. `800`: large, for touch layouts. |
 | `disabled` | `boolean` | `false` | Makes the radio visible but inert. |
 | `readOnly` | `boolean` | `false` | Shows the state but blocks changes. |
 | `required` | `boolean` | `false` | The user must choose a value before the form submits. |
