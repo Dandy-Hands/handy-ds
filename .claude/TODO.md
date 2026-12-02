@@ -74,7 +74,7 @@ Running list of planned work. Add an item when the user asks for new work. Check
   - [x] Code for Field, Fieldset, and Form (2026-12-02). Checkbox, Switch, and Radio take their label as `children` (shared `choice.css`). All docs pages, the showcase, the theme preview, and the PWA example use the new shapes. `npm test`, `npm run build`, and `npm run test:e2e` pass.
   - [x] Docs pages (2026-12-02): `field.mdx` rewritten, new `fieldset.mdx` and `form.mdx`, page prose fixed.
   - [x] API docs, `docs/rules.md`, `docs/components.md`, and `docs/api-conventions.md` use the new Field and the `children` labels (2026-12-02).
-  - [ ] `docs/components.md` is stale outside the Field section: it still lists `size` and `data-size` props that the dimension grid work removed. Ask the user before fixing.
+  - [x] Deleted `docs/components.md` (2026-12-02): a stale copy of the API docs. `docs/rules.md` now points agents to `docs/api/index.md`.
   - [ ] Figma: Field, Fieldset, and the Checkbox, Switch, and Radio label.
 - [ ] Create a date and time component set (future, not part of the input work): `Calendar`, `DatePicker` (with `range`), later `TimeField`. Values are ISO strings (`"2026-10-15"`), range is `{ start, end }`. Needs a spec interview and maybe new semantic tokens (today, in-range, range start and end, outside month). Base UI has no calendar.
 - [ ] Carousel (spec reviewed 2026-10-29: `docs/component-specs/carousel/spec.md`, API doc `docs/api/carousel.md`). One `effect` prop (`slide`, `peek`, `stack`, `fade`), `Carousel.Slide` part, autoplay with `interval` and `duration` in milliseconds. Next: code, Figma, docs. Demo: https://claude.ai/artifact/ApjtMyC3tvcMBWp7LXE1aV

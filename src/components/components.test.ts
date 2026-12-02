@@ -28,17 +28,17 @@ test('every component CSS rule lives in an hds layer', () => {
   }
 });
 
-// docs/components.md is what a consuming agent reads. A component that ships without an entry
+// docs/api/index.md is what a consuming agent reads first. A component that ships without a row
 // there is invisible to every agent building a client app, so shipping one is a test failure.
-test('every exported component has an entry in docs/components.md', () => {
+test('every exported component has a row in docs/api/index.md', () => {
   const index = readFileSync(new URL('../index.ts', dir), 'utf8');
   const exported = (index.match(/export \{([^}]*)\}/g) ?? [])
     .flatMap((line) => line.replace(/export \{|\}/g, '').split(','))
     .map((name) => name.trim())
     .filter((name) => name && !name.startsWith('type '));
-  const headings = new Set(
-    (readFileSync(new URL('../../docs/components.md', dir), 'utf8').match(/^### .+$/gm) ?? [])
-      .flatMap((h) => h.slice(4).split(',').map((name) => name.trim())),
-  );
-  for (const name of exported) assert.ok(headings.has(name), `docs/components.md has no "### ${name}" entry`);
+  const api = readFileSync(new URL('../../docs/api/index.md', dir), 'utf8');
+  // A part of a family (Toggle, useToast) may be named in backticks in its family's row instead.
+  for (const name of exported) {
+    assert.ok(api.includes(`| ${name} |`) || api.includes('`' + name + '`'), `docs/api/index.md does not name ${name}`);
+  }
 });

@@ -32,7 +32,7 @@ import { Button } from 'handy-ds';
 Point the project's agents at the library docs. Add this to the client project's `CLAUDE.md`:
 
 ```markdown
-UI comes from handy-ds. Pick components with `node_modules/handy-ds/docs/components.md`.
+UI comes from handy-ds. Pick components with `node_modules/handy-ds/docs/api/index.md`, then read only the API pages you need.
 Theming, contexts and app-CSS rules: `node_modules/handy-ds/docs/rules.md`. Never restyle a component with `className`.
 ```
 
@@ -139,7 +139,7 @@ Never edit component CSS or override `--hds-*` properties in app CSS to theme a 
 
 **Layout rule:** use the smallest layout component that fits: `Stack`, `Inline`, or `Tiles` first. Use `Flex` or `Grid` only when none of them fits. Write your own CSS only for a layout that none of them covers, and use token variables in it.
 
-Props, use-when and don't-use-when for every component: `docs/components.md` (`node_modules/handy-ds/docs/components.md` in a client app).
+Purpose and use-when for every component: `docs/api/index.md` (`node_modules/handy-ds/docs/api/index.md` in a client app). Props and examples: the linked page in `docs/api/`.
 
 Compound components (`Select`, `Menu`, `Dialog`, ...) have the same parts and props as Base UI's. Use Base UI's docs for structure and behavior (`node_modules/@base-ui/react/docs/react/components/*.md`). handy-ds only adds styling. Examples of every component: the Overview page of the docs site (`npm run dev`).
 

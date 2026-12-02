@@ -110,5 +110,5 @@ Notes:
 
 - `Slider.tsx` exports `Slider = { Root, Label, Value, Control }`. `Root` is a function component that sets `data-size`, passes `thumbAlignment="edge"`, and puts the length of `value ?? defaultValue` in a small context. `Control` reads that length and renders `BaseSlider.Control` > `Track` > `Indicator`, then one `Thumb` with `index={i}` for each value. Export `SliderSize`.
 - A `Slider.Root` inside `Field.Root` gets the Field state attributes from Base UI. Check the invalid look in the docs example.
-- Add `Slider` to `src/index.ts` under the Field controls. Add it to `docs/components.md`, `docs/rules.md`, and `docs-site/src/Showcase.tsx`.
+- Add `Slider` to `src/index.ts` under the Field controls. Add it to `docs/api/index.md`, `docs/rules.md`, and `docs-site/src/Showcase.tsx`.
 - Write `e2e/slider.spec.ts` only for behavior Base UI does not provide. None is expected.

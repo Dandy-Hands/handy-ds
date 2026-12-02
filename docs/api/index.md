@@ -13,7 +13,7 @@ Every public component: name, purpose, when to use it, and its API page.
 | Toolbar | A row of related controls with roving focus | Grouped buttons, toggles, or menu buttons that act on one thing | No | [toolbar.md](toolbar.md) |
 | Switch | An instant on/off control | A setting that takes effect immediately, not a form value | No | [switch.md](switch.md) |
 | Tabs | Switches between views in one place | One panel visible at a time in the same region | Yes | [tabs.md](tabs.md) |
-| Menu | A list of commands in a popup | Actions or navigation inside a button, input, or context press | No | [menu.md](menu.md) |
+| Menu | A list of commands in a popup (`Menubar` for an app-style menu row, `ContextMenu` for a right-click menu) | Actions or navigation inside a button, input, or context press | No | [menu.md](menu.md) |
 | NavigationMenu | A site or section navigation bar | Primary navigation across pages or views | Yes | [navigation-menu.md](navigation-menu.md) |
 | Field | One form value: label, input, help text, error | Wrap each labelled input; use a Fieldset for a group of inputs | No | [field.md](field.md) |
 | Fieldset | A heading over a group of Fields | Two or more Fields that belong together, such as an address; not for one Field | No | [fieldset.md](fieldset.md) |
@@ -31,7 +31,7 @@ Every public component: name, purpose, when to use it, and its API page.
 | Radio | Pick one of 2–5 visible options (`Radio.Group` holds them) | The user must see all options and choose exactly one | No | [radio.md](radio.md) |
 | Slider | Picks a number or a range by dragging a thumb along a track | An approximate value inside a known range; use NumberInput for an exact number | No | [slider.md](slider.md) |
 | Select | A compact single-choice dropdown | One choice from many options in little space | No | [select.md](select.md) |
-| Combobox | An input that filters options or accepts free text | Long option lists, or a value the user may type | No | [combobox.md](combobox.md) |
+| Combobox | An input that filters options or accepts free text (`Autocomplete` for free text with suggestions) | Long option lists, or a value the user may type | No | [combobox.md](combobox.md) |
 | Card | A surface box for related content; a link card is clickable as a whole | Grouping content at a chosen elevation; not for spacing alone (Stack, Grid) or a page band (Section) | Yes | [card.md](card.md) |
 | Carousel | Shows a set of peer items one view at a time, with arrows, dots, swipe, and optional autoplay | Browsing case studies, products, testimonials, or hero messages; not for content every user must read | Yes | [carousel.md](carousel.md) |
 | Dialog | A box over the page for a short task that blocks the page | The user must finish or dismiss a task; AlertDialog confirms destructive actions; Drawer for longer content from an edge; Popover keeps the page usable | Yes | [dialog.md](dialog.md) |

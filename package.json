@@ -26,8 +26,7 @@
     "bin",
     "docs/api",
     "docs/components",
-    "docs/rules.md",
-    "docs/components.md"
+    "docs/rules.md"
   ],
   "sideEffects": [
     "*.css"
