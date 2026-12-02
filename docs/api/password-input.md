@@ -25,10 +25,9 @@ All other standard input attributes (`id`, `maxLength`, `aria-*`, ...) and `ref`
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Password</Field.Label>
+<Field label="Password">
   <PasswordInput required />
-</Field.Root>
+</Field>
 ```
 
 ```tsx

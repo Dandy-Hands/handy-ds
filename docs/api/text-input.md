@@ -25,10 +25,9 @@ All other standard input attributes (`id`, `maxLength`, `inputMode`, `autoComple
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Project name</Field.Label>
+<Field label="Project name">
   <TextInput placeholder="Untitled" />
-</Field.Root>
+</Field>
 ```
 
 ```tsx

@@ -15,10 +15,9 @@ moves to the next box as the user types. A paste or an SMS autofill fills the bo
 value is one string.
 
 <div style={col}>
-  <Field.Root>
-    <Field.Label>Verification code</Field.Label>
+  <Field label="Verification code">
     <OtpInput groups={[3, 3]} />
-  </Field.Root>
+  </Field>
 </div>
 
 ## Usage
@@ -69,9 +68,9 @@ Event handlers and form props appear here only. They have no section below.
 OtpInput has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={col}>
-  <Field.Root><Field.Label>Compact</Field.Label><OtpInput data-density="compact" groups={[4]} defaultValue="12" /></Field.Root>
-  <Field.Root><Field.Label>Default</Field.Label><OtpInput groups={[4]} defaultValue="12" /></Field.Root>
-  <Field.Root><Field.Label>Comfortable</Field.Label><OtpInput data-density="comfortable" groups={[4]} defaultValue="12" /></Field.Root>
+  <Field label="Compact"><OtpInput data-density="compact" groups={[4]} defaultValue="12" /></Field>
+  <Field label="Default"><OtpInput groups={[4]} defaultValue="12" /></Field>
+  <Field label="Comfortable"><OtpInput data-density="comfortable" groups={[4]} defaultValue="12" /></Field>
 </div>
 
 ## Groups
@@ -80,9 +79,9 @@ OtpInput has no size prop. Set `data-density` on it or on an area that holds it.
 is only visual: the value has no separator.
 
 <div style={col}>
-  <Field.Root><Field.Label>Six boxes</Field.Label><OtpInput /></Field.Root>
-  <Field.Root><Field.Label>Three and three</Field.Label><OtpInput groups={[3, 3]} /></Field.Root>
-  <Field.Root><Field.Label>Four groups of two</Field.Label><OtpInput groups={[2, 2, 2, 2]} validationType="alphanumeric" /></Field.Root>
+  <Field label="Six boxes"><OtpInput /></Field>
+  <Field label="Three and three"><OtpInput groups={[3, 3]} /></Field>
+  <Field label="Four groups of two"><OtpInput groups={[2, 2, 2, 2]} validationType="alphanumeric" /></Field>
 </div>
 
 ## Validation type
@@ -91,10 +90,10 @@ is only visual: the value has no separator.
 Rejected characters are dropped.
 
 <div style={col}>
-  <Field.Root><Field.Label>Numeric</Field.Label><OtpInput groups={[4]} validationType="numeric" /></Field.Root>
-  <Field.Root><Field.Label>Alpha</Field.Label><OtpInput groups={[4]} validationType="alpha" /></Field.Root>
-  <Field.Root><Field.Label>Alphanumeric</Field.Label><OtpInput groups={[4]} validationType="alphanumeric" /></Field.Root>
-  <Field.Root><Field.Label>None</Field.Label><OtpInput groups={[4]} validationType="none" /></Field.Root>
+  <Field label="Numeric"><OtpInput groups={[4]} validationType="numeric" /></Field>
+  <Field label="Alpha"><OtpInput groups={[4]} validationType="alpha" /></Field>
+  <Field label="Alphanumeric"><OtpInput groups={[4]} validationType="alphanumeric" /></Field>
+  <Field label="None"><OtpInput groups={[4]} validationType="none" /></Field>
 </div>
 
 ## Mask
@@ -102,7 +101,7 @@ Rejected characters are dropped.
 With `mask`, each character shows as a dot after entry. The value stays the real text.
 
 <div style={col}>
-  <Field.Root><Field.Label>PIN</Field.Label><OtpInput groups={[4]} mask defaultValue="12" /></Field.Root>
+  <Field label="PIN"><OtpInput groups={[4]} mask defaultValue="12" /></Field>
 </div>
 
 ## Invalid
@@ -110,18 +109,16 @@ With `mask`, each character shows as a dot after entry. The value stays the real
 The boxes show the invalid state when the `Field` is invalid.
 
 <div style={col}>
-  <Field.Root invalid>
-    <Field.Label>Code</Field.Label>
+  <Field label="Code" error="The code is not correct." invalid>
     <OtpInput defaultValue="123456" />
-    <Field.Error match>The code is not correct.</Field.Error>
-  </Field.Root>
+  </Field>
 </div>
 
 ## Disabled and read-only
 
 <div style={col}>
-  <Field.Root><Field.Label>Disabled</Field.Label><OtpInput disabled defaultValue="12" /></Field.Root>
-  <Field.Root><Field.Label>Read-only</Field.Label><OtpInput readOnly defaultValue="123456" /></Field.Root>
+  <Field label="Disabled"><OtpInput disabled defaultValue="12" /></Field>
+  <Field label="Read-only"><OtpInput readOnly defaultValue="123456" /></Field>
 </div>
 
 ## Anatomy

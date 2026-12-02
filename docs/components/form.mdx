@@ -1,0 +1,128 @@
+---
+title: Form
+category: Form structure
+order: 10.2
+---
+
+import { Button, EmailInput, Field, Fieldset, Form, Text, TextInput } from 'handy-ds';
+import { useState } from 'react';
+
+export const col = { display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 360 };
+
+export function SubmitDemo() {
+  const [sent, setSent] = useState(null);
+  return (
+    <div style={col}>
+      <Form onFormSubmit={(values) => setSent(values)}>
+        <Field label="Email"><EmailInput name="email" required /></Field>
+        <Fieldset legend="Shipping address">
+          <Field label="Street"><TextInput name="street" /></Field>
+          <Field label="City"><TextInput name="city" /></Field>
+        </Fieldset>
+        <Button type="submit">Save</Button>
+      </Form>
+      {sent && <Text variant="caption">Sent: {JSON.stringify(sent)}</Text>}
+    </div>
+  );
+}
+
+export function ServerErrorDemo() {
+  const [errors, setErrors] = useState({});
+  return (
+    <div style={col}>
+      <Form errors={errors} onFormSubmit={() => setErrors({ username: 'This username is taken.' })}>
+        <Field label="Username"><TextInput name="username" defaultValue="jane" /></Field>
+        <Button type="submit">Create account</Button>
+      </Form>
+    </div>
+  );
+}
+
+export function ModeDemo({ mode }) {
+  return (
+    <div style={col}>
+      <Form validationMode={mode} onFormSubmit={() => {}}>
+        <Field label="Email" error="Enter a valid email."><EmailInput name="email" required /></Field>
+        <Button type="submit">Save</Button>
+      </Form>
+    </div>
+  );
+}
+
+# Form
+
+Form holds Fields and Fieldsets, checks them, and gives their values to `onFormSubmit` as one
+object keyed by input `name`. Submit with a normal `<Button type="submit">`.
+
+<SubmitDemo />
+
+## Usage
+
+Give every input a `name`: the values and the server errors use it. Submit with
+`<Button type="submit">`. Put server errors in `errors`, keyed by input `name`. Do not use
+the native `onSubmit` or `action`. Use `onFormSubmit`.
+
+## Base UI API
+
+Form wraps `@base-ui/react/form`.
+
+| Element | Notes |
+| ------- | ----- |
+| `onFormSubmit` | Exposed. Runs only when every Field is valid. The page does not reload. |
+| `errors` | Exposed. Keys match the input `name`. |
+| `validationMode` | Exposed. Applies to every Field in the form. |
+| `actionsRef` | Removed. No use is known. |
+| Native `onSubmit`, `action` | Not documented. One method to submit. The types still accept them. |
+
+## Extension API
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `onFormSubmit` | `(values, eventDetails) => void` | — | Called on submit when every Field is valid. `values` is keyed by input `name`. |
+| `errors` | `Record<string, string \| string[]>` | — | Server errors, keyed by input `name`. |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When Fields check their values. |
+| `children` | `ReactNode` | — | Fields, Fieldsets, and the submit Button. |
+| `className` | `string` | — | Class for the form element. |
+
+## Server errors
+
+Press Create account. The server example puts an error on the `username` Field.
+
+<ServerErrorDemo />
+
+## Validation mode
+
+Type a bad email, then move focus out of the input.
+
+### onSubmit
+
+Checks on submit, then again on each change.
+
+<ModeDemo mode="onSubmit" />
+
+### onBlur
+
+Checks when an input loses focus.
+
+<ModeDemo mode="onBlur" />
+
+### onChange
+
+Checks on each change.
+
+<ModeDemo mode="onChange" />
+
+## Anatomy
+
+| Part | Semantic token |
+| ---- | -------------- |
+| Gap between children | `hds/sem/measure/space/600` |
+
+## Owner notes
+
+- Base UI mapping: Form is the Base UI form with the `hds-form` class.
+- Extension decisions (2026-12-02): `onFormSubmit`, `errors`, `validationMode`. Field has
+  no `name`: it reads the name from its input, so `errors` reaches the right Field.
+- Known constraints: the gap is one step larger than the Fieldset gaps, so a Fieldset reads
+  as one group among single Fields. Density does not change the gap.
+- Accessibility: Form adds no roles. Each Field connects its own error to its input.

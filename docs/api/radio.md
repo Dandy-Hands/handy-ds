@@ -2,7 +2,7 @@
 
 ## Usage
 
-Radio is one choice out of two to five options that stay visible. Use it when the user picks exactly one value and the options fit on screen. Put every Radio inside a `Radio.Group`, and name the group with a `Fieldset.Legend`. Don't use it beyond about five options — use Select — or when several values can be picked at once — use Checkbox.
+Radio is one choice out of two to five options that stay visible. Use it when the user picks exactly one value and the options fit on screen. Put every Radio inside a `Radio.Group`, and put the group in a `Fieldset` with a `legend`. Each Radio takes its label as `children`. Don't use it beyond about five options — use Select — or when several values can be picked at once — use Checkbox.
 
 ## Props
 
@@ -37,19 +37,18 @@ The group takes no `className` or `style`.
 ## Examples
 
 ```tsx
-<Fieldset.Root>
-  <Fieldset.Legend>Payment</Fieldset.Legend>
+<Fieldset legend="Payment">
   <Radio.Group defaultValue="card" name="payment">
-    <Field.Label><Radio value="card" />Card</Field.Label>
-    <Field.Label><Radio value="bank" />Bank transfer</Field.Label>
+    <Radio value="card">Card</Radio>
+    <Radio value="bank">Bank transfer</Radio>
   </Radio.Group>
-</Fieldset.Root>
+</Fieldset>
 ```
 
 ```tsx
 <Radio.Group orientation="horizontal" defaultValue="card">
-  <Field.Label><Radio value="card" />Card</Field.Label>
-  <Field.Label><Radio value="cash" disabled />Cash (unavailable)</Field.Label>
+  <Radio value="card">Card</Radio>
+  <Radio value="cash" disabled>Cash (unavailable)</Radio>
 </Radio.Group>
 ```
 

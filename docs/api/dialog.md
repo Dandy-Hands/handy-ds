@@ -36,10 +36,9 @@ const [open, setOpen] = useState(false);
     </>
   }
 >
-  <Field.Root>
-    <Field.Label>Name</Field.Label>
+  <Field label="Name">
     <TextInput />
-  </Field.Root>
+  </Field>
 </Dialog>
 ```
 

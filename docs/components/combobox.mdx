@@ -87,14 +87,13 @@ and the other parts compose the widget.
 The default. Type to filter, pick one option; the check marks the chosen one.
 
 <Combobox.Root items={['Japan', 'Jordan', 'Norway', 'Portugal']} defaultValue="Norway">
-  <Field.Root>
-  <Field.Label>Country</Field.Label>
+  <Field label="Country">
   <Combobox.InputGroup>
     <Combobox.Input placeholder="Type to filter…" />
     <Combobox.Clear />
     <Combobox.Trigger />
   </Combobox.InputGroup>
-  </Field.Root>
+  </Field>
   <Combobox.Portal>
     <Combobox.Positioner>
       <Combobox.Popup>
@@ -117,8 +116,7 @@ The default. Type to filter, pick one option; the check marks the chosen one.
 With `multiple`, each selection becomes a chip with its own remove button.
 
 <Combobox.Root items={['fast', 'compact', 'accessible', 'typed']} multiple defaultValue={['fast', 'typed']}>
-  <Field.Root>
-  <Field.Label>Tags</Field.Label>
+  <Field label="Tags">
   <Combobox.InputGroup>
     <Combobox.Chips>
       <Combobox.Value>
@@ -132,7 +130,7 @@ With `multiple`, each selection becomes a chip with its own remove button.
     </Combobox.Chips>
     <Combobox.Input placeholder="Add…" />
   </Combobox.InputGroup>
-  </Field.Root>
+  </Field>
   <Combobox.Portal>
     <Combobox.Positioner>
       <Combobox.Popup>

@@ -47,9 +47,9 @@ planned, no Base UI primitive.
 
 ## Tier 3 — Form containers
 
-- [ ] field `[re]`
-- [ ] fieldset `[new]`
-- [ ] form `[new]`
+- [x] field `[re]` (2026-11-30; one component: `label`, `description`, `error`, `invalid`, `validate`, `children`)
+- [x] fieldset `[new]` (2026-12-02; one component: `legend`, `disabled`, `children`)
+- [x] form `[new]` (2026-12-02; `onFormSubmit`, `errors`, `validationMode`, `children`)
 
 ## Tier 4 — Overlays & floating
 

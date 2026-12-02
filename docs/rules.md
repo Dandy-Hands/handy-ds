@@ -104,7 +104,9 @@ Never edit component CSS or override `--hds-*` properties in app CSS to theme a 
 | Switch between views in place | `Tabs` |
 | Site navigation, with dropdowns | `NavigationMenu` |
 | List of commands behind a button | `Menu`. App-style menu row: `Menubar`. Right-click: `ContextMenu` |
-| Text input | `Field.Root` + `Field.Label` + `Field.Control` (+ `Field.Description`, `Field.Error`). Bare `TextInput` only where there's no label (search in a toolbar with `aria-label`) |
+| Text input | `Field` with `label` (+ `description`, `error`) around a `TextInput` or a typed input. Bare `TextInput` only where there's no label (search in a toolbar with `aria-label`) |
+| Group of related inputs under one heading | `Fieldset` with `legend` |
+| Inputs that submit together | `Form` with `onFormSubmit`; every input has a `name` |
 | Exact number (typed, optional +/- steppers) | `NumberInput` |
 | Pick one of 2–5 visible options | `Radio.Group` + `Radio` |
 | Pick one from a long fixed list | `Select` |

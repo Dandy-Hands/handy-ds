@@ -15,7 +15,9 @@ Every public component: name, purpose, when to use it, and its API page.
 | Tabs | Switches between views in one place | One panel visible at a time in the same region | Yes | [tabs.md](tabs.md) |
 | Menu | A list of commands in a popup | Actions or navigation inside a button, input, or context press | No | [menu.md](menu.md) |
 | NavigationMenu | A site or section navigation bar | Primary navigation across pages or views | Yes | [navigation-menu.md](navigation-menu.md) |
-| Field | A labeled form value: label, control, description, error | Any labeled text input; use plain Input only when the label is invisible | No | [field.md](field.md) |
+| Field | One form value: label, input, help text, error | Wrap each labelled input; use a Fieldset for a group of inputs | No | [field.md](field.md) |
+| Fieldset | A heading over a group of Fields | Two or more Fields that belong together, such as an address; not for one Field | No | [fieldset.md](fieldset.md) |
+| Form | Checks Fields and submits their values | Any set of inputs that submits; give every input a `name` | No | [form.md](form.md) |
 | TextInput | A single-line field for free text | A name, a title, or a comment; typed fields (email, phone, password) are separate components | No | [text-input.md](text-input.md) |
 | PasswordInput | A single-line field for a password, with a show/hide button | The user enters or confirms a password | No | [password-input.md](password-input.md) |
 | SearchInput | A single-line field for a search query, with a clear button | The user types a query to find or filter items | No | [search-input.md](search-input.md) |

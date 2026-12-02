@@ -2,7 +2,7 @@
 
 ## Usage
 
-TextArea is a multi-line field for free text, such as a message, a note, or a description. The user drags the bottom edge to change the height. Set `autoGrow` to make the height follow the text, and `maxRows` to stop the growth and scroll. Wrap it in a `Field` when it has a visible label. For a bare TextArea, give it an `aria-label`. Don't use it for one line of text — use TextInput. To show a character count, read the value with `onValueChange` and show the result in `Field.Description`.
+TextArea is a multi-line field for free text, such as a message, a note, or a description. The user drags the bottom edge to change the height. Set `autoGrow` to make the height follow the text, and `maxRows` to stop the growth and scroll. Wrap it in a `Field` when it has a visible label. For a bare TextArea, give it an `aria-label`. Don't use it for one line of text — use TextInput. To show a character count, read the value with `onValueChange` and show the result in the Field `description`.
 
 ## Props
 
@@ -27,10 +27,9 @@ All other standard textarea attributes (`id`, `spellCheck`, `aria-*`, ...) and `
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Message</Field.Label>
+<Field label="Message">
   <TextArea rows={4} />
-</Field.Root>
+</Field>
 ```
 
 ```tsx

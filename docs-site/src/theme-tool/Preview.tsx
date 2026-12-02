@@ -71,17 +71,16 @@ function FormPage() {
       <Card className="wide">
         <Text variant="headline" render={<h1 />}>Request a quote</Text>
         <Form onSubmit={(e) => e.preventDefault()}>
-          <Field.Root><Field.Label>Company</Field.Label><Field.Control placeholder="Acme Inc." /></Field.Root>
-          <Field.Root invalid><Field.Label>Email</Field.Label><Field.Control defaultValue="jane@" /><Field.Error match>Enter a valid email.</Field.Error></Field.Root>
-          <Field.Root>
-            <Fieldset.Root render={<Radio.Group defaultValue="web" />}>
-              <Fieldset.Legend>Project type</Fieldset.Legend>
-              <Field.Item><Field.Label><Radio value="web" />Website</Field.Label></Field.Item>
-              <Field.Item><Field.Label><Radio value="app" />Web app</Field.Label></Field.Item>
-            </Fieldset.Root>
-          </Field.Root>
-          <Field.Root><Field.Label><Checkbox defaultChecked />Send me updates</Field.Label></Field.Root>
-          <Field.Root><Field.Label><Switch />Rush delivery</Field.Label></Field.Root>
+          <Field label="Company"><TextInput placeholder="Acme Inc." /></Field>
+          <Field label="Email" error="Enter a valid email." invalid><TextInput defaultValue="jane@" /></Field>
+          <Fieldset legend="Project type">
+            <Radio.Group defaultValue="web">
+              <Radio value="web">Website</Radio>
+              <Radio value="app">Web app</Radio>
+            </Radio.Group>
+          </Fieldset>
+          <Checkbox defaultChecked>Send me updates</Checkbox>
+          <Switch>Rush delivery</Switch>
           <TextInput disabled placeholder="Budget (set after review)" />
           <div className="row"><Button type="submit">Send request</Button><Button variant="tertiary">Cancel</Button></div>
         </Form>

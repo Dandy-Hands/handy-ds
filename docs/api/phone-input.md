@@ -28,11 +28,9 @@ All other standard input attributes (`id`, `spellCheck`, `aria-*`, ...) and `ref
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Phone</Field.Label>
+<Field label="Phone" error="Enter a 10-digit phone number.">
   <PhoneInput name="phone" required placeholder="(555) 555-5555" />
-  <Field.Error match="patternMismatch">Enter a 10-digit phone number.</Field.Error>
-</Field.Root>
+</Field>
 ```
 
 ```tsx

@@ -1,0 +1,100 @@
+---
+title: Fieldset
+category: Form structure
+order: 10.1
+---
+
+import { Checkbox, Field, Fieldset, Radio, TextInput } from 'handy-ds';
+import { useState } from 'react';
+
+export const col = { display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 360 };
+
+export function DisabledDemo() {
+  const [same, setSame] = useState(true);
+  return (
+    <div style={col}>
+      <Checkbox checked={same} onCheckedChange={setSame}>Same as billing address</Checkbox>
+      <Fieldset legend="Shipping address" disabled={same}>
+        <Field label="Street"><TextInput name="ship-street" /></Field>
+        <Field label="City"><TextInput name="ship-city" /></Field>
+      </Fieldset>
+    </div>
+  );
+}
+
+# Fieldset
+
+Fieldset is a heading, the legend, over a group of Fields that belong together, such as an
+address. A screen reader reads the legend before each input in the group.
+
+<div style={col}>
+  <Fieldset legend="Shipping address">
+    <Field label="Street"><TextInput name="street" autoComplete="street-address" /></Field>
+    <Field label="City"><TextInput name="city" autoComplete="address-level2" /></Field>
+    <Field label="ZIP"><TextInput name="zip" autoComplete="postal-code" /></Field>
+  </Fieldset>
+</div>
+
+## Usage
+
+Use a Fieldset when two or more Fields answer one question or describe one thing. Always
+give it a `legend`. Do not use it for one Field. Use Field. Do not use it only for space
+between Fields. Use Stack.
+
+## Base UI API
+
+Fieldset wraps `@base-ui/react/fieldset`. The parts are internal. None is exported.
+
+| Element | Notes |
+| ------- | ----- |
+| `Fieldset.Root` | Internal. Renders `<fieldset>`. Takes `disabled`. |
+| `Fieldset.Legend` | Internal. Filled from `legend`. |
+| `render` | Removed. Fieldset always renders `<fieldset>`. |
+
+## Extension API
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `legend` | `ReactNode` | — | The group heading. |
+| `disabled` | `boolean` | `false` | Disables every input in the group. |
+| `children` | `ReactNode` | — | The Fields in the group. |
+| `className` | `string` | — | Class for the `<fieldset>`. |
+
+## Disabled
+
+`disabled` disables every input in the group. The legend takes the disabled color. Clear the
+checkbox to turn the group on.
+
+<DisabledDemo />
+
+## Radio group
+
+Put a `Radio.Group` in a Fieldset. The legend names the group.
+
+<div style={col}>
+  <Fieldset legend="Payment method">
+    <Radio.Group defaultValue="card">
+      <Radio value="card">Card</Radio>
+      <Radio value="bank">Bank transfer</Radio>
+    </Radio.Group>
+  </Fieldset>
+</div>
+
+## Anatomy
+
+| Part | Semantic token |
+| ---- | -------------- |
+| Legend | `hds/sem/color/content/strong/fg`, `hds/sem/typography/label/*` at `lg` |
+| Legend, disabled | `hds/sem/color/field/disabled/fg` |
+| Gap, legend to first Field | `hds/sem/measure/space/200` |
+| Gap between Fields | `hds/sem/measure/space/400` |
+
+## Owner notes
+
+- Base UI mapping: Fieldset builds `Fieldset.Root` and `Fieldset.Legend` inside.
+- Extension decisions (2026-12-02): one component, like Field. `legend` breaks the "no
+  shortcut props" rule on purpose. No `gap` prop.
+- Known constraints: the legend uses `label` at `lg`, one step above the Field labels.
+  The flex gap does not apply to a legend, so the legend spacing is a margin.
+- Accessibility: the `<fieldset>` is a group, and the legend is its name. The Radio Group
+  interview decides if a radio group gets its own legend.

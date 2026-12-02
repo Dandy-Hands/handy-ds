@@ -29,17 +29,15 @@ A paste fills the boxes from the focused box. Paste a full code into the first b
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Verification code</Field.Label>
+<Field label="Verification code">
   <OtpInput onValueComplete={(code) => verify(code)} />
-</Field.Root>
+</Field>
 ```
 
 ```tsx
-<Field.Root>
-  <Field.Label>PIN</Field.Label>
+<Field label="PIN">
   <OtpInput groups={[4]} mask data-density="comfortable" />
-</Field.Root>
+</Field>
 ```
 
 ## Contexts

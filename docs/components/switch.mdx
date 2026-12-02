@@ -14,17 +14,12 @@ An on/off control whose change takes effect the moment it flips. Switch draws on
 Material Symbols icon for each state: `toggle_off` and `toggle_on`. There is no separate
 track or thumb element. Its colors come from the Field category.
 
-<Field.Root>
-  <Field.Label>
-    <Switch defaultChecked />
-    Email notifications
-  </Field.Label>
-</Field.Root>
+<Switch defaultChecked>Email notifications</Switch>
 
 ## Usage
 
 Use Switch for a setting that applies the moment it changes. Examples are a visibility flag
-and a preference. Label every switch with `Field.Label` or a wrapping `<label>`. Do not use
+and a preference. Put its label in `children`. Do not use
 Switch when the value is submitted with a form. Use Checkbox instead. Do not use it to pick
 one option from several. Use Radio instead.
 
@@ -63,9 +58,9 @@ Event handlers, form props, and `render` appear here only. They have no section 
 Switch has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={row}>
-  <Field.Root><Field.Label><Switch data-density="compact" defaultChecked />Compact</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Switch defaultChecked />Default</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Switch data-density="comfortable" defaultChecked />Comfortable</Field.Label></Field.Root>
+  <Switch data-density="compact" defaultChecked>Compact</Switch>
+  <Switch defaultChecked>Default</Switch>
+  <Switch data-density="comfortable" defaultChecked>Comfortable</Switch>
 </div>
 
 ## Checked
@@ -75,8 +70,8 @@ The icon is `toggle_off` when off and `toggle_on` when on. The on icon is filled
 `hds/sem/color/field/default/border`. Hover changes the outline of an off switch.
 
 <div style={row}>
-  <Field.Root><Field.Label><Switch />Off</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Switch defaultChecked />On</Field.Label></Field.Root>
+  <Switch>Off</Switch>
+  <Switch defaultChecked>On</Switch>
 </div>
 
 ## Disabled
@@ -85,8 +80,8 @@ A disabled switch keeps its size and takes no input. It uses
 `hds/sem/color/field/disabled/fg` in every state.
 
 <div style={row}>
-  <Field.Root><Field.Label><Switch disabled />Off</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Switch disabled defaultChecked />On</Field.Label></Field.Root>
+  <Switch disabled>Off</Switch>
+  <Switch disabled defaultChecked>On</Switch>
 </div>
 
 ## Anatomy

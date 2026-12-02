@@ -2,7 +2,7 @@
 
 ## Usage
 
-Checkbox is a yes/no control, or one of several picked from a few options. Use it when the value is submitted with a form, or when several options can be picked at once. Don't use it for a setting that applies the moment it changes — use Switch. Label every checkbox with `Field.Label` or a wrapping `<label>`.
+Checkbox is a yes/no control, or one of several picked from a few options. Use it when the value is submitted with a form, or when several options can be picked at once. Don't use it for a setting that applies the moment it changes — use Switch. Put its label in `children`.
 
 ## Props
 
@@ -38,12 +38,7 @@ The group takes no `className` or `style`.
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>
-    <Checkbox defaultChecked name="news" />
-    Subscribe to the newsletter
-  </Field.Label>
-</Field.Root>
+<Checkbox defaultChecked name="news">Subscribe to the newsletter</Checkbox>
 ```
 
 ```tsx

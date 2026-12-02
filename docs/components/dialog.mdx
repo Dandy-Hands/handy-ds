@@ -25,10 +25,9 @@ export function DialogDemo({ label, withActions = true, body, ...props }) {
         {...props}
       >
         {body ?? (
-          <Field.Root>
-            <Field.Label>Name</Field.Label>
+          <Field label="Name">
             <TextInput />
-          </Field.Root>
+          </Field>
         )}
       </Dialog>
     </>

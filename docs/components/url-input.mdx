@@ -15,18 +15,16 @@ for `/` and `.com`. When the user leaves the field, it adds `https://` if the te
 scheme. It accepts `http` and `https` only.
 
 <div style={col}>
-  <Field.Root>
-    <Field.Label>Website</Field.Label>
+  <Field label="Website" error="Enter a web address like example.com.">
     <UrlInput placeholder="example.com" />
-    <Field.Error match="patternMismatch">Enter a web address like example.com.</Field.Error>
-  </Field.Root>
+  </Field>
 </div>
 
 ## Usage
 
 Use UrlInput when the user enters one web address. Wrap it in a `Field` when it has a
 visible label. For a bare UrlInput, give it an `aria-label`. Inside a `Field`, the check
-runs on blur. Show a failed check with `<Field.Error match="patternMismatch">`. Do not use
+runs on blur. Show a failed check with the Field `error`. Do not use
 it for a list of addresses. Do not use it for a value that is not a web address. Use
 TextInput instead.
 
@@ -120,5 +118,5 @@ The default `pattern` accepts `http` and `https` only. A failed pattern reports
 - Known constraints: the link icon needs the Material Symbols font, and the client loads
   it. `localhost:3000` looks like it has a scheme and stays as typed. There is no
   reachability check and no typo hint.
-- Accessibility: the icon is decorative. In `Field.Root`, the label, description, and
+- Accessibility: the icon is decorative. In a `Field`, the label, description, and
   error are wired to the input.

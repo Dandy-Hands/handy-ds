@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  Alert, Button, Card, Checkbox, Field, Form, Icon, Progress, Text, ToastProvider, ToggleGroup, useToast, Toggle,
+  Alert, Button, Card, Checkbox, Field, Form, Icon, Progress, Text, TextInput, ToastProvider, ToggleGroup, useToast, Toggle,
 } from 'handy-ds';
 import 'handy-ds/styles.css';
 import './theme.css';
@@ -72,10 +72,9 @@ function App() {
 
       <Card className="panel">
         <Form onSubmit={add} className="add">
-          <Field.Root>
-            <Field.Label>New task</Field.Label>
-            <Field.Control value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Buy oat milk" />
-          </Field.Root>
+          <Field label="New task">
+            <TextInput value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Buy oat milk" />
+          </Field>
           <Button type="submit">Add</Button>
         </Form>
 
@@ -94,12 +93,7 @@ function App() {
         <ul className="tasks">
           {shown.map((task) => (
             <li key={task.id}>
-              <Field.Root>
-                <Field.Label>
-                  <Checkbox checked={task.done} onCheckedChange={(checked) => update(task.id, { done: checked })} />
-                  {task.title}
-                </Field.Label>
-              </Field.Root>
+              <Checkbox checked={task.done} onCheckedChange={(checked) => update(task.id, { done: checked })}>{task.title}</Checkbox>
               <Button variant="tertiary" aria-label={`Delete ${task.title}`} onClick={() => setTasks(tasks.filter((t) => t.id !== task.id))}>
                 <Icon><Trash /></Icon>
               </Button>

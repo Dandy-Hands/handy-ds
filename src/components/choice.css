@@ -1,0 +1,20 @@
+/* The label that Checkbox, Switch, and Radio draw around themselves when they get `children`. */
+@layer hds.components {
+  .hds-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hds-sem-measure-space-200);
+    color: var(--hds-sem-color-content-default-fg);
+    font-family: var(--hds-sem-typography-label-family);
+    font-size: var(--hds-sem-typography-label-size-md);
+    font-weight: var(--hds-sem-typography-label-weight);
+    line-height: var(--hds-sem-typography-label-leading-md);
+    letter-spacing: var(--hds-sem-typography-label-tracking);
+    cursor: pointer;
+  }
+
+  .hds-choice:has([data-disabled]) {
+    color: var(--hds-sem-color-field-disabled-fg);
+    cursor: not-allowed;
+  }
+}

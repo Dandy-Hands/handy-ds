@@ -170,25 +170,24 @@ No handy-ds props. Triggers and links are Action `tertiary`.
 
 ### Field, Fieldset, Form
 
-`Field` is one labelled form value: label, control, description, error. `Fieldset` groups related fields inside a `Form`.
+`Field` is one labelled form value: label, input, description, error. `Fieldset` is a legend over related fields. `Form` checks the fields and submits their values.
 
-- **Use when:** any text entry. Use the full `Field` set so the label, description and error are wired to the control.
+- **Use when:** any labelled input. Field wires the label, description, and error to the input.
 - **Don't use when:** there is no visible label — only then use a bare `TextInput`, with an `aria-label`.
 
-| Component | Prop | Values | Default |
-|---|---|---|---|
-| `Field.Control` | `data-size` | `800`, `1000`, `1200` | `1000` |
+| Component | Props |
+|---|---|
+| `Field` | `label`, `description`, `error`, `invalid`, `validate` |
+| `Fieldset` | `legend`, `disabled` |
+| `Form` | `onFormSubmit`, `errors`, `validationMode` |
 
 `TextInput` is a standalone text field with a `size` prop (`800`, `1000`, `1200`) and `start` and `end` slots.
 
 ```tsx
-<Form onSubmit={submit}>
-  <Field.Root>
-    <Field.Label>Name</Field.Label>
-    <Field.Control placeholder="Jane Doe" required />
-    <Field.Description>As it appears on your ID.</Field.Description>
-    <Field.Error match="valueMissing">Enter your name.</Field.Error>
-  </Field.Root>
+<Form onFormSubmit={submit}>
+  <Field label="Name" description="As it appears on your ID." error="Enter your name.">
+    <TextInput placeholder="Jane Doe" required />
+  </Field>
 </Form>
 ```
 
@@ -257,7 +256,7 @@ An email field with a mail icon, an email keyboard, and a check for a dot in the
 | `end` | any node | none |
 | `pattern` | native; override for `user@intranet` | needs a dot in the domain |
 
-Show a failed check with `<Field.Error match="patternMismatch">`.
+Show a failed check with the Field `error`.
 
 ```tsx
 <EmailInput aria-label="Email" required />
@@ -277,7 +276,7 @@ A phone field with a phone icon, a phone keypad, and a mask. The value is digits
 | `end` | any node | none |
 | `pattern` | native; override the check for a complete number | the country's pattern |
 
-`onValueChange` receives digits, such as `2025550123`. Show a failed check with `<Field.Error match="patternMismatch">`.
+`onValueChange` receives digits, such as `2025550123`. Show a failed check with the Field `error`.
 
 ```tsx
 <PhoneInput aria-label="Phone" onValueChange={setPhone} />
@@ -296,7 +295,7 @@ A URL field with a link icon and a URL keyboard. On blur it adds `https://` when
 | `end` | any node | none |
 | `pattern` | native; override to allow other schemes | `http` and `https` only |
 
-Show a failed check with `<Field.Error match="patternMismatch">`.
+Show a failed check with the Field `error`.
 
 ```tsx
 <UrlInput aria-label="Website" />
@@ -359,10 +358,9 @@ A row of single-character boxes for a one-time code.
 The value is a `string`, `''` when empty. Other props: `value`, `defaultValue`, `onValueChange`, `onValueComplete`, `onValueInvalid`, `autoComplete`, `name`, `required`, `disabled`, `readOnly`.
 
 ```tsx
-<Field.Root>
-  <Field.Label>Verification code</Field.Label>
+<Field label="Verification code">
   <OtpInput groups={[3, 3]} onValueComplete={verify} />
-</Field.Root>
+</Field>
 ```
 
 ### Checkbox, Checkbox.Group
@@ -372,12 +370,10 @@ Yes/no, or several from a few options.
 - **Use when:** the value is submitted with a form, or several options can be picked at once.
 - **Don't use when:** the change applies immediately. Use `Switch`.
 
-`size`: `"500"` (default), `"600"`, `"800"`. `Checkbox.Group` takes `orientation`. Label it with `Field.Label` or a `<label>`.
+`size`: `"500"` (default), `"600"`, `"800"`. `Checkbox.Group` takes `orientation`. Its label goes in `children`.
 
 ```tsx
-<Field.Root>
-  <Field.Label><Checkbox defaultChecked />Subscribe</Field.Label>
-</Field.Root>
+<Checkbox defaultChecked>Subscribe</Checkbox>
 ```
 
 ### Radio, Radio.Group
@@ -387,7 +383,7 @@ One of a few options, all visible.
 - **Use when:** two to five options and the user should see them all.
 - **Don't use when:** more than about five options. Use `Select`.
 
-`Radio` takes `size`: `"500"` (default), `"600"`, `"800"`. `Radio.Group` takes `orientation`. Wrap the group in `Fieldset.Root` with a `Fieldset.Legend`.
+`Radio` takes `size`: `"500"` (default), `"600"`, `"800"`. `Radio.Group` takes `orientation`. Put the group in a `Fieldset` with a `legend`. Each Radio takes its label as `children`.
 
 ### Select
 

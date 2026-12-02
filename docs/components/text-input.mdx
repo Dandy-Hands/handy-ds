@@ -15,10 +15,9 @@ renders `type="text"`. It draws a frame, one input, and an optional `start` and 
 slot. Typed fields, such as email, phone, and password, are separate components.
 
 <div style={col}>
-  <Field.Root>
-    <Field.Label>Project name</Field.Label>
+  <Field label="Project name">
     <TextInput placeholder="Untitled" />
-  </Field.Root>
+  </Field>
 </div>
 
 ## Usage
@@ -90,11 +89,9 @@ looks. The focus ring shows only for keyboard focus.
 <div style={col}>
   <TextInput aria-label="Default" placeholder="Default" />
   <TextInput aria-label="Disabled" placeholder="Disabled" disabled />
-  <Field.Root invalid>
-    <Field.Label>Invalid</Field.Label>
+  <Field label="Invalid" error="Enter a valid value." invalid>
     <TextInput defaultValue="not valid" />
-    <Field.Error match>Enter a valid value.</Field.Error>
-  </Field.Root>
+  </Field>
 </div>
 
 ## Anatomy
@@ -118,6 +115,6 @@ looks. The focus ring shows only for keyboard focus.
   field is its own component.
 - Known constraints: the `Icon` glyph names need the Material Symbols font, and the client
   loads it. The field fills its container. `width` is not a prop.
-- Accessibility: with no visible label, set `aria-label`. Inside `Field.Root`, the label,
+- Accessibility: with no visible label, set `aria-label`. Inside a `Field`, the label,
   description, and error are wired to the input. An icon in a slot is hidden from assistive
   tech unless it has a `label`.

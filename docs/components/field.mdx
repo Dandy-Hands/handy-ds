@@ -4,144 +4,137 @@ category: Form structure
 order: 10
 ---
 
-import { Field, Fieldset, Form } from 'handy-ds';
+import { Button, Checkbox, EmailInput, Field, Form, TextInput } from 'handy-ds';
+
+export const col = { display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 360 };
 
 # Field
 
-One labelled form value: label, control, description, and error, wired together
-for assistive tech. `Fieldset` groups related fields. `Form` validates and
-submits. For a text input without a Field wrapper, use `TextInput`.
+Field is one form value with its label, help text, and error message. Field is one
+component. Its `children` is one input. Field connects the label, the help text, and the
+error to the input for screen readers.
 
-<Field.Root>
-  <Field.Label>Email</Field.Label>
-  <Field.Control placeholder="you@example.com" />
-</Field.Root>
+<div style={col}>
+  <Field label="Email" description="We never share it.">
+    <EmailInput name="email" />
+  </Field>
+</div>
 
 ## Usage
 
-Use the full Field set for any labelled text entry: `Field.Root` wraps one
-value, and the label, description and error attach to the control
-automatically. Do not use a bare `TextInput` when a visible label exists — use
-`Field.Control`, which renders the same input with the wiring included. Use
-a bare `TextInput` only when the control has no visible label, and give it an
-`aria-label`.
+Wrap each labelled input in a Field. Put `name`, `required`, `disabled`, and the value on
+the input, not on Field. Use `error` for one message for any failure. Use `validate` for a
+different message for each cause.
+
+Do not put two inputs in one Field. Use a Fieldset for a group. Do not use `label` for a
+Checkbox, Switch, or Radio: those controls take their label as `children`.
 
 ## Base UI API
 
-Wraps Base UI's `Field`, `Fieldset`, and `Form`; every part passes
-through unchanged, styled via `part()`.
+Field wraps `@base-ui/react/field`. The parts are internal. None is exported.
 
 | Element | Notes |
 | ------- | ----- |
-| `Field.Root/Label/Control/Description/Error/Item` | All exposed, namespace mirrored; each renders its own DOM. |
-| `Fieldset.Root/Legend` | Exposed, namespace mirrored. |
-| `Form` | Single `part()`; validation and submit behavior are Base UI's, untouched. |
-| `Field.Root`'s `invalid` and Base UI's `data-invalid` | Consumed by CSS for the error state. |
-| Callback-form `className`/`style` | Available via passthrough, not documented. |
+| `Field.Root` | Internal. Takes `invalid` and `validate` from Field. |
+| `Field.Label`, `Field.Description`, `Field.Error` | Internal. Filled from `label`, `description`, and `error`. `Field.Error` has no `match`, so it shows for any failure. |
+| `Field.Root` `name`, `disabled` | Not on Field. They stay on the input. Field reads the name from its input. |
+| `Field.Root` `validationMode` | Not on Field. Form sets it for all its fields. |
+| `Field.Control`, `Field.Item`, `Field.Validity` | Removed. The handy-ds inputs replace `Field.Control`. |
 
 ## Extension API
 
-### Field.Root
-
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `invalid` | `boolean` | — | Marks the field and its control, description and error with `data-invalid`. |
-| `children` | `ReactNode` | — | Label, control, description and error content. |
+| `label` | `ReactNode` | — | Text above the input. |
+| `description` | `ReactNode` | — | Help text below the input. |
+| `error` | `ReactNode` | — | The message when the field is not valid, for any cause. Without it, Field shows the `validate` message or the browser message. |
+| `invalid` | `boolean` | — | Marks the field not valid from outside, for example from a server result. |
+| `validate` | `(value, formValues) => string \| string[] \| null \| Promise<...>` | — | Checks the value. A returned string is the error message. |
+| `children` | `ReactNode` | — | The one input. |
+| `className` | `string` | — | Class for the outer element. |
 
-### Field.Error
+## Label and description
 
-| Prop | Type | Default | Description |
-| ---- | ---- | ------- | ----------- |
-| `match` | `boolean \| ValidityState key` | — | Shows the error when the control's validity matches. `valueMissing` — empty required field. `typeMismatch` — wrong format, e.g. an email. `true` — always show. |
+`label` uses the label type above the input. `description` uses the caption type and the
+muted color below the input.
 
-### Form
+<div style={col}>
+  <Field label="Project name">
+    <TextInput name="project" />
+  </Field>
+  <Field label="Project name" description="Shown on the invoice.">
+    <TextInput name="project-2" />
+  </Field>
+</div>
 
-| Prop | Type | Default | Description |
-| ---- | ---- | ------- | ----------- |
-| `onSubmit` | `(event: FormEvent) => void` | — | Fires when the form submits. |
+## Error
 
-`render`, standard attributes, and every remaining Base UI prop are passthrough — they appear here only, never get their own section.
+The error shows when the field is not valid. The input takes the error border. The
+description stays above the error. Without `error`, Field shows the browser message.
 
-## Density
+<div style={col}>
+  <Field label="Email" description="We never share it." error="Enter a valid email." invalid>
+    <EmailInput name="email-bad" defaultValue="jane@" />
+  </Field>
+</div>
 
-`Field.Control` reads its height and padding from `hds/sem/measure/control/1000` and
-`hds/sem/measure/space/*`. Set `data-density` on the control, on `Field.Root`, or on an area.
-`compact` moves the height and padding one step down. `comfortable` moves them one step up.
-The text size does not change.
+## Validate
 
-### compact
+`validate` returns a message for each cause. Press Submit with an empty or short value.
 
-<Field.Control data-density="compact" placeholder="Compact control" />
+<div style={col}>
+  <Form onFormSubmit={() => {}}>
+    <Field
+      label="Username"
+      validate={(value) => (String(value ?? '').length < 3 ? 'Use 3 or more letters.' : null)}
+    >
+      <TextInput name="username" />
+    </Field>
+    <Button type="submit">Submit</Button>
+  </Form>
+</div>
 
-### default
+## Disabled
 
-<Field.Control placeholder="Default control" />
+`disabled` goes on the input. The label takes the disabled color.
 
-### comfortable
+<div style={col}>
+  <Field label="Account ID" description="Set by the system.">
+    <TextInput name="account" defaultValue="AC-1042" disabled />
+  </Field>
+</div>
 
-<Field.Control data-density="comfortable" placeholder="Comfortable control" />
+## Checkbox, Switch, and Radio
 
-## Invalid
+Omit `label`. The control takes its label as `children`. Field still adds the description
+and the error.
 
-`invalid` on `Field.Root` drives the error look: the control takes the error
-border and colors, and `Field.Error` shows its message when the validity
-matches.
-
-<Field.Root invalid>
-  <Field.Label>Email</Field.Label>
-  <Field.Control defaultValue="not-an-email" />
-  <Field.Error match>Enter a valid email.</Field.Error>
-</Field.Root>
-
-## Description and error
-
-`Field.Description` renders caption type below the control. `Field.Error`
-renders in the danger feedback color and is read out with the control.
-
-<Form onSubmit={(e) => e.preventDefault()}>
-  <Field.Root>
-    <Field.Label>Name</Field.Label>
-    <Field.Control placeholder="Jane Doe" />
-    <Field.Description>As it appears on your ID.</Field.Description>
-  </Field.Root>
-</Form>
-
-## Fieldset and Form
-
-`Fieldset.Root` groups related fields under a `Fieldset.Legend`. `Form` wires
-validation and submit. Their gaps borrow Input/Field measure tokens, so they
-scale with density.
-
-<Form onSubmit={(e) => e.preventDefault()}>
-  <Fieldset.Root>
-    <Fieldset.Legend>Payment</Fieldset.Legend>
-    <Field.Root><Field.Label>Name on card</Field.Label><Field.Control /></Field.Root>
-  </Fieldset.Root>
-</Form>
+<div style={col}>
+  <Field description="Required to continue." error="Accept the terms." invalid>
+    <Checkbox name="terms">I accept the terms</Checkbox>
+  </Field>
+</div>
 
 ## Anatomy
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Control background, text, border | `hds/sem/color/field/{default,hover,error,disabled}/*` |
-| Control size (height, padding, radius, border) | `hds/sem/measure/space/*`, `hds/sem/measure/size/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
-| Group focus ring | `hds/sem/color/focus/ring`, `hds/sem/border/focus` |
-| Label | `hds/sem/color/content/default/fg`, `hds/sem/typography/label/*` |
-| Description | `hds/sem/color/content/muted/fg`, `hds/sem/typography/caption/*` |
-| Error text | `hds/sem/color/feedback/danger/fg` |
-| Field gap / Form gap | `hds/sem/measure/space/*`, `hds/sem/measure/size/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
+| Label | `hds/sem/color/content/default/fg`, `hds/sem/typography/label/*` at `md` |
+| Label, input disabled | `hds/sem/color/field/disabled/fg` |
+| Description | `hds/sem/color/content/muted/fg`, `hds/sem/typography/caption/*` at `md` |
+| Error | `hds/sem/color/feedback/danger/fg`, `hds/sem/typography/caption/*` at `md` |
+| Input error state | `hds/sem/color/field/error/*` (the input reads `data-invalid`) |
+| Gap between parts | `hds/sem/measure/space/100` |
 
 ## Owner notes
 
-- Base UI mapping: wraps `@base-ui/react/field`, `field/set`, and
-  `form`; namespaces are mirrored so the underlying docs apply part for part.
-  Every part passes props through, `render` included.
-- Extension decisions: `Field.Control` follows `data-density` so the part
-  stays prop-free. No extension props on `Field`, `Fieldset`, or `Form`.
-- Known constraints: layout gaps borrow Input/Field measure tokens because the
-  spec has no layout-spacing tokens yet (gap 13, needs review). Error text
-  contrast is checked in the default context only — forms inside colored
-  sections need a `data-context="default"` container (gap 14, needs review).
-- Accessibility: label, description, and error are wired to the control by the
-  underlying Field behavior. Error text uses the danger feedback color, which
-  is contrast-checked in the default context.
+- Base UI mapping: Field builds `Field.Root`, `Label`, `Description`, and `Error` inside.
+  Every handy-ds input reads the Field context, so the label and messages connect to it.
+- Extension decisions (2026-11-30): one component, like the overlays. `label`,
+  `description`, and `error` break the "no shortcut props" rule on purpose. `name` and
+  `disabled` stay on the input. Server errors come from Form `errors`, keyed by input `name`.
+- Known constraints: density changes the input only, not the type or the gaps. The error
+  color is contrast-checked in the default context only. Inside a colored section, put the
+  form in a `data-context="default"` container.
+- Accessibility: the label names the input. The description and the error are read with
+  the input. A Checkbox, Switch, or Radio gets its name from its own `<label>`.

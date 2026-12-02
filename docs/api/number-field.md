@@ -19,7 +19,7 @@ NumberInput is a single-line field for an exact number, such as a price, an amou
 | `smallStep` | `number` | `0.1` | Step while the Alt key is held. |
 | `largeStep` | `number` | `10` | Step while the Shift key is held. |
 | `snapOnStep` | `boolean` | `false` | A step moves the value to the nearest multiple of the step. |
-| `allowOutOfRange` | `boolean` | `false` | A typed number outside `min` and `max` stays, and the field shows the invalid state. Without it, the field changes the number to the limit on blur. The invalid state shows inside a `Field` with `validationMode="onBlur"`. |
+| `allowOutOfRange` | `boolean` | `false` | A typed number outside `min` and `max` stays, and the field shows the invalid state. Without it, the field changes the number to the limit on blur. The invalid state shows inside a `Field` in a `Form` with `validationMode="onBlur"`. |
 | `format` | `Intl.NumberFormatOptions` | — | How the number looks. The value stays a plain number. Currency: `{ style: 'currency', currency: 'USD' }`. Percent: `{ style: 'percent' }`, where `0.5` shows as `50%`. Unit: `{ style: 'unit', unit: 'kilogram' }`. |
 | `locale` | `Intl.LocalesArgument` | browser locale | Sets the decimal mark, the group mark, and the place of a currency symbol. |
 | `placeholder` | `string` | — | Hint text shown when the field is empty. |
@@ -36,22 +36,20 @@ The value is a floating-point number, and the field does not round it. For money
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Price</Field.Label>
+<Field label="Price">
   <NumberInput
     defaultValue={1250}
     min={0}
     format={{ style: 'currency', currency: 'USD' }}
     start={<Icon>payments</Icon>}
   />
-</Field.Root>
+</Field>
 ```
 
 ```tsx
-<Field.Root>
-  <Field.Label>Seats</Field.Label>
+<Field label="Seats">
   <NumberInput steppers defaultValue={2} min={1} max={20} />
-</Field.Root>
+</Field>
 ```
 
 ## Contexts

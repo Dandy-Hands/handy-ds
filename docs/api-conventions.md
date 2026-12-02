@@ -17,7 +17,7 @@ Do not add:
 - **Driver or primitive access**: no prop may name a driver or a `hds/prim/*` value.
 - **Renamed Base UI props**: never wrap a Base UI prop under a second name.
 - **Axis values as booleans**: no `primary`, `isDanger`, `large`, `fullWidth`. Use the axis or measure prop (`variant="primary"`, `width="full"`). Fewer props are better.
-- **Shortcut props for a Base UI part**: no `label`, `description`, `error`, `title`. A Base UI part already holds this content and wires it for accessibility (`<Field.Label>`, `<Field.Description>`), so a prop would be a second way to do the same thing. Content goes in the part.
+- **Shortcut props for a Base UI part**: no `label`, `description`, `error`, `title`. A Base UI part already holds this content and wires it for accessibility (`<Select.Label>`, `<Slider.Label>`), so a prop would be a second way to do the same thing. Content goes in the part. Exceptions: the overlays (below) and Field and Fieldset (2026-11-30), which are one component with content props.
 - **Content-type props**: no `startIcon`, `endText`, `leadingImage`. A prop name never states what kind of content it holds. Use a slot prop (next rule).
 - **One-off client needs**: use `render`, `className`, or composition instead. A member needs at least two real uses across client work.
 - **Speculative members**: no prop "for later". Add it when the second use appears.
@@ -67,7 +67,7 @@ A member belongs to exactly one category. If a member seems to fit two, split it
 - **Boolean** props are a bare adjective or participle, no `is`/`has` prefix, as in HTML and Base UI: `disabled`, `required`, `inline`. A boolean must be a real two-state flag; anything with three or more states is an axis.
 - **State** props follow Base UI: `x` (controlled), `defaultX` (uncontrolled), `onXChange`.
 - **Event** props are `on` + subject + verb: `onValueChange`, `onOpenChange`. Not `onChange` for a non-input value.
-- **Parts** are nouns naming the content they hold, following Base UI: `Field.Label`, `Field.Description`, `Card.Header`.
+- **Parts** are nouns naming the content they hold, following Base UI: `Slider.Label`, `Select.Trigger`, `Card.Header`.
 - camelCase, full words, no abbreviations (`description`, not `desc`).
 
 ## 4. Value types

@@ -28,11 +28,9 @@ All other standard input attributes (`id`, `autoCapitalize`, `spellCheck`, `aria
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Website</Field.Label>
+<Field label="Website" error="Enter a web address like example.com.">
   <UrlInput required placeholder="example.com" />
-  <Field.Error match="patternMismatch">Enter a web address like example.com.</Field.Error>
-</Field.Root>
+</Field>
 ```
 
 ```tsx

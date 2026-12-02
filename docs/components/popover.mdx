@@ -18,7 +18,7 @@ export function FilterDemo() {
       width="8000"
       content={
         <Stack gap="400">
-          <Field.Root><Field.Label><Checkbox name="stock" />In stock</Field.Label></Field.Root>
+          <Checkbox name="stock">In stock</Checkbox>
           <Button onClick={() => setOpen(false)}>Apply</Button>
         </Stack>
       }

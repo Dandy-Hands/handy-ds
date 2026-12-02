@@ -12,19 +12,18 @@ One choice out of two to five options, all visible. Radio draws one Material Sym
 icon for each state: not selected and selected. There is no separate circle element.
 `Radio.Group` owns the selection. Its colors come from the Field category.
 
-<Field.Root>
-  <Fieldset.Root render={<Radio.Group defaultValue="card" />}>
-    <Fieldset.Legend>Payment</Fieldset.Legend>
-    <Field.Item><Field.Label><Radio value="card" />Card</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio value="bank" />Bank transfer</Field.Label></Field.Item>
-  </Fieldset.Root>
-</Field.Root>
+<Fieldset legend="Payment">
+  <Radio.Group defaultValue="card">
+    <Radio value="card">Card</Radio>
+    <Radio value="bank">Bank transfer</Radio>
+  </Radio.Group>
+</Fieldset>
 
 ## Usage
 
 Use Radio when the user picks exactly one value from two to five options and all the
 options fit on screen. Put every `Radio` inside a `Radio.Group`. Name the group with a
-`Fieldset.Legend`, and label each radio with `Field.Label` or a wrapping `<label>`. Do not
+`Fieldset` `legend`, and put each radio's label in `children`. Do not
 use Radio for more than about five options. Use Select instead. Do not use it when several
 values can be picked. Use Checkbox instead.
 
@@ -77,14 +76,13 @@ Event handlers, form props, `value`, `render`, and `children` appear here only. 
 
 Radio has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
-<Field.Root>
-  <Fieldset.Root render={<Radio.Group defaultValue="a" orientation="horizontal" />}>
-    <Fieldset.Legend>Sizes</Fieldset.Legend>
-    <Field.Item><Field.Label><Radio data-density="compact" value="a" />Compact</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio value="b" />Default</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio data-density="comfortable" value="c" />Comfortable</Field.Label></Field.Item>
-  </Fieldset.Root>
-</Field.Root>
+<Fieldset legend="Sizes">
+  <Radio.Group defaultValue="a" orientation="horizontal">
+    <Radio data-density="compact" value="a">Compact</Radio>
+    <Radio value="b">Default</Radio>
+    <Radio data-density="comfortable" value="c">Comfortable</Radio>
+  </Radio.Group>
+</Fieldset>
 
 ## Selected
 
@@ -92,40 +90,37 @@ The icon is `radio_button_unchecked` when the radio is not selected and `radio_b
 when it is. The selected icon uses `hds/sem/color/field/checked/bg`. The unselected icon uses
 `hds/sem/color/field/default/border`. Hover changes the color of an unselected radio.
 
-<Field.Root>
-  <Fieldset.Root render={<Radio.Group defaultValue="card" />}>
-    <Fieldset.Legend>Payment</Fieldset.Legend>
-    <Field.Item><Field.Label><Radio value="card" />Selected</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio value="bank" />Not selected</Field.Label></Field.Item>
-  </Fieldset.Root>
-</Field.Root>
+<Fieldset legend="Payment">
+  <Radio.Group defaultValue="card">
+    <Radio value="card">Selected</Radio>
+    <Radio value="bank">Not selected</Radio>
+  </Radio.Group>
+</Fieldset>
 
 ## Disabled
 
 A disabled radio keeps its size and takes no input. It uses `hds/sem/color/field/disabled/fg`
 in every state. Set `disabled` on the group to disable every radio.
 
-<Field.Root>
-  <Fieldset.Root render={<Radio.Group defaultValue="card" />}>
-    <Fieldset.Legend>Payment</Fieldset.Legend>
-    <Field.Item><Field.Label><Radio value="card" disabled />Card (selected, disabled)</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio value="cash" disabled />Cash (unavailable)</Field.Label></Field.Item>
-  </Fieldset.Root>
-</Field.Root>
+<Fieldset legend="Payment">
+  <Radio.Group defaultValue="card">
+    <Radio value="card" disabled>Card (selected, disabled)</Radio>
+    <Radio value="cash" disabled>Cash (unavailable)</Radio>
+  </Radio.Group>
+</Fieldset>
 
 ## Orientation
 
 `orientation` on the group sets the layout direction. `vertical` is a stack. `horizontal` is a
 row that wraps.
 
-<Field.Root>
-  <Fieldset.Root render={<Radio.Group defaultValue="card" orientation="horizontal" />}>
-    <Fieldset.Legend>Payment</Fieldset.Legend>
-    <Field.Item><Field.Label><Radio value="card" />Card</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio value="bank" />Bank</Field.Label></Field.Item>
-    <Field.Item><Field.Label><Radio value="cash" />Cash</Field.Label></Field.Item>
-  </Fieldset.Root>
-</Field.Root>
+<Fieldset legend="Payment">
+  <Radio.Group defaultValue="card" orientation="horizontal">
+    <Radio value="card">Card</Radio>
+    <Radio value="bank">Bank</Radio>
+    <Radio value="cash">Cash</Radio>
+  </Radio.Group>
+</Fieldset>
 
 ## Anatomy
 

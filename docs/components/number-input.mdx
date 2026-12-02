@@ -4,7 +4,7 @@ category: Form controls
 order: 11
 ---
 
-import { NumberInput, Field, Icon } from 'handy-ds';
+import { NumberInput, Field, Icon, Form} from 'handy-ds';
 
 export const col = { display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '360px' };
 
@@ -15,15 +15,14 @@ typed entry. Set `steppers` for − and + buttons. The `format` option shows cur
 percent, or a unit.
 
 <div style={col}>
-  <Field.Root>
-    <Field.Label>Price</Field.Label>
+  <Field label="Price">
     <NumberInput
       defaultValue={1250}
       min={0}
       format={{ style: 'currency', currency: 'USD' }}
       start={<Icon>payments</Icon>}
     />
-  </Field.Root>
+  </Field>
 </div>
 
 ## Usage
@@ -123,14 +122,14 @@ text, and `locale` sets its place.
 
 By default, a typed number outside `min` and `max` changes to the limit on blur. With
 `allowOutOfRange`, the number stays and the field shows the invalid state. The invalid state
-needs a `Field` that validates on blur: set `validationMode="onBlur"` on `Field.Root`.
+needs a `Field` that validates on blur: set `validationMode="onBlur"` on the `Form`.
 
 <div style={col}>
-  <Field.Root validationMode="onBlur">
-    <Field.Label>Discount (0 to 50)</Field.Label>
-    <NumberInput allowOutOfRange min={0} max={50} defaultValue={80} />
-    <Field.Error match="rangeOverflow">Enter a number from 0 to 50.</Field.Error>
-  </Field.Root>
+  <Form validationMode="onBlur">
+    <Field label="Discount (0 to 50)" error="Enter a number from 0 to 50.">
+      <NumberInput allowOutOfRange min={0} max={50} defaultValue={80} />
+    </Field>
+  </Form>
 </div>
 
 ## Disabled
@@ -161,5 +160,5 @@ needs a `Field` that validates on blur: set `validationMode="onBlur"` on `Field.
   Stepper hover borrows Action tertiary colors, the one cross-category read in the control
   look.
 - Accessibility: the arrow keys always step the value. The buttons are not tab stops and
-  have the names `Decrease` and `Increase`. In `Field.Root`, the label, description, and
+  have the names `Decrease` and `Increase`. In a `Field`, the label, description, and
   error are wired to the input.

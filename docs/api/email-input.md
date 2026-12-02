@@ -27,11 +27,9 @@ All other standard input attributes (`id`, `maxLength`, `autoCapitalize`, `spell
 ## Examples
 
 ```tsx
-<Field.Root>
-  <Field.Label>Email</Field.Label>
+<Field label="Email" error="Enter an address like name@example.com.">
   <EmailInput required />
-  <Field.Error match="patternMismatch">Enter an address like name@example.com.</Field.Error>
-</Field.Root>
+</Field>
 ```
 
 ```tsx

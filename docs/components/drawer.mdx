@@ -25,8 +25,8 @@ export function DrawerDemo({ label, withActions = true, ...props }) {
         {...props}
       >
         <Stack gap="400">
-          <Field.Root><Field.Label><Checkbox name="stock" />In stock</Field.Label></Field.Root>
-          <Field.Root><Field.Label><Checkbox name="sale" />On sale</Field.Label></Field.Root>
+          <Checkbox name="stock">In stock</Checkbox>
+          <Checkbox name="sale">On sale</Checkbox>
         </Stack>
       </Drawer>
     </>

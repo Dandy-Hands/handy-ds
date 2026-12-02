@@ -13,10 +13,9 @@ A multi-line field for free text. It has the same frame as TextInput. The user d
 bottom edge to change the height. With `autoGrow`, the height follows the text.
 
 <div style={col}>
-  <Field.Root>
-    <Field.Label>Message</Field.Label>
+  <Field label="Message">
     <TextArea placeholder="Write a message" />
-  </Field.Root>
+  </Field>
 </div>
 
 ## Usage
@@ -25,7 +24,7 @@ Use TextArea when the user writes more than one line, such as a message, a note,
 description. Wrap it in a `Field` when it has a visible label. For a bare TextArea, give
 it an `aria-label`. Do not use it for one line of text. Use TextInput instead. To show a
 character count, read the value with `onValueChange` and show the result in
-`Field.Description`.
+the Field `description`.
 
 ## Base UI API
 
@@ -111,6 +110,6 @@ off. Add `maxRows` to stop the growth. The field then scrolls inside.
   height comes from `scrollHeight`, not `field-sizing: content`, because support is not
   complete.
 - Known constraints: there is no character count. Read the value with `onValueChange` and
-  show the result in `Field.Description`.
-- Accessibility: in `Field.Root`, the label, description, and error are wired to the
+  show the result in the Field `description`.
+- Accessibility: in a `Field`, the label, description, and error are wired to the
   textarea.

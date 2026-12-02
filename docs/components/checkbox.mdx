@@ -14,17 +14,12 @@ A yes/no control, or one of several picked from a few options. Checkbox draws on
 Material Symbols icon for each state: unticked, ticked, and indeterminate. There is no
 separate box element. Its colors come from the Field category.
 
-<Field.Root>
-  <Field.Label>
-    <Checkbox defaultChecked />
-    Subscribe to the newsletter
-  </Field.Label>
-</Field.Root>
+<Checkbox defaultChecked>Subscribe to the newsletter</Checkbox>
 
 ## Usage
 
 Use Checkbox when the value is submitted with a form, or when the user can pick several
-options at once. Label every checkbox with `Field.Label` or a wrapping `<label>`. Use
+options at once. Put its label in `children`. Use
 `indeterminate` on a parent box that stands for a partly selected set. Do not use Checkbox
 for a setting that applies the moment it changes. Use Switch instead. Do not use it to
 pick exactly one option. Use Radio instead.
@@ -80,9 +75,9 @@ Event handlers, form props, `render`, and `children` appear here only. They have
 Checkbox has no size prop. Set `data-density` on it or on an area that holds it. `compact` moves the height and padding one step down the `measure/control` scale. `comfortable` moves them one step up. The text size does not change.
 
 <div style={row}>
-  <Field.Root><Field.Label><Checkbox data-density="compact" defaultChecked />Compact</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox defaultChecked />Default</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox data-density="comfortable" defaultChecked />Comfortable</Field.Label></Field.Root>
+  <Checkbox data-density="compact" defaultChecked>Compact</Checkbox>
+  <Checkbox defaultChecked>Default</Checkbox>
+  <Checkbox data-density="comfortable" defaultChecked>Comfortable</Checkbox>
 </div>
 
 ## Checked
@@ -92,8 +87,8 @@ icon is filled with `hds/sem/color/field/checked/bg`. The unticked icon is an ou
 `hds/sem/color/field/default/border`. Hover changes the outline of an unticked box.
 
 <div style={row}>
-  <Field.Root><Field.Label><Checkbox />Unticked</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox defaultChecked />Ticked</Field.Label></Field.Root>
+  <Checkbox>Unticked</Checkbox>
+  <Checkbox defaultChecked>Ticked</Checkbox>
 </div>
 
 ## Indeterminate
@@ -101,12 +96,7 @@ icon is filled with `hds/sem/color/field/checked/bg`. The unticked icon is an ou
 `indeterminate` shows `indeterminate_check_box` instead. Use it on a parent box that stands
 for a partly selected set. It uses the ticked color.
 
-<Field.Root>
-  <Field.Label>
-    <Checkbox indeterminate />
-    Some selected
-  </Field.Label>
-</Field.Root>
+<Checkbox indeterminate>Some selected</Checkbox>
 
 ## Disabled
 
@@ -114,9 +104,9 @@ A disabled box keeps its size and takes no input. It uses `hds/sem/color/field/d
 in every state.
 
 <div style={row}>
-  <Field.Root><Field.Label><Checkbox disabled />Unticked</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox disabled defaultChecked />Ticked</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox disabled indeterminate />Indeterminate</Field.Label></Field.Root>
+  <Checkbox disabled>Unticked</Checkbox>
+  <Checkbox disabled defaultChecked>Ticked</Checkbox>
+  <Checkbox disabled indeterminate>Indeterminate</Checkbox>
 </div>
 
 ## Group
@@ -125,14 +115,14 @@ in every state.
 `orientation` sets the layout direction.
 
 <Checkbox.Group defaultValue={['email']}>
-  <Field.Root><Field.Label><Checkbox value="email" />Email me</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox value="sms" />Text me</Field.Label></Field.Root>
+  <Checkbox value="email">Email me</Checkbox>
+  <Checkbox value="sms">Text me</Checkbox>
 </Checkbox.Group>
 
 <Checkbox.Group orientation="horizontal" defaultValue={['email']}>
-  <Field.Root><Field.Label><Checkbox value="email" />Email</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox value="sms" />SMS</Field.Label></Field.Root>
-  <Field.Root><Field.Label><Checkbox value="push" />Push</Field.Label></Field.Root>
+  <Checkbox value="email">Email</Checkbox>
+  <Checkbox value="sms">SMS</Checkbox>
+  <Checkbox value="push">Push</Checkbox>
 </Checkbox.Group>
 
 ## Anatomy

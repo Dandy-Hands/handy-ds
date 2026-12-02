@@ -99,31 +99,25 @@ export function ShowcaseBody() {
         <Card>
           <Text variant="headline" render={<h2 />}>Form</Text>
           <Form onSubmit={(e) => e.preventDefault()}>
-            <Field.Root>
-              <Field.Label>Name</Field.Label>
-              <Field.Control placeholder="Jane Doe" required />
-              <Field.Description>As it appears on your ID.</Field.Description>
-            </Field.Root>
-            <Field.Root invalid>
-              <Field.Label>Email</Field.Label>
-              <Field.Control defaultValue="not-an-email" />
-              <Field.Error match>Enter a valid email.</Field.Error>
-            </Field.Root>
-            <Field.Root>
-              <Field.Label>Quantity</Field.Label>
+            <Field label="Name" description="As it appears on your ID.">
+              <TextInput placeholder="Jane Doe" required />
+            </Field>
+            <Field label="Email" error="Enter a valid email." invalid>
+              <TextInput defaultValue="not-an-email" />
+            </Field>
+            <Field label="Quantity">
               <NumberInput steppers defaultValue={2} min={0} />
-            </Field.Root>
-            <Field.Root>
-              <Fieldset.Root render={<Radio.Group defaultValue="card" />}>
-                <Fieldset.Legend>Payment</Fieldset.Legend>
-                <Field.Item><Field.Label><Radio value="card" />Card</Field.Label></Field.Item>
-                <Field.Item><Field.Label><Radio value="bank" />Bank transfer</Field.Label></Field.Item>
-                <Field.Item><Field.Label><Radio value="cash" disabled />Cash (unavailable)</Field.Label></Field.Item>
-              </Fieldset.Root>
-            </Field.Root>
-            <Field.Root><Field.Label><Checkbox defaultChecked />Subscribe</Field.Label></Field.Root>
-            <Field.Root><Field.Label><Checkbox indeterminate />Some selected</Field.Label></Field.Root>
-            <Field.Root disabled><Field.Label><Checkbox defaultChecked />Disabled checked</Field.Label></Field.Root>
+            </Field>
+            <Fieldset legend="Payment">
+              <Radio.Group defaultValue="card">
+                <Radio value="card">Card</Radio>
+                <Radio value="bank">Bank transfer</Radio>
+                <Radio value="cash" disabled>Cash (unavailable)</Radio>
+              </Radio.Group>
+            </Fieldset>
+            <Checkbox defaultChecked>Subscribe</Checkbox>
+            <Checkbox indeterminate>Some selected</Checkbox>
+            <Checkbox defaultChecked disabled>Disabled checked</Checkbox>
             <div className="row"><TextInput data-density="compact" placeholder="Compact" /><TextInput placeholder="Default" /><TextInput data-density="comfortable" placeholder="Comfortable" /></div>
             <TextInput disabled placeholder="Disabled" />
             <Button type="submit">Submit</Button>
@@ -148,8 +142,7 @@ export function ShowcaseBody() {
             </Select.Portal>
           </Select.Root>
           <Separator />
-          <Field.Root>
-          <Field.Label>Combobox</Field.Label>
+          <Field label="Combobox">
           <Combobox.Root items={fruits}>
             <Combobox.InputGroup><Combobox.Input placeholder="Pick a fruit" /><Combobox.Clear /><Combobox.Trigger /></Combobox.InputGroup>
             <Combobox.Portal>
@@ -163,7 +156,7 @@ export function ShowcaseBody() {
               </Combobox.Positioner>
             </Combobox.Portal>
           </Combobox.Root>
-          </Field.Root>
+          </Field>
           <Separator />
           <Autocomplete.Root items={fruits}>
             <Autocomplete.InputGroup><Autocomplete.Input placeholder="Autocomplete" /></Autocomplete.InputGroup>

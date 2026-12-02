@@ -2,57 +2,41 @@
 
 ## Usage
 
-Field is one labelled form value: label, control, description, and error, wired to each other for assistive tech. Fieldset groups related fields; Form validates and submits. Use the full Field set for any labelled text entry, and a bare TextInput only when a control has no visible label — then give it an `aria-label`.
+Field is one form value with its label, help text, and error message. Wrap each labelled input in a Field. Put `name`, `required`, `disabled`, and the value on the input, not on Field. Don't put two inputs in one Field — use a Fieldset for a group. For a Checkbox, Switch, or Radio, omit `label`: the control takes its label as `children`.
 
 ## Props
 
-### Field.Root
-
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `invalid` | `boolean` | — | Marks the field and its control, description and error with `data-invalid`. |
-
-### Field.Control
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `data-density` | `'compact' \| 'default' \| 'comfortable'` | inherited | Control height and padding. `compact` — dense rows. `comfortable` — large or hero forms. Also works on `Field.Root` or an area. |
-
-### Field.Error
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `match` | `boolean \| ValidityState key` | — | Shows the error when the control's validity matches. `valueMissing` — empty required field. `typeMismatch` — wrong format, e.g. an email. `true` — always show. |
-
-### Form
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `onSubmit` | `(event: FormEvent) => void` | — | Fires when the form submits. |
-
-`children` holds content on every part (label, control, description and error), and `render` (`ReactElement \| (props, state) => ReactElement`) replaces the rendered element on any part. All standard attributes (`id`, `aria-*`, `name`, `placeholder`, `required`, ...) are also accepted on the control parts.
+| `label` | `ReactNode` | — | Text above the input. |
+| `description` | `ReactNode` | — | Help text below the input. |
+| `error` | `ReactNode` | — | The message when the field is not valid, for any cause. Without it, Field shows the message from `validate`, or the browser message. |
+| `invalid` | `boolean` | — | Marks the field not valid, for example from a server result. Shows `error`. |
+| `validate` | `(value, formValues) => string \| string[] \| null \| Promise<string \| string[] \| null>` | — | Checks the value. Return a message for each cause, or `null` when the value is valid. |
+| `children` | `ReactNode` | — | The one input. |
+| `className` | `string` | — | Class for the outer element. |
 
 ## Examples
 
 ```tsx
-<Form onSubmit={submit}>
-  <Field.Root>
-    <Field.Label>Name</Field.Label>
-    <Field.Control placeholder="Jane Doe" required />
-    <Field.Description>As it appears on your ID.</Field.Description>
-    <Field.Error match="valueMissing">Enter your name.</Field.Error>
-  </Field.Root>
-</Form>
+<Field label="Email" description="We never share it." error="Enter a valid email.">
+  <EmailInput name="email" required />
+</Field>
 ```
 
 ```tsx
-<Field.Control data-density="compact" placeholder="Compact" />
-<Fieldset.Root>
-  <Fieldset.Legend>Billing address</Fieldset.Legend>
-  <Field.Root><Field.Label>City</Field.Label><Field.Control /></Field.Root>
-</Fieldset.Root>
+<Field
+  label="Username"
+  validate={(value) => (String(value).length < 3 ? 'Use 3 or more letters.' : null)}
+>
+  <TextInput name="username" required />
+</Field>
+
+<Field error="Accept the terms to continue.">
+  <Checkbox name="terms" required>I accept the terms</Checkbox>
+</Field>
 ```
 
 ## Contexts
 
-Field error text is contrast-checked in the default context only. Inside a colored section, put the form in a `data-context="default"` container. On normal pages no context handling is needed.
+The error text is contrast-checked in the default context only. Inside a colored section, put the form in a `data-context="default"` container.

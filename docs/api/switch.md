@@ -2,7 +2,7 @@
 
 ## Usage
 
-Switch is an on/off control whose change applies the moment it flips. Use it for a preference or a visibility flag. Label it with a `Field.Label` or a wrapping `<label>`. Don't use it when the value is submitted with a form — use Checkbox. Don't use it to pick one option from several — use Radio.
+Switch is an on/off control whose change applies the moment it flips. Use it for a preference or a visibility flag. Put its label in `children`. Don't use it when the value is submitted with a form — use Checkbox. Don't use it to pick one option from several — use Radio.
 
 ## Props
 
@@ -17,16 +17,16 @@ Switch is an on/off control whose change applies the moment it flips. Use it for
 | `value` | `string` | — | The value submitted when the switch is on. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
 
-All other standard attributes (`id`, `form`, `aria-*`, ...) and `ref` are also accepted. The switch takes no `className`, `style`, or children.
+All other standard attributes (`id`, `form`, `aria-*`, ...) and `ref` are also accepted. The switch takes no `className` or `style`.
 
 ## Examples
 
 ```tsx
-<Field.Label><Switch defaultChecked />Email notifications</Field.Label>
+<Switch defaultChecked>Email notifications</Switch>
 ```
 
 ```tsx
-<Field.Label><Switch data-density="comfortable" disabled />Sync (unavailable)</Field.Label>
+<Switch data-density="comfortable" disabled>Sync (unavailable)</Switch>
 ```
 
 ## Contexts
