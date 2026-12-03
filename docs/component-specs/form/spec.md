@@ -3,7 +3,7 @@
 Status:
 - spec: reviewed
 - code: built
-- figma: not needed (no visual parts; the Form gap shows in the Field and Fieldset pages)
+- figma: not needed (no visual parts)
 - docs: built
 
 - Date: 2026-12-02
