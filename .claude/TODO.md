@@ -65,7 +65,7 @@ Running list of planned work. Add an item when the user asks for new work. Check
 - [x] Overlay docs pages (done 2026-10-28): `docs/components/` pages for popover, tooltip, preview-card, dialog, alert-dialog, drawer, toast, with a live example per prop value, and `e2e/toast.spec.ts` (the action closes the toast).
 - [x] Overlay follow-ups (2026-10-28): `e2e/overlays.spec.ts` opens every overlay demo and fails on any error (the page test checks closed overlays only); fixed the `examples/wordpress` `Progress.Root` `className` type error; `docs/api/checkbox.md` group example uses a plain `<label>` (no `Field.Label` outside `Field.Root`). Toast icon contrast is checked in the default context only, because a toast never sits in a brand context (portal plus `data-mode="dark"`); add brand pairs if Toast ever renders inside a section.
 - [ ] Overlay X button in Figma is a local frame, because the Figma Button has no icon-only form; code uses a Button. Decided 2026-11-23: the Button content is one slot, so a builder can put any content in it, for example only an icon. Make the Figma Button content a slot, then replace the local X frame with a Button instance.
-- [ ] Forms (started 2026-11-30): Field, Fieldset, Form. Specs done 2026-12-02.
+- [x] Forms (2026-11-30 to 2026-12-02): Field, Fieldset, Form. Spec, code, docs, and Figma done.
   - [x] Field spec and API doc (2026-11-30): one component with `label`, `description`, `error`, `invalid`, `validate`, `children`. Next: code, Figma, docs.
   - [x] Checkbox, Switch, and Radio take their label as `children` (code done 2026-12-02; docs and Figma in the items below).
   - [x] Fieldset spec and API doc (2026-12-02): one component with `legend`, `disabled`, `children`. Next: code, Figma, docs.
@@ -75,7 +75,7 @@ Running list of planned work. Add an item when the user asks for new work. Check
   - [x] Docs pages (2026-12-02): `field.mdx` rewritten, new `fieldset.mdx` and `form.mdx`, page prose fixed.
   - [x] API docs, `docs/rules.md`, `docs/components.md`, and `docs/api-conventions.md` use the new Field and the `children` labels (2026-12-02).
   - [x] Deleted `docs/components.md` (2026-12-02): a stale copy of the API docs. `docs/rules.md` now points agents to `docs/api/index.md`.
-  - [ ] Figma: Field, Fieldset, and the Checkbox, Switch, and Radio label.
+  - [x] Figma (2026-12-02): pages `Field` (3 states, examples frame) and `Fieldset` (2 states); Checkbox, Switch, and Radio have `label` (boolean) and `text` properties.
 - [ ] Create a date and time component set (future, not part of the input work): `Calendar`, `DatePicker` (with `range`), later `TimeField`. Values are ISO strings (`"2026-10-15"`), range is `{ start, end }`. Needs a spec interview and maybe new semantic tokens (today, in-range, range start and end, outside month). Base UI has no calendar.
 - [ ] Carousel (spec reviewed 2026-10-29: `docs/component-specs/carousel/spec.md`, API doc `docs/api/carousel.md`). One `effect` prop (`slide`, `peek`, `stack`, `fade`), `Carousel.Slide` part, autoplay with `interval` and `duration` in milliseconds. Next: code, Figma, docs. Demo: https://claude.ai/artifact/ApjtMyC3tvcMBWp7LXE1aV
 - [ ] Section `media` slideshow (decided 2026-10-29, from the Carousel interview): images that crossfade behind a band, with no arrows or dots. Reuse the Carousel `fade` code. Needs a spec decision.

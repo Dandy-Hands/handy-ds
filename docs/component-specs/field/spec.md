@@ -3,7 +3,7 @@
 Status:
 - spec: reviewed
 - code: built
-- figma: pending
+- figma: built
 - docs: built
 
 - Date: 2026-11-30 (re-interview; replaces the 2026-09-23 parts spec)
