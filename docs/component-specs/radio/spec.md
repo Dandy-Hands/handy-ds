@@ -6,6 +6,8 @@ Status:
 
 # Internal Spec: Radio
 
+> **Update 2026-12-02 (forms).** Each Radio takes its label as `children`. A radio group gets its name from a `Fieldset` with `legend` around the `Radio.Group` (the HTML fieldset and legend method). `Fieldset.Root render={<Radio.Group />}` and `Field.Label` no longer exist.
+
 > **Update 2026-11-23 (dimension grid plan).** The control `size` prop and `data-size` are removed. The control reads `hds/sem/measure/control/{step}`. `data-density` (`compact`, `default`, `comfortable`) on the control or an area moves its height and padding one step. Density does not change type. Where this spec names `size`, `data-size`, or `measure/size` for this control, read density and `measure/control`. Rules: `docs/api-conventions.md` section 5.3. Line heights read `typography/{role}/leading/{size}`.
 
 - Date: 2026-10-13

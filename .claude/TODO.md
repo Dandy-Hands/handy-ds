@@ -69,7 +69,7 @@ Running list of planned work. Add an item when the user asks for new work. Check
   - [x] Field spec and API doc (2026-11-30): one component with `label`, `description`, `error`, `invalid`, `validate`, `children`. Next: code, Figma, docs.
   - [x] Checkbox, Switch, and Radio take their label as `children` (code done 2026-12-02; docs and Figma in the items below).
   - [x] Fieldset spec and API doc (2026-12-02): one component with `legend`, `disabled`, `children`. Next: code, Figma, docs.
-  - [ ] Radio Group interview: decide how a radio group gets its legend (radio docs use `Fieldset.Root render={<Radio.Group />}`, and Fieldset has no `render` now).
+  - [x] Radio group legend (decided 2026-12-02, user: "use common methods"): a `Fieldset` with `legend` around the `Radio.Group`, the HTML fieldset and legend method. Checkbox groups use the same method. No `legend` prop on the groups.
   - [x] Form spec and API doc (2026-12-02): `onFormSubmit`, `errors`, `validationMode`, `children`. Server errors match the input `name`. Next: code, Figma, docs.
   - [x] Code for Field, Fieldset, and Form (2026-12-02). Checkbox, Switch, and Radio take their label as `children` (shared `choice.css`). All docs pages, the showcase, the theme preview, and the PWA example use the new shapes. `npm test`, `npm run build`, and `npm run test:e2e` pass.
   - [x] Docs pages (2026-12-02): `field.mdx` rewritten, new `fieldset.mdx` and `form.mdx`, page prose fixed.
