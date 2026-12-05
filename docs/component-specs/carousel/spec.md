@@ -1,8 +1,8 @@
 Status:
 - spec: reviewed
-- code: pending
+- code: built
 - figma: pending
-- docs: pending
+- docs: built
 
 # Internal Spec: Carousel
 
@@ -65,7 +65,7 @@ Not included: a controlled slide index, `loop` (scroll snap cannot wrap), custom
 
 A bar under the slides, in this order: previous button, dots, pause button (autoplay only), next button.
 
-- **Buttons:** library `Button`, `variant="secondary"`, `size="800"`, icon only, with `aria-label` ("Previous slide", "Next slide", "Pause autoplay" / "Start autoplay"). Icons: `chevron_left`, `chevron_right`, `pause`, `play_arrow`.
+- **Buttons:** library `Button`, `variant="secondary"`, `data-density="compact"` (Button has no `size` prop since the dimension grid change), icon only, with `aria-label` ("Previous slide", "Next slide", "Pause autoplay" / "Start autoplay"). Icons: `chevron_left`, `chevron_right`, `pause`, `play_arrow`.
 - **Dots:** one button per page of slides. A page is each start position: `total - perView + 1` for `slide`, `total` for the other effects. The current dot has `aria-current="true"` and is wider. Each dot button is `measure/size/600` square (24px target); the mark inside is small. Label: "Go to slide {n}".
 - **One page only** (all slides fit in view): no bar, no autoplay.
 - **Ends:** with autoplay off, the previous button is disabled on the first page and the next button on the last page. With autoplay on, both wrap.
@@ -104,7 +104,7 @@ A bar under the slides, in this order: previous button, dots, pause button (auto
 | Dot mark, hover | `hds/sem/color/content/muted/fg` |
 | Dot mark size | `hds/sem/measure/size/200` (current: width `hds/sem/measure/size/600`) |
 | Dot mark change | `hds/sem/motion/control/duration`, `hds/sem/motion/control/easing` |
-| Buttons | the Button tokens (`secondary`, size `800`) |
+| Buttons | the Button tokens (`secondary`, compact density) |
 | Focus ring | from `base.css` |
 
 `duration` is written as `calc(var(--hds-sem-motion-container-duration) * {duration / 300})`. The `motion.duration` driver then scales it, and reduced motion sets it to `0ms`.

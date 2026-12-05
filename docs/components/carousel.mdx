@@ -1,0 +1,261 @@
+---
+title: Carousel
+category: Content
+order: 36
+---
+
+import { Carousel, Card, Stack, Text } from 'handy-ds';
+
+# Carousel
+
+Shows a set of peer items one view at a time, with previous and next buttons, dots, swipe, and optional autoplay.
+
+<div data-testid="carousel-hero">
+<Carousel aria-label="Customer stories" perView={{ base: 1, md: 3 }}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 4</Text><Text>A short result from client 4.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 5</Text><Text>A short result from client 5.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 6</Text><Text>A short result from client 6.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+</div>
+
+## Usage
+
+Use Carousel for a set of peer items that the user browses: case studies, products, testimonials, or hero messages. Give it an `aria-label` that names the set.
+
+Do not use it for content that every user must read. Do not use it for the steps of a task (use a form or Tabs). Do not use it for a grid that fits on the page (use Tiles or Grid). Do not put it in a Section `background`, because that layer takes no pointer input.
+
+## Base UI API
+
+| Element | Notes |
+| ------- | ----- |
+| None | Base UI has no carousel. `Carousel` renders a `section`. `Carousel.Slide` renders a `div`. Neither has `render`. |
+| Native props (`id`, `aria-*`, `className`, ...) | Exposed. `style` is not part of the type. |
+
+## Extension API
+
+### Carousel
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `aria-label` | `string` | — | Required. The name of the set for screen readers. |
+| `effect` | `"slide" \| "peek" \| "stack" \| "fade"` | `"slide"` | How the slides show and change. |
+| `perView` | `1 \| 2 \| 3 \| 4`, or a responsive object | `1` | Count of slides in view. Only with `slide`. |
+| `gap` | `"none" \| "200" \| "300" \| "400" \| "600" \| "800"`, or a responsive object | `"400"` | Space between slides. Only with `slide` and `peek`. |
+| `autoplay` | `boolean` | `false` | Moves to the next slide on a timer. |
+| `interval` | `number` | `5000` | Milliseconds on each slide. Only with `autoplay`. |
+| `duration` | `number` | `300` | Milliseconds of one change. The theme motion speed scales it. In `slide` and `peek`, the browser sets the scroll speed, so `duration` changes only the scale and the wash. |
+| `children` | `ReactNode` | — | `Carousel.Slide` elements. |
+
+### Carousel.Slide
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `aria-label` | `string` | its position, such as `"1 of 6"` | The name of the slide. |
+| `children` | `ReactNode` | — | The slide content. |
+
+## effect
+
+`effect` sets how the slides show and change.
+
+### effect="slide"
+
+Slides sit side by side and move sideways. This is the default.
+
+<div data-testid="carousel-slide">
+<Carousel aria-label="Slide example">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+</div>
+
+### effect="peek"
+
+One center slide. The neighbors show at the two edges.
+
+<div data-testid="carousel-peek">
+<Carousel aria-label="Peek example" effect="peek">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 4</Text><Text>A short result from client 4.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+</div>
+
+### effect="stack"
+
+One center slide. The neighbors sit behind it.
+
+<div data-testid="carousel-stack">
+<Carousel aria-label="Stack example" effect="stack">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 4</Text><Text>A short result from client 4.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 5</Text><Text>A short result from client 5.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+</div>
+
+### effect="fade"
+
+One slide. Slides crossfade in place.
+
+<div data-testid="carousel-fade">
+<Carousel aria-label="Fade example" effect="fade">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+</div>
+
+## perView
+
+`perView` sets the count of slides in view.
+
+### `perView={1}`
+
+<Carousel aria-label="1 per view" perView={1}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### `perView={2}`
+
+<Carousel aria-label="2 per view" perView={2}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 4</Text><Text>A short result from client 4.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### `perView={3}`
+
+<Carousel aria-label="3 per view" perView={3}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 4</Text><Text>A short result from client 4.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 5</Text><Text>A short result from client 5.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### `perView={4}`
+
+<Carousel aria-label="4 per view" perView={4}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 4</Text><Text>A short result from client 4.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 5</Text><Text>A short result from client 5.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 6</Text><Text>A short result from client 6.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+## gap
+
+`gap` sets the space between slides.
+
+### gap="none"
+
+<Carousel aria-label="Gap none" perView={2} gap="none">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### gap="200"
+
+<Carousel aria-label="Gap 200" perView={2} gap="200">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### gap="300"
+
+<Carousel aria-label="Gap 300" perView={2} gap="300">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### gap="400"
+
+<Carousel aria-label="Gap 400" perView={2} gap="400">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### gap="600"
+
+<Carousel aria-label="Gap 600" perView={2} gap="600">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+### gap="800"
+
+<Carousel aria-label="Gap 800" perView={2} gap="800">
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+## autoplay
+
+`autoplay` moves to the next slide every `interval` milliseconds and wraps at the end. A pause button shows. The timer stops while the mouse pointer or keyboard focus is on the carousel. It does not start for a user who prefers reduced motion.
+
+<div data-testid="carousel-autoplay">
+<Carousel aria-label="Autoplay example" effect="fade" autoplay interval={1500}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+</div>
+
+## duration
+
+`duration` sets the time of one change.
+
+<Carousel aria-label="Slow change" effect="stack" duration={900}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 3</Text><Text>A short result from client 3.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+
+## One page
+
+When all slides fit in view, the carousel shows no controls.
+
+<div data-testid="carousel-single">
+<Carousel aria-label="All in view" perView={2}>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 1</Text><Text>A short result from client 1.</Text></Stack></Card></Carousel.Slide>
+  <Carousel.Slide><Card padding="800"><Stack><Text variant="headline">Story 2</Text><Text>A short result from client 2.</Text></Stack></Card></Carousel.Slide>
+</Carousel>
+</div>
+
+## Anatomy
+
+| Part | Semantic token |
+| ---- | -------------- |
+| Gap between slides | `hds/sem/measure/space/{gap}` |
+| Gap around the controls | `hds/sem/measure/space/300` |
+| Wash, one place from the center | `hds/sem/color/overlay/media/dark/medium` |
+| Wash, two places from the center | `hds/sem/color/overlay/media/dark/strong` |
+| Change between slides | `hds/sem/motion/container/duration`, `hds/sem/motion/container/easing` |
+| Slide corners | `hds/sem/radius/container` |
+| Dot | `hds/sem/color/graphic/divider/strong`, `hds/sem/measure/size/200` |
+| Current dot | `hds/sem/color/action/primary/default/bg`, `hds/sem/measure/size/600` |
+| Dot hover | `hds/sem/color/content/muted/fg` |
+| Buttons | Button `secondary`, compact density |
+
+## Owner notes
+
+- Base UI mapping: none.
+- Extension decisions: one `effect` prop replaces separate layout and transition props. `slide` and `peek` use native CSS scroll snap. `stack` and `fade` use transforms and a swipe of more than 40px.
+- Known constraints: no controlled slide index, no loop on swipe, no custom arrows. The tallest slide sets the height in `stack` and `fade`.
+- Accessibility: slides out of view are `inert`. The slide area announces a manual change. Autoplay has a pause button. The arrow keys scroll the row in `slide` and `peek`.
