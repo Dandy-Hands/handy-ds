@@ -38,6 +38,19 @@ Running list of planned work. Add an item when the user asks for new work. Check
   - [x] Custom input controls per driver type, e.g. swatch selectors for color drivers.
   - [x] Answer the open questions in `.claude/specs/theme-customization-spec.md` (section 9): location, saving and loading, navigation, preview content, and others.
 
+## Figma Make kit
+
+- [ ] Prepare the Figma Make kit (asked 2026-12-07). First consumer: Report Center. Keep the kit general.
+  - [x] Audit: components in code and Figma, token shipping, package against the Make requirements, pattern gaps. Reported in chat 2026-12-07.
+  - [x] Make the package ready; test the built package in a fresh Vite React app outside the repo (2026-12-07: added `fonts.css`).
+  - [x] Write `make-kit/guidelines/` (components from `docs/api` by `scripts/make-kit.js`).
+  - [x] Published `handy-ds@1.0.0` to public npm (2026-12-07, `UNLICENSED`, old Tabs API). No Tailwind, ever.
+  - [ ] Wrong text in the 1.0.0 package (the user chose to publish as is): Toast API in `docs/rules.md`, old `density` value in `README.md`, Carousel API docs with no code.
+  - [x] Hand-off: `make-kit/HANDOFF.md`.
+  - [ ] The user assembles and tests the kit in Figma Make.
+  - [x] Auto-publish: `.github/workflows/publish.yml` publishes on a push to `main` with a new version (2026-12-07).
+  - [ ] The user adds the trusted publisher on npmjs.com. Then check the first automatic publish.
+
 ## Components
 
 - [ ] Run the component process for every component, to confirm each API. Per-component list: `.claude/component-interview-todo.md`.

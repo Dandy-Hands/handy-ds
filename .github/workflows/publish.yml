@@ -1,0 +1,42 @@
+# Publishes to npm when package.json holds a version that npm does not have.
+# Uses npm trusted publishing (OIDC): no token. npmjs.com must name this file as the trusted publisher.
+name: Publish package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Is this version new?
+        id: check
+        run: |
+          pkg=$(node -p "const p = require('./package.json'); p.name + '@' + p.version")
+          if [ -n "$(npm view "$pkg" version 2>/dev/null)" ]; then new=false; else new=true; fi
+          echo "$pkg new=$new"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.new == 'true'
+        run: npm ci
+      - if: steps.check.outputs.new == 'true'
+        run: npm ci
+        working-directory: docs-site
+      - if: steps.check.outputs.new == 'true'
+        run: npm run build # runs the tests first
+      - if: steps.check.outputs.new == 'true'
+        run: npm publish

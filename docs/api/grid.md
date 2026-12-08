@@ -46,6 +46,6 @@ All standard attributes (`id`, `aria-*`, `className`, ...) are also accepted. In
 ```tsx
 <Grid cols={{ base: 1, lg: 4 }}>
   <Grid.Item colSpan={{ base: 1, lg: 3 }}>…</Grid.Item>
-  <Grid.Item><Aside label="Contents">…</Aside></Grid.Item>
+  <Grid.Item><Aside aria-label="Contents">…</Aside></Grid.Item>
 </Grid>
 ```

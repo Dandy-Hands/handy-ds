@@ -1,0 +1,44 @@
+# Checkbox
+
+`import { Checkbox } from 'handy-ds';`
+
+## When to use, when not to
+
+Checkbox is a yes/no control, or one of several picked from a few options. Use it when the value is submitted with a form, or when several options can be picked at once. Don't use it for a setting that applies the moment it changes — use Switch. Put its label in `children`.
+
+## Props
+
+### Checkbox
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` / `defaultChecked` | `boolean` | — | The controlled / initial tick state. |
+| `indeterminate` | `boolean` | `false` | Shows a dash: the box stands for a partly selected set. |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | — | Called when the box is ticked or unticked. |
+| `value` | `string` | — | The name of this box in a `Checkbox.Group`. Also the value submitted with the form when checked. |
+| `name` | `string` | — | Identifies the field on form submission. |
+| `disabled` | `boolean` | `false` | Makes the box visible but inert. |
+| `readOnly` | `boolean` | `false` | Shows the state but blocks changes. |
+| `required` | `boolean` | `false` | The box must be ticked before the form submits. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
+
+All other standard attributes (`id`, `form`, `aria-*`, ...) and `ref` are also accepted. The box takes no `className` or `style`, and no children.
+
+### Checkbox.Group
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Layout direction of the checkboxes. |
+| `value` / `defaultValue` | `string[]` | — | The controlled / initial `value`s of the ticked boxes. |
+| `onValueChange` | `(value: string[], eventDetails) => void` | — | Called when a box in the group is ticked or unticked. |
+| `disabled` | `boolean` | `false` | Makes every box visible but inert. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
+| `children` | `ReactNode` | — | The checkboxes, each with its label. |
+
+The group takes no `className` or `style`.
+
+## Example
+
+```tsx
+<Checkbox defaultChecked name="news">Subscribe to the newsletter</Checkbox>
+```

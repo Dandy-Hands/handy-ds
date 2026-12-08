@@ -8,7 +8,7 @@ The same package also exports **Autocomplete**: free text with suggestions, for 
 
 ## Props
 
-Combobox is a compound component: `Combobox.Root` takes the configuration props, and `Combobox.Label`, `Combobox.InputGroup`, `Combobox.Input`, `Combobox.Trigger`, `Combobox.Clear`, `Combobox.Chips`, `Combobox.Chip`, `Combobox.ChipRemove`, `Combobox.Portal`, `Combobox.Positioner`, `Combobox.Popup`, `Combobox.List`, `Combobox.Item`, `Combobox.ItemText`, `Combobox.ItemIndicator`, `Combobox.Group`, `Combobox.GroupLabel`, `Combobox.Separator`, `Combobox.Empty`, `Combobox.Status`, and `Combobox.Backdrop` compose the widget.
+Combobox is a compound component: `Combobox.Root` takes the configuration props, and `Combobox.Label`, `Combobox.Value`, `Combobox.InputGroup`, `Combobox.Input`, `Combobox.Trigger`, `Combobox.Clear`, `Combobox.Chips`, `Combobox.Chip`, `Combobox.ChipRemove`, `Combobox.Portal`, `Combobox.Positioner`, `Combobox.Popup`, `Combobox.List`, `Combobox.Item`, `Combobox.ItemIndicator`, `Combobox.Group`, `Combobox.GroupLabel`, `Combobox.Separator`, `Combobox.Empty`, `Combobox.Status`, and `Combobox.Backdrop` compose the widget.
 
 ### Combobox.Root
 
@@ -29,7 +29,7 @@ Combobox is a compound component: `Combobox.Root` takes the configuration props,
 | --- | --- | --- | --- |
 | `data-density` | `'compact' \| 'default' \| 'comfortable'` | inherited | Input group height and padding. `compact` — dense layouts. `comfortable` — large form contexts. Also works on an ancestor. |
 
-`children` holds content on `Item` (label, or `ItemText`) and `Group` (grouped items). `render` (`ReactElement \| (props, state) => ReactElement`) replaces the rendered element of any part. All standard attributes (`id`, `aria-*`, `className`, ...) are accepted on every part.
+`children` holds content on `Item` (the label) and `Group` (grouped items). `render` (`ReactElement \| (props, state) => ReactElement`) replaces the rendered element of any part. All standard attributes (`id`, `aria-*`, `className`, ...) are accepted on every part.
 
 ## Examples
 
@@ -47,7 +47,7 @@ Combobox is a compound component: `Combobox.Root` takes the configuration props,
         <Combobox.List>
           {countries.map((c) => (
             <Combobox.Item key={c} value={c}>
-              <Combobox.ItemText>{c}</Combobox.ItemText>
+              {c}
               <Combobox.ItemIndicator />
             </Combobox.Item>
           ))}
@@ -60,15 +60,17 @@ Combobox is a compound component: `Combobox.Root` takes the configuration props,
 ```
 
 ```tsx
-<Combobox.Root items={tags} multiple value={tags} onValueChange={setTags}>
+<Combobox.Root items={allTags} multiple value={selected} onValueChange={setSelected}>
   <Combobox.InputGroup>
     <Combobox.Chips>
-      {(chip) => (
-        <Combobox.Chip key={chip.value}>
-          {chip.label}
-          <Combobox.ChipRemove />
-        </Combobox.Chip>
-      )}
+      <Combobox.Value>
+        {(values: string[]) => values.map((tag) => (
+          <Combobox.Chip key={tag}>
+            {tag}
+            <Combobox.ChipRemove />
+          </Combobox.Chip>
+        ))}
+      </Combobox.Value>
     </Combobox.Chips>
     <Combobox.Input placeholder="Add tag…" />
   </Combobox.InputGroup>

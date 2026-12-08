@@ -34,7 +34,7 @@ All other standard button attributes (`aria-*`, `form*`, `name`, `id`, ...) and 
 
 ```tsx
 <Button variant="tertiary" aria-label="Close">
-  <Icon>x</Icon>
+  <Icon>close</Icon>
 </Button>
 ```
 

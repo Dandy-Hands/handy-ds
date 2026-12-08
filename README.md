@@ -53,6 +53,7 @@ The full rules (drivers, picks, modes, contexts, which component to use) are in 
 | `handy-ds/tokens` | `buildTheme`, `defaultDrivers`, `checkTokenName`, types |
 | `handy-ds/styles.css` | Component styles |
 | `handy-ds/theme.css` | Default theme tokens |
+| `handy-ds/fonts.css` | Default theme fonts and the icon font (loads from Google Fonts) |
 
 ## Develop
 
