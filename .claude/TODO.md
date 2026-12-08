@@ -53,6 +53,10 @@ Running list of planned work. Add an item when the user asks for new work. Check
 
 ## Components
 
+- [x] Add property rules to the `hds-component-figma` skill (2026-12-06): content areas are empty slots, no sample data in components, `INSTANCE_SWAP` is rare. Order of choice: variant, slot, text, boolean, instance swap.
+- [x] Change the existing Figma components to the new property rules in `hds-component-figma`: content areas become empty slots, sample data leaves the main components, every property links to a layer. Card already has a slot; check it against the rules too. Done 2026-12-06 (4 Sonnet subagents, checked by script: all slots empty, no unlinked property).
+- [ ] Decide the content variants that the slot rules forbid. A fix deletes variants and breaks component keys: Avatar `content`, `value` (empty/filled) on Email/Phone/Search/Url/TextArea, NumberInput `steppers`, OtpInput `groups`, Carousel `autoplay`.
+
 - [ ] Run the component process for every component, to confirm each API. Per-component list: `.claude/component-interview-todo.md`.
 - [x] Toggle re-interview (2026-10-12): spec reviewed. `ToggleGroup` is the group in a filled track, `Toggle` is the child (Base UI names, restored 2026-10-14); no standalone button, no text prop. Code, docs, and Figma done (2026-10-14). Contrast gap decided (2026-10-14): a pressed button takes `variant`, an idle button takes the next weaker variant, `variant` is `primary | secondary` only. The group is as tall as a Button of the same `size`; the Toggles fill the inside (2026-10-14).
 - [ ] Measure the contrast of a pressed `secondary` (outlined) Toggle against `surface/sunken`. The contrast checker has no sunken pair: add one for `surface/sunken` (both modes) and report any failure.
