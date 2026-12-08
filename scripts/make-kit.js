@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 
 const out = 'make-kit/guidelines/components';
 const rename = { 'number-field': 'number-input', 'otp-field': 'otp-input' };
-const skip = ['index', 'carousel']; // carousel has a spec and an API doc but no code yet
+const skip = ['index'];
 
 const exported = [...readFileSync('src/index.ts', 'utf8').matchAll(/^export \{([^}]*)\}/gm)]
   .flatMap((m) => m[1].split(',').map((n) => n.trim()))

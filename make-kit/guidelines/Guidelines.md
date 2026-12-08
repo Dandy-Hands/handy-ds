@@ -29,8 +29,8 @@ Handy DS is a React component library with its own CSS. Build every screen with 
 - Navigation: [tabs](components/tabs.md), [menu](components/menu.md), [navigation-menu](components/navigation-menu.md)
 - Overlays: [dialog](components/dialog.md), [alert-dialog](components/alert-dialog.md), [drawer](components/drawer.md), [popover](components/popover.md), [tooltip](components/tooltip.md), [preview-card](components/preview-card.md)
 - Feedback: [alert](components/alert.md), [toast](components/toast.md), [meter](components/meter.md), [progress](components/progress.md)
-- Content: [text](components/text.md), [icon](components/icon.md), [avatar](components/avatar.md), [separator](components/separator.md), [card](components/card.md), [accordion](components/accordion.md), [table](components/table.md)
+- Content: [text](components/text.md), [icon](components/icon.md), [avatar](components/avatar.md), [separator](components/separator.md), [card](components/card.md), [accordion](components/accordion.md), [carousel](components/carousel.md), [table](components/table.md)
 - Layout: [stack](components/stack.md), [inline](components/inline.md), [tiles](components/tiles.md), [flex](components/flex.md), [grid](components/grid.md)
 - Page: [section](components/section.md), [header](components/header.md), [footer](components/footer.md), [aside](components/aside.md), [animate](components/animate.md)
 
-There is no Badge, chart, KPI card, data grid, pagination, skeleton, spinner, empty state, date picker, carousel or sidebar component. See [composition.md](composition.md).
+There is no Badge, chart, KPI card, data grid, pagination, skeleton, spinner, empty state, date picker or sidebar component. See [composition.md](composition.md).

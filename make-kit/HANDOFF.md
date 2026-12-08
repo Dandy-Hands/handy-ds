@@ -2,7 +2,7 @@
 
 ## The package
 
-`handy-ds@1.0.0` is on public npm (2026-12-07). For a new version, increase `version` in `package.json` and push to `main`. The workflow `.github/workflows/publish.yml` tests and publishes it.
+`handy-ds` is on public npm. The current version is 1.1.0. For a new version, increase `version` in `package.json` and push to `main`. The workflow `.github/workflows/publish.yml` tests and publishes it.
 
 ## In Figma
 
@@ -58,6 +58,7 @@ Check these points:
 - **Select**: A compact single-choice dropdown.
 - **Combobox**: An input that filters options or accepts free text (`Autocomplete` for free text with suggestions).
 - **Card**: A surface box for related content; a link card is clickable as a whole.
+- **Carousel**: Shows a set of peer items one view at a time, with arrows, dots, swipe, and optional autoplay.
 - **Dialog**: A box over the page for a short task that blocks the page.
 - **AlertDialog**: Asks the user to confirm one action and waits for an answer.
 - **Drawer**: A panel that slides in from a screen edge and blocks the page.
@@ -100,11 +101,9 @@ These components do not exist. The guidelines tell Make to compose a substitute 
 - Skeleton and spinner
 - Empty, error and no-permission state
 - Side panel that does not block the page, and chat messages
-- Carousel (Figma and spec only)
 
 ## Open problems
 
-- **Tabs:** the guidelines describe the new `Tabs` and `Tab` API. `handy-ds@1.0.0` has the old API. Publish a new version before you add these guidelines to the kit.
 - Nobody tested the kit in Figma Make. The React version in Make is not confirmed.
 - The Figma library does not match the code. See the audit: mainly the `size` variants.
 - A TypeScript project with `skipLibCheck: false` gets one error about `culori` types.
