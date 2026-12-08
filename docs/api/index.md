@@ -12,7 +12,7 @@ Every public component: name, purpose, when to use it, and its API page.
 | ToggleGroup | A group of buttons (`Toggle`) in one container, each pressed or not | Formatting controls or a few visible mode choices | No | [toggle.md](toggle.md) |
 | Toolbar | A row of related controls with roving focus | Grouped buttons, toggles, or menu buttons that act on one thing | No | [toolbar.md](toolbar.md) |
 | Switch | An instant on/off control | A setting that takes effect immediately, not a form value | No | [switch.md](switch.md) |
-| Tabs | Switches between views in one place | One panel visible at a time in the same region | Yes | [tabs.md](tabs.md) |
+| Tabs | Switches between views in one place (`Tabs` with one `Tab` per view) | One panel visible at a time in the same region | Yes | [tabs.md](tabs.md) |
 | Menu | A list of commands in a popup (`Menubar` for an app-style menu row, `ContextMenu` for a right-click menu) | Actions or navigation inside a button, input, or context press | No | [menu.md](menu.md) |
 | NavigationMenu | A site or section navigation bar | Primary navigation across pages or views | Yes | [navigation-menu.md](navigation-menu.md) |
 | Field | One form value: label, input, help text, error | Wrap each labelled input; use a Fieldset for a group of inputs | No | [field.md](field.md) |

@@ -1,55 +1,81 @@
 # Internal Spec: Tabs
 
-- Status: docs-built
-- Date: 2026-09-23
-- Interview: `interview-guide-2026-09-23.md` (retroactive)
+Status:
+- spec: reviewed
+- code: built
+- figma: built
+- docs: built
+
+- Date: 2026-12-07
+- Interview: `interview-guide-2026-12-07.md` (dry run: `interview-guide-2026-09-23.md`)
 - Base UI version documented from: `@base-ui/react` 1.8.0 (`@base-ui/react/tabs`)
-- Code: `src/components/Tabs.tsx` + `Tabs.css` (+ shared `action.css`)
 
 ## Description
 
-Tabs switch between views in the same place. The tab triggers are Action tertiary controls; a sliding indicator marks the active tab; panels are transparent containers that inherit type and ground. Use Tabs when several panels share one region and only one shows at a time; use Accordion when sections stack and expand independently.
+Tabs is a row of tab buttons with the content of the open tab below it (vertical: beside it). The buttons look like navigation links with an underline on the open one. Each `Tab` holds its button content (`label`) and its panel content (`children`).
 
 ## Usage
 
-- Do use Tabs for peer views of one region — overview/details/reviews, settings sections.
-- Don't use it when the panels are separate pages — navigate instead.
-- Don't use it when several panels may be open at once — use `Accordion`.
-- Panels carry no tokens: any text inside needs `Text` roles or its own components.
+- Do use Tabs for peer views of one region.
+- Don't use it to move between pages. Use NavigationMenu.
+- Don't use it when several sections can be open at once. Use Accordion.
+- Do put each `Tab` directly inside `Tabs`. A custom component that wraps `Tab` does not work.
+- Do give `Tabs` an `aria-label` when no visible heading names the tabs.
 
 ## Base UI API
 
-Wrapped component: `Tabs` from `@base-ui/react/tabs`. Surface decisions:
+Exports are flat: `Tabs` and `Tab`. `Tabs.Root`, `List`, `Indicator`, and `Panel` are not exported; `Tabs` draws them. No backwards compatibility.
 
-| Base UI surface | Decision |
+| Base UI member | Decision |
 | --- | --- |
-| `Root` props (`value`, `defaultValue`, `onValueChange`, `orientation`, `activationMode`, `loopFocus`, ...) | Exposed — full passthrough on the namespace. |
-| `Root`, `List`, `Tab`, `Indicator`, `Panel` | Styled with `part()`: `hds-tabs`, `hds-tabs__list`, `hds-action hds-tabs__tab` (`data-priority: 'tertiary'`), `hds-tabs__indicator`, `hds-tabs__panel`. |
-| `Tab` props (`value`, `disabled`, `nativeButton`, `render`) | Exposed — passthrough; `render` composes links as tabs. |
-| `data-selected` (Tab), `data-orientation` (Root/List) | Consumed by CSS. |
-| Callback-form `className` / `style` | Available via passthrough, not documented. |
+| `Root` `value`, `defaultValue`, `onValueChange` | Exposed on `Tabs`. Values are strings. |
+| `Root` `orientation` | Exposed on `Tabs`. |
+| `Tab` `value` | Exposed on `Tab`. Required. Also passed to the panel. |
+| `Tab` `disabled` | Exposed on `Tab`. |
+| `List` `activateOnFocus` | Omitted. Default `false`. |
+| `List` `loopFocus` | Omitted. Default `true`. |
+| `Panel` `keepMounted` | Omitted. Always `true`. |
+| `Indicator` `renderBeforeHydration` | Omitted from the API. Set it to `true` if it causes no error with server rendering. |
+| `Tab` `nativeButton` | Omitted. |
+| `className`, `style`, `render` | Omitted. Same recorded break of API conventions section 1 as Button and Toggle. |
 
 ## Extension API
 
-| Prop | Type | Default | Decision |
-| --- | --- | --- | --- |
-| — | — | — | No extension props. Priority is fixed to tertiary via the part default; override with `data-priority` if a surface demands it. |
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `Tab` | `label` | `ReactNode` | required | Content of the tab button. |
+| `Tab` | `children` | `ReactNode` | none | Content of the panel. |
+
+`label` breaks the "no shortcut props" rule of API conventions section 1 on purpose, like the overlays and Field: one component with content props (user, 2026-12-07).
+
+Rules for the code:
+
+- `Tabs` reads the props of its direct `Tab` children. It draws one `List` with the tabs and one `Indicator`, then the panels. `false` and `null` children are skipped. `Tab` renders nothing by itself.
+- With no `value` and no `defaultValue`, the first enabled tab is open, also in server HTML.
+- `aria-label` and `aria-labelledby` on `Tabs` go to the tab row. Other rest props and `ref` go to the root.
 
 ## Token mapping
 
-> **Provisional (2026-10-07).** The token rework renamed every token. The names below are the provisional mapping from the previous spec (token spec section 9, item 5). This component's re-interview confirms them.
-
-| Part | Tokens |
-| --- | --- |
-| Tab look and states | `hds/sem/color/action/tertiary/{default,hover,active,selected,disabled}/{bg,border,fg}` (via `action.css`) |
-| Tab measure | `hds/sem/measure/space/*`, `hds/sem/radius/control`, `hds/sem/border/control` — border-width removed structurally; top-corner radius only |
-| List edge | `hds/sem/color/graphic/divider/default` + `hds/sem/border/divider` |
-| Indicator fill | `hds/sem/color/action/primary/selected/bg` (gap 5) |
-| Indicator thickness | `hds/sem/border/divider` |
-| Panel | none — no tokens (gap 5 decision) |
-| Focus ring | `hds/sem/color/focus/ring`, `hds/sem/border/focus` (inset by the stroke width on tabs) |
+| Part | Property | Token |
+| --- | --- | --- |
+| Tab row | edge (bottom; vertical: inline end) | `hds/sem/color/graphic/divider/default`, `hds/sem/border/divider` |
+| Tab row | `gap` | `hds/sem/measure/space/200` |
+| Tab button | `background`, `color` | `hds/sem/color/action/tertiary/{default,hover,active,selected,disabled}/{bg,fg}` (via `action.css`) |
+| Tab button | height | `hds/sem/measure/control/1000` |
+| Tab button | `padding-inline`; `gap` inside `label` | `hds/sem/measure/space/400`; `hds/sem/measure/space/200` |
+| Tab button | radius (top corners; vertical: start corners) | `hds/sem/radius/control` |
+| Tab button | type | `hds/sem/typography/label/size/md` and the other `label` tokens |
+| Indicator | `background` | `hds/sem/color/action/primary/selected/bg` |
+| Indicator | thickness | `hds/sem/measure/space/050` |
+| Indicator | motion | `hds/sem/motion/control/{duration,easing}` |
+| Panel | space from the row (block start; vertical: inline start) | `hds/sem/measure/space/400` |
+| Panel | color, type | none; inherits |
+| Focus ring | outline | `hds/sem/color/focus/ring`, `hds/sem/border/focus`, inset on tab buttons |
 
 Notes:
 
-- No primitive or driver references; no new tokens.
-- Indicator motion (`left/width/top/height` transitions) and position variables (`--active-tab-*`, supplied by Base UI) are structural.
+- The selected state is `[data-active]`.
+- `data-density` moves the tab height and spacing.
+- A tab row that is too wide scrolls (`overflow-x: auto`). The focused tab must scroll into view, and the indicator must scroll with the row.
+- A tab button does not wrap its text.
+- Context-passive: colors re-resolve from ancestor `data-context` and `data-section`.

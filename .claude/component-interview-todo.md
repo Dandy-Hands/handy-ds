@@ -66,7 +66,7 @@ planned, no Base UI primitive.
 - [ ] collapsible `[new]`
 - [ ] accordion `[re]`
 - [x] card `[lib]` (2026-11-23; named `elevation`, `padding`, hover border for link cards, new token `color/surface/hover/border`)
-- [ ] tabs `[re]`
+- [x] tabs `[re]` (2026-12-07; flat `Tabs` and `Tab`, `label` and `children` on `Tab`)
 - [ ] scroll-area `[new]`
 - [ ] table `[lib]`
 - [ ] navigation-menu `[re]`

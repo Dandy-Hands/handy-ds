@@ -3,7 +3,7 @@
 import {
   Accordion, Alert, AlertDialog, Autocomplete, Button, Card, Checkbox, Combobox, Dialog, Drawer, Field, Fieldset, Form, Icon, TextInput,
   LinkButton, Menu, Menubar, Meter, NavigationMenu, NumberInput, Popover, PreviewCard, Progress, Radio, Select,
-  Separator, Switch, Table, Tabs, Text, ToastProvider, ToggleGroup, Toggle, Toolbar, Tooltip, useToast,
+  Separator, Switch, Table, Tab, Tabs, Text, ToastProvider, ToggleGroup, Toggle, Toolbar, Tooltip, useToast,
 } from 'handy-ds';
 import { useState } from 'react';
 
@@ -221,17 +221,11 @@ export function ShowcaseBody() {
               </Menu.Portal>
             </Menu.Root>
           </Menubar>
-          <Tabs.Root defaultValue="one">
-            <Tabs.List>
-              <Tabs.Tab value="one">Overview</Tabs.Tab>
-              <Tabs.Tab value="two">Details</Tabs.Tab>
-              <Tabs.Tab value="three">Reviews</Tabs.Tab>
-              <Tabs.Indicator />
-            </Tabs.List>
-            <Tabs.Panel value="one"><Text>Overview panel. Tab panels carry no tokens.</Text></Tabs.Panel>
-            <Tabs.Panel value="two"><Text>Details panel.</Text></Tabs.Panel>
-            <Tabs.Panel value="three"><Text>Reviews panel.</Text></Tabs.Panel>
-          </Tabs.Root>
+          <Tabs aria-label="Product">
+            <Tab value="one" label="Overview"><Text>Overview panel. Tab panels carry no color tokens.</Text></Tab>
+            <Tab value="two" label="Details"><Text>Details panel.</Text></Tab>
+            <Tab value="three" label="Reviews"><Text>Reviews panel.</Text></Tab>
+          </Tabs>
         </Card>
 
         <Card>

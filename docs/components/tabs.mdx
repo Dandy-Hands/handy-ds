@@ -4,132 +4,106 @@ category: Navigation
 order: 7
 ---
 
-import { Tabs, Text } from 'handy-ds';
+import { Icon, Tab, Tabs, Text } from 'handy-ds';
 
 # Tabs
 
-Switches between views in the same place. Tab triggers are tertiary actions; a
-sliding indicator marks the active tab. Panels are transparent and inherit the
-surrounding colors.
+Shows one of several views in the same place. A row of tab buttons switches
+between them, and a sliding underline marks the open tab.
 
-<Tabs.Root defaultValue="one">
-  <Tabs.List>
-    <Tabs.Tab value="one">Overview</Tabs.Tab>
-    <Tabs.Tab value="two">Details</Tabs.Tab>
-    <Tabs.Indicator />
-  </Tabs.List>
-  <Tabs.Panel value="one"><Text>Overview panel.</Text></Tabs.Panel>
-  <Tabs.Panel value="two"><Text>Details panel.</Text></Tabs.Panel>
-</Tabs.Root>
+<Tabs aria-label="Basic demo">
+  <Tab value="one" label="Overview"><Text>Overview panel.</Text></Tab>
+  <Tab value="two" label="Details"><Text>Details panel.</Text></Tab>
+</Tabs>
 
 ## Usage
 
-Use Tabs when several panels share one region and only one shows at a time —
-overview/details/reviews, settings sections. Do not use them when the panels
-are separate pages, or when several panels may be open at once — use Accordion.
-Panels carry no styling, so put `Text` roles or components inside them.
+Use Tabs for peer views of one region. Do not use them to move between pages,
+or when several sections can be open at once (use Accordion). Each `Tab` must
+be a direct child of `Tabs`.
 
 ## Base UI API
 
-Wraps Base UI's `Tabs`; every part passes through unchanged, styled via
-`part()`.
-
 | Element | Notes |
 | ------- | ----- |
-| `Root` props (`value`, `defaultValue`, `onValueChange`, `orientation`, `activationMode`, `loopFocus`, ...) | Exposed — full passthrough on the namespace. |
-| `Root`, `List`, `Tab`, `Indicator`, `Panel` | Styled with `part()` — tertiary action tabs, sliding indicator. |
-| `Tab` props (`value`, `disabled`, `nativeButton`, `render`) | Exposed — passthrough; `render` composes links as tabs. |
-| `data-selected` (Tab), `data-orientation` (Root/List) | Consumed by CSS. |
-| Callback-form `className`/`style` | Available via passthrough, not documented. |
+| `Root` `value`, `defaultValue`, `onValueChange`, `orientation` | Exposed on `Tabs`. Values are strings. |
+| `Tab` `value`, `disabled` | Exposed on `Tab`. |
+| `List`, `Indicator`, `Panel` | Not exported. `Tabs` draws them. |
+| `List` `activateOnFocus`, `loopFocus` | Fixed at the defaults: `Enter` or `Space` opens a tab, and arrow focus loops. |
+| `Panel` `keepMounted` | Always on. |
+| `className`, `style`, `render` | Not available. |
 
 ## Extension API
 
-### Tabs.Root
+### Tabs
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `value` / `defaultValue` | `any` | — | The controlled / initial active tab. |
-| `onValueChange` | `(value, eventDetails) => void` | — | Fires when the active tab changes. |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction of the list and panels. |
-| `children` | `ReactNode` | — | Part content. |
+| `value` | `string` | — | The open tab, when you control it. |
+| `defaultValue` | `string` | first enabled tab | The tab that is open at the start. |
+| `onValueChange` | `(value: string) => void` | — | Fires when the user opens a different tab. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Content below the row, or beside a column of tabs. |
+| `aria-label` | `string` | — | Names the tab row for screen readers. |
 
-### Tabs.Tab
+### Tab
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `value` | `any` | — | Identifies the tab; matches the panel's `value`. |
-| `disabled` | `boolean` | `false` | Ignores interaction on the tab. |
+| `value` | `string` | required | Name of the tab. |
+| `label` | `ReactNode` | required | Content of the tab button. |
+| `disabled` | `boolean` | `false` | The user cannot open the tab. |
+| `children` | `ReactNode` | — | Content of the panel. It stays in the page while hidden. |
 
-`activationMode` and standard attributes are passthrough — they appear here only, never get their own section.
+## Label with an icon
 
-## Selected
-
-The active tab takes the Action tertiary `selected` colors, and the indicator
-fills with `hds/sem/color/action/primary/selected/bg`. Arrow keys move between
-tabs and activate immediately by default.
-
-<Tabs.Root defaultValue="one">
-  <Tabs.List>
-    <Tabs.Tab value="one">Overview</Tabs.Tab>
-    <Tabs.Tab value="two">Details</Tabs.Tab>
-    <Tabs.Tab value="three">Reviews</Tabs.Tab>
-    <Tabs.Indicator />
-  </Tabs.List>
-  <Tabs.Panel value="one"><Text>Overview panel.</Text></Tabs.Panel>
-  <Tabs.Panel value="two"><Text>Details panel.</Text></Tabs.Panel>
-  <Tabs.Panel value="three"><Text>Reviews panel.</Text></Tabs.Panel>
-</Tabs.Root>
+<Tabs aria-label="Icon demo">
+  <Tab value="inbox" label={<><Icon>mail</Icon> Inbox (3)</>}><Text>Inbox panel.</Text></Tab>
+  <Tab value="sent" label="Sent"><Text>Sent panel.</Text></Tab>
+</Tabs>
 
 ## Orientation
 
-`orientation="vertical"` flips the list to a rail and the indicator to the
-side. The list edge uses Divider tokens in both directions.
-
-<Tabs.Root defaultValue="one" orientation="vertical">
-  <Tabs.List>
-    <Tabs.Tab value="one">Overview</Tabs.Tab>
-    <Tabs.Tab value="two">Details</Tabs.Tab>
-    <Tabs.Indicator />
-  </Tabs.List>
-  <Tabs.Panel value="one"><Text>Overview panel.</Text></Tabs.Panel>
-  <Tabs.Panel value="two"><Text>Details panel.</Text></Tabs.Panel>
-</Tabs.Root>
+<Tabs aria-label="Vertical demo" orientation="vertical">
+  <Tab value="one" label="Overview"><Text>Overview panel.</Text></Tab>
+  <Tab value="two" label="Details"><Text>Details panel.</Text></Tab>
+</Tabs>
 
 ## Disabled
 
-A disabled tab keeps its place in the row and takes no input.
+With no `defaultValue`, the first enabled tab is open.
 
-<Tabs.Root defaultValue="one">
-  <Tabs.List>
-    <Tabs.Tab value="one">Overview</Tabs.Tab>
-    <Tabs.Tab value="two" disabled>Details</Tabs.Tab>
-    <Tabs.Indicator />
-  </Tabs.List>
-  <Tabs.Panel value="one"><Text>Overview panel.</Text></Tabs.Panel>
-</Tabs.Root>
+<Tabs aria-label="Disabled demo">
+  <Tab value="one" label="Overview" disabled><Text>Overview panel.</Text></Tab>
+  <Tab value="two" label="Details"><Text>Details panel.</Text></Tab>
+</Tabs>
+
+## Wide row
+
+A row that is too wide scrolls to the side.
+
+<div style={{ maxWidth: '20rem' }}>
+  <Tabs aria-label="Overflow demo">
+    <Tab value="a" label="Overview"><Text>Overview panel.</Text></Tab>
+    <Tab value="b" label="Specifications"><Text>Specifications panel.</Text></Tab>
+    <Tab value="c" label="Documentation"><Text>Documentation panel.</Text></Tab>
+    <Tab value="d" label="Reviews"><Text>Reviews panel.</Text></Tab>
+  </Tabs>
+</div>
 
 ## Anatomy
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Tab look and states | `hds/sem/color/action/tertiary/{default,hover,active,selected,disabled}/{bg,border,fg}` |
-| Tab padding and radius | `hds/sem/measure/space/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
-| List edge | `hds/sem/color/graphic/divider/default`, `hds/sem/border/divider` |
-| Indicator fill | `hds/sem/color/action/primary/selected/bg` |
-| Indicator thickness | `hds/sem/border/divider` |
-| Panel | none — no tokens |
+| Tab colors and states | `hds/sem/color/action/tertiary/{default,hover,active,selected,disabled}/{bg,fg}` |
+| Tab size and type | `hds/sem/measure/control/1000`, `hds/sem/measure/space/{200,400}`, `hds/sem/radius/control`, `hds/sem/typography/label/*` |
+| Row edge | `hds/sem/color/graphic/divider/default`, `hds/sem/border/divider` |
+| Underline | `hds/sem/color/action/primary/selected/bg`, `hds/sem/measure/space/050` |
+| Panel space | `hds/sem/measure/space/400` |
 | Focus ring | `hds/sem/color/focus/ring`, `hds/sem/border/focus` |
 
 ## Owner notes
 
-- Base UI mapping: wraps `@base-ui/react/tabs`; the namespace is mirrored and
-  every prop passes through. `Root`, `List`, `Tab`, `Indicator`, and `Panel`
-  are the styled parts.
-- Extension decisions: no extension props. `Tab` pins to Action tertiary with
-  `md` measure — only Button opens the size axis. The panel deliberately has no
-  category (gap 5 decision): no tokens, no chrome.
-- Known constraints: the indicator animates `left/width/top/height`; position
-  variables come from the underlying behavior. Panels inherit the page ground —
-  a panel on a colored section keeps that section's colors.
-- Accessibility: tabs follow the WAI-ARIA tabs pattern through the underlying
-  behavior; the indicator is decorative. Keep one panel per tab value.
+- Base UI mapping: `@base-ui/react/tabs` 1.8.0. `Tabs` builds the root, the list, one underline, and one panel for each `Tab`.
+- Extension decisions: `label` and `children` on `Tab`, so a builder writes no parts. With no `value`, the first enabled tab is open.
+- Known constraints: a `Tab` must be a direct child of `Tabs`. A component that wraps `Tab` does not work. Hidden panels stay mounted, so their images, video players, and effects also load.
+- Accessibility: give `Tabs` an `aria-label` when no visible heading names the tabs. Arrow keys, `Home`, and `End` move focus. `Enter` or `Space` opens the tab.

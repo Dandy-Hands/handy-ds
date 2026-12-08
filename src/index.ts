@@ -24,7 +24,7 @@ export { Combobox, Autocomplete } from './components/Combobox.tsx';
 // Form structure
 export { Field, Fieldset, Form } from './components/Field.tsx';
 // Navigation
-export { Tabs } from './components/Tabs.tsx';
+export { Tabs, Tab, type TabsProps, type TabProps } from './components/Tabs.tsx';
 export { Menu, ContextMenu, Menubar } from './components/Menu.tsx';
 export { NavigationMenu } from './components/NavigationMenu.tsx';
 // Overlays

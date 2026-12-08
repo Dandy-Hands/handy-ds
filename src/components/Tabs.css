@@ -2,36 +2,60 @@
   .hds-tabs {
     display: flex;
     flex-direction: column;
+    min-inline-size: 0;
   }
 
   .hds-tabs[data-orientation='vertical'] {
     flex-direction: row;
   }
 
+  /*
+   * A wide row scrolls, so nothing may hang outside it. The edge is an inset shadow in a strip of
+   * padding that the tabs do not cover.
+   */
   .hds-tabs__list {
     position: relative;
     display: flex;
+    flex: none;
     gap: var(--hds-sem-measure-space-200);
-    border-bottom: var(--hds-sem-border-divider) solid var(--hds-sem-color-graphic-divider-default);
+    overflow-x: auto;
+    padding-block-end: var(--hds-sem-border-divider);
+    box-shadow: inset 0 calc(-1 * var(--hds-sem-border-divider)) var(--hds-sem-color-graphic-divider-default);
   }
 
   .hds-tabs__list[data-orientation='vertical'] {
     flex-direction: column;
-    border-bottom: 0;
+    overflow: visible;
+    padding-block-end: 0;
+    box-shadow: none;
     border-inline-end: var(--hds-sem-border-divider) solid var(--hds-sem-color-graphic-divider-default);
   }
 
   .hds-tabs__tab {
-    padding: var(--hds-sem-measure-space-200) var(--hds-sem-measure-space-400);
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hds-sem-measure-space-200);
+    block-size: var(--hds-sem-measure-control-1000);
+    padding: 0 var(--hds-sem-measure-space-400);
     border-width: 0;
     border-radius: var(--hds-sem-radius-control) var(--hds-sem-radius-control) 0 0;
     outline-offset: calc(-1 * var(--hds-sem-border-focus));
+    white-space: nowrap;
+  }
+
+  .hds-tabs__tab[data-orientation='vertical'] {
+    justify-content: flex-start;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--hds-sem-radius-control);
   }
 
   .hds-tabs__indicator {
     position: absolute;
     left: var(--active-tab-left);
-    bottom: calc(-1 * var(--hds-sem-border-divider));
+    bottom: 0;
     width: var(--active-tab-width);
     height: var(--hds-sem-measure-space-050);
     background: var(--hds-sem-color-action-primary-selected-bg);
@@ -41,9 +65,20 @@
   .hds-tabs__indicator[data-orientation='vertical'] {
     top: var(--active-tab-top);
     left: auto;
-    right: calc(-1 * var(--hds-sem-border-divider));
     bottom: auto;
+    inset-inline-end: calc(-1 * var(--hds-sem-border-divider));
     width: var(--hds-sem-measure-space-050);
     height: var(--active-tab-height);
+  }
+
+  .hds-tabs__panel {
+    padding-block-start: var(--hds-sem-measure-space-400);
+  }
+
+  .hds-tabs__panel[data-orientation='vertical'] {
+    flex: 1;
+    min-inline-size: 0;
+    padding-block-start: 0;
+    padding-inline-start: var(--hds-sem-measure-space-400);
   }
 }

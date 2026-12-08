@@ -89,6 +89,10 @@ Running list of planned work. Add an item when the user asks for new work. Check
   - [x] API docs, `docs/rules.md`, `docs/components.md`, and `docs/api-conventions.md` use the new Field and the `children` labels (2026-12-02).
   - [x] Deleted `docs/components.md` (2026-12-02): a stale copy of the API docs. `docs/rules.md` now points agents to `docs/api/index.md`.
   - [x] Figma (2026-12-02): pages `Field` (3 states, examples frame) and `Fieldset` (2 states); Checkbox, Switch, and Radio have `label` (boolean) and `text` properties.
+- [x] Tabs spec and API doc (2026-12-07): flat `Tabs` and `Tab`. Token mapping is Claude's call.
+- [x] Tabs code and `e2e/tabs.spec.ts` (2026-12-07). The docs page uses the new API, and the `activationMode` prop (it did not exist) is gone.
+- [x] Tabs Figma (2026-12-07): page `Tabs`, sets `Tab` (18 variants) and `Tabs` (2). Tab height reads `measure/size/1000` until the `measure/control` variables exist (Dimension grid plan, Figma item).
+- [x] Tabs docs step (2026-12-07).
 - [ ] Create a date and time component set (future, not part of the input work): `Calendar`, `DatePicker` (with `range`), later `TimeField`. Values are ISO strings (`"2026-10-15"`), range is `{ start, end }`. Needs a spec interview and maybe new semantic tokens (today, in-range, range start and end, outside month). Base UI has no calendar.
 - [ ] Carousel (spec reviewed 2026-10-29: `docs/component-specs/carousel/spec.md`, API doc `docs/api/carousel.md`). One `effect` prop (`slide`, `peek`, `stack`, `fade`), `Carousel.Slide` part, autoplay with `interval` and `duration` in milliseconds. Next: code, Figma, docs. Demo: https://claude.ai/artifact/ApjtMyC3tvcMBWp7LXE1aV
 - [ ] Section `media` slideshow (decided 2026-10-29, from the Carousel interview): images that crossfade behind a band, with no arrows or dots. Reuse the Carousel `fade` code. Needs a spec decision.
