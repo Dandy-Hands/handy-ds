@@ -1,0 +1,186 @@
+/* The percentages, scales, and the dot hit area are structure (spec "Behavior"), not theme. */
+@layer hds.components {
+  .hds-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hds-sem-measure-space-300);
+  }
+
+  .hds-carousel__track {
+    --_per-view: var(--_per-view-base);
+    --_gap: var(--_gap-base);
+  }
+
+  /* slide, peek: a native scroll snap row. The block padding keeps focus rings from being clipped. */
+  .hds-carousel:is([data-effect='slide'], [data-effect='peek']) .hds-carousel__track {
+    position: relative;
+    display: flex;
+    gap: var(--_gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-block: calc(2 * var(--hds-sem-border-focus));
+  }
+
+  .hds-carousel__slide {
+    position: relative;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    border-radius: var(--hds-sem-radius-container);
+  }
+
+  .hds-carousel[data-effect='slide'] .hds-carousel__slide {
+    flex: 0 0 calc((100% - (var(--_per-view) - 1) * var(--_gap)) / var(--_per-view));
+    scroll-snap-align: start;
+  }
+
+  /* peek: each slide is 80% of the row. The padding lets the first and last slide reach the center. */
+  .hds-carousel[data-effect='peek'] .hds-carousel__track {
+    padding-inline: 10%;
+  }
+
+  .hds-carousel[data-effect='peek'] .hds-carousel__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    /* A neighbor shrinks toward the center, so the scale does not pull it out of the edge. */
+    transform-origin: calc(50% - clamp(-1, var(--_offset), 1) * var(--_dir, 1) * 50%) 50%;
+    transition-property: scale, transform-origin;
+    transition-duration: var(--_duration);
+    transition-timing-function: var(--hds-sem-motion-container-easing);
+  }
+
+  .hds-carousel[data-effect='peek'] .hds-carousel__slide:not([data-current]) {
+    scale: 0.86;
+  }
+
+  /* stack, fade: every slide sits in one cell, so the tallest slide sets the height. */
+  .hds-carousel:is([data-effect='stack'], [data-effect='fade']) .hds-carousel__track {
+    --_dir: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .hds-carousel__track:dir(rtl) {
+    --_dir: -1;
+  }
+
+  .hds-carousel:is([data-effect='stack'], [data-effect='fade']) .hds-carousel__slide {
+    grid-area: 1 / 1;
+  }
+
+  .hds-carousel[data-effect='stack'] .hds-carousel__slide {
+    justify-self: center;
+    inline-size: 66%;
+    translate: calc(var(--_dir, 1) * var(--_offset) * 32%) 0;
+    scale: calc(1 - 0.14 * var(--_depth));
+    z-index: calc(100 - var(--_depth));
+    transition-property: translate, scale, visibility;
+    transition-duration: var(--_duration);
+    transition-timing-function: var(--hds-sem-motion-container-easing);
+  }
+
+  .hds-carousel[data-effect='stack'] .hds-carousel__slide[data-depth='3'] {
+    visibility: hidden;
+  }
+
+  .hds-carousel[data-effect='stack'] .hds-carousel__track {
+    isolation: isolate;
+  }
+
+  .hds-carousel[data-effect='fade'] .hds-carousel__slide {
+    opacity: 0;
+    transition: opacity var(--_duration) var(--hds-sem-motion-container-easing);
+  }
+
+  .hds-carousel[data-effect='fade'] .hds-carousel__slide[data-current] {
+    opacity: 1;
+  }
+
+  /* Wash over each slide that is not current. */
+  .hds-carousel:is([data-effect='peek'], [data-effect='stack']) .hds-carousel__slide {
+    overflow: clip;
+  }
+
+  .hds-carousel:is([data-effect='peek'], [data-effect='stack']) .hds-carousel__slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--hds-sem-color-overlay-media-dark-medium);
+    opacity: 1;
+    transition-property: opacity, background-color;
+    transition-duration: var(--_duration);
+    transition-timing-function: var(--hds-sem-motion-container-easing);
+  }
+
+  .hds-carousel .hds-carousel__slide[data-current]::after {
+    opacity: 0;
+  }
+
+  .hds-carousel[data-effect='stack'] .hds-carousel__slide:is([data-depth='2'], [data-depth='3'])::after {
+    background: var(--hds-sem-color-overlay-media-dark-strong);
+  }
+
+  .hds-carousel__controls,
+  .hds-carousel__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hds-sem-measure-space-300);
+  }
+
+  .hds-carousel__dots {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
+
+  .hds-carousel__dot {
+    display: grid;
+    place-items: center;
+    inline-size: var(--hds-sem-measure-size-600);
+    block-size: var(--hds-sem-measure-size-600);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .hds-carousel__dot::before {
+    content: '';
+    inline-size: var(--hds-sem-measure-size-200);
+    block-size: var(--hds-sem-measure-size-200);
+    border-radius: 999px;
+    background: var(--hds-sem-color-graphic-divider-strong);
+    transition-property: inline-size, background-color;
+    transition-duration: var(--hds-sem-motion-control-duration);
+    transition-timing-function: var(--hds-sem-motion-control-easing);
+  }
+
+  .hds-carousel__dot:hover::before {
+    background: var(--hds-sem-color-content-muted-fg);
+  }
+
+  .hds-carousel__dot[aria-current]::before {
+    inline-size: var(--hds-sem-measure-size-600);
+    background: var(--hds-sem-color-action-primary-default-bg);
+  }
+
+  /* Breakpoints repeat src/tokens/primitives.ts `breakpoints`: custom properties do not work in @media. */
+  @media (min-width: 40em) { /* sm */
+    .hds-carousel__track { --_per-view: var(--_per-view-sm); --_gap: var(--_gap-sm); }
+  }
+  @media (min-width: 48em) { /* md */
+    .hds-carousel__track { --_per-view: var(--_per-view-md); --_gap: var(--_gap-md); }
+  }
+  @media (min-width: 64em) { /* lg */
+    .hds-carousel__track { --_per-view: var(--_per-view-lg); --_gap: var(--_gap-lg); }
+  }
+  @media (min-width: 80em) { /* xl */
+    .hds-carousel__track { --_per-view: var(--_per-view-xl); --_gap: var(--_gap-xl); }
+  }
+}

@@ -28,6 +28,8 @@ test('Button: Base UI button with action classes and variant', () => {
 test('every component renders with its hds classes', () => {
   const H = hds;
   const cases: [string, ReturnType<typeof h>, RegExp[]][] = [
+    ['Carousel', h(H.Carousel, { 'aria-label': 'Stories' }, h(H.Carousel.Slide, null, 'a'), h(H.Carousel.Slide, null, 'b')),
+      [/<section[^>]*aria-roledescription="carousel"[^>]*class="hds-carousel"/, /aria-label="1 of 2"/, /aria-label="Previous slide"/, /aria-label="Go to slide 2"/, /inert=""/]],
     ['TextInput', h(H.TextInput, { 'data-density': 'compact', placeholder: 'x', start: 's', end: 'e' }),
       [/<div[^>]*class="hds-control hds-text-input"[^>]*data-density="compact"/, /hds-text-input__start/, /<input[^>]*type="text"[^>]*class="hds-control__input"/, /hds-text-input__end/]],
     ['PasswordInput', h(H.PasswordInput, { start: 's' }),
