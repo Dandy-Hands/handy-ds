@@ -104,7 +104,7 @@ These components do not exist. The guidelines tell Make to compose a substitute 
 
 ## Open problems
 
-- **Tabs:** a new Tabs API is in `docs/api/tabs.md`, but not in code. The kit describes the current code. Run `node scripts/make-kit.js` only after the Tabs code changes.
+- **Tabs:** the guidelines describe the new `Tabs` and `Tab` API. `handy-ds@1.0.0` has the old API. Publish a new version before you add these guidelines to the kit.
 - Nobody tested the kit in Figma Make. The React version in Make is not confirmed.
 - The Figma library does not match the code. See the audit: mainly the `size` variants.
 - A TypeScript project with `skipLibCheck: false` gets one error about `culori` types.
