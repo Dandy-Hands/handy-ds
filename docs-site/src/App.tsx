@@ -16,10 +16,10 @@ interface MdxModule {
   frontmatter?: Record<string, unknown>;
 }
 
-const modules = import.meta.glob('../../docs/components/**/*.mdx', { eager: true }) as Record<string, MdxModule>;
+const modules = import.meta.glob(['../../docs/components/**/*.mdx', '../../docs/compositions/*.mdx'], { eager: true }) as Record<string, MdxModule>;
 
 function fileToRoute(file: string): string {
-  const relative = file.replace('../../docs/components/', '').replace(/\.mdx$/, '');
+  const relative = file.replace(/^\.\.\/\.\.\/docs\/(components\/)?/, '').replace(/\.mdx$/, '');
   if (relative === 'index') return '';
   return relative;
 }

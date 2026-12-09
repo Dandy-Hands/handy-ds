@@ -1,0 +1,29 @@
+---
+title: KPI card and charts
+category: Compositions
+order: 204
+when: 'KPI card and charts'
+---
+
+import { Example } from '../../docs-site/src/Example.tsx';
+
+# KPI card and charts
+
+## KPI card
+
+There is no KPI component. Compose one. Show the change with an arrow icon, a sign and a tone.
+
+<Example name="kpi-card" />
+
+Use `tone="danger"` and `trending_down` for a bad change. A rise is not always good: cost that rises is `danger`.
+
+## Charts
+
+Handy DS has no chart component. Draw a simple line, bar or donut chart as inline SVG in a `Card`.
+
+- Series colors: `var(--hds-sem-color-graphic-categorical-1)` to `-8`, in order.
+- Grid lines: `var(--hds-sem-color-graphic-divider-default)`.
+- Labels: `var(--hds-sem-color-content-muted-fg)`.
+- Give the `svg` `role="img"` and an `aria-label`. Add a legend in text.
+
+Tell the user that the chart is a placeholder.

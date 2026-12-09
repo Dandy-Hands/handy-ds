@@ -15,6 +15,9 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
+    "paths": {
+      "handy-ds": ["./src/index.ts"]
+    },
     "types": [
       "node",
       "vite/client"
@@ -23,6 +26,7 @@
   "include": [
     "src",
     "demo",
+    "docs/compositions",
     "vite.config.ts"
   ]
 }

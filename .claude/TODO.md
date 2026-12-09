@@ -48,8 +48,9 @@ Running list of planned work. Add an item when the user asks for new work. Check
   - [ ] Wrong text in the 1.0.0 package (the user chose to publish as is): Toast API in `docs/rules.md`, old `density` value in `README.md`, Carousel API docs with no code.
   - [x] Hand-off: `make-kit/HANDOFF.md`.
   - [ ] The user assembles and tests the kit in Figma Make.
+  - [x] `make-kit/AGENTS.md`: replaces the Make project instructions that require Tailwind (2026-12-07).
   - [x] Auto-publish: `.github/workflows/publish.yml` publishes on a push to `main` with a new version (2026-12-07).
-  - [ ] The user adds the trusted publisher on npmjs.com. Then check the first automatic publish.
+  - [x] Trusted publisher works: the workflow published 1.1.0 (2026-12-07).
 
 ## Components
 
@@ -154,3 +155,8 @@ Running list of planned work. Add an item when the user asks for new work. Check
 
 - [x] Group components by builder purpose (2026-10-20): Actions, Form controls, Form structure, Navigation, Overlays, Feedback, Content, Layout, Page building. Applied to `src/index.ts` headings, a `category` field in each `docs/components/*.mdx` front matter, and the docs sidebar.
 - [ ] Add `category` to the front matter template and the `hds-component-docs` skill so new components get one.
+
+## Compositions
+
+- [x] Add a composition section to the library (asked 2026-12-07). Compositions are patterns made from components, for example status tiles. Docs site pages plus Make kit files from one source.
+- [x] Tables composition: add a live example and use the new `Table` API (2026-12-08). The Make kit file is not regenerated yet.

@@ -1,0 +1,19 @@
+---
+title: Status tiles
+category: Compositions
+order: 203
+when: 'Counts by status at the top of a list, which filter it'
+---
+
+import { Example } from '../../docs-site/src/Example.tsx';
+
+# Status tiles
+
+A row of counts at the top of a list. Each tile shows one status: a label, an icon, a number and a short description.
+
+- Use status tiles for counts by status. Use a KPI card for one number and its change over time.
+- Make a tile a button only if a click filters the list below. Without a filter, use a plain `Card`.
+- A second click on the selected tile removes the filter.
+- Show 3 to 5 tiles.
+
+<Example name="status-tiles" />
