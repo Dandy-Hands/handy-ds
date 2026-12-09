@@ -87,7 +87,9 @@ test('every component renders with its hds classes', () => {
     ['Text default tag', h(H.Text, { variant: 'caption' }, 'T'), [/<small[^>]*hds-text/]],
     ['Icon', h(H.Icon, { tone: 'accent', label: 'Star' }, h('svg')), [/hds-icon/, /role="img"/, /aria-label="Star"/, /data-tone="accent"/]],
     ['Separator', h(H.Separator, { tone: 'strong', orientation: 'vertical' }), [/hds-separator/, /role="separator"/, /data-tone="strong"/, /aria-orientation="vertical"/]],
-    ['Table', h(H.Table, { striped: true }, h('tbody', null, h('tr', null, h('td', null, '1')))), [/<table[^>]*hds-table/, /data-striped/]],
+    ['Table loading', h(H.Table, { loading: true, rows: [], columns: [{ key: 'n', header: 'N' }] }), [/aria-busy="true"/, /hds-shimmer" role="status"/]],
+    ['Table', h(H.Table, { striped: true, selectable: true, rows: [{ id: 'a', n: 2 }, { id: 'b', n: 1 }], columns: [{ key: 'n', header: 'N', sortable: true, tabular: true }], defaultSort: { key: 'n', direction: 'ascending' } }),
+      [/<table[^>]*hds-table/, /data-striped/, /aria-sort="ascending"/, /data-tabular[^>]*>1<[\s\S]*>2</, /aria-label="Select all rows"/]],
   ];
   for (const [name, el, patterns] of cases) {
     const out = html(el);

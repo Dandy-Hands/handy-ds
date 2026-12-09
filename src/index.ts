@@ -45,7 +45,7 @@ export { Avatar, type AvatarRootProps, type AvatarImageProps, type AvatarFallbac
 export { Separator, type SeparatorProps, type SeparatorTone } from './components/Separator.tsx';
 export { Card, type CardPadding, type CardProps, type Elevation } from './components/Card.tsx';
 export { Accordion } from './components/Accordion.tsx';
-export { Table, type TableProps } from './components/Table.tsx';
+export { Table, type TableColumn, type TableProps, type TableRow, type TableSort } from './components/Table.tsx';
 export { Carousel, type CarouselProps, type CarouselSlideProps, type CarouselEffect, type CarouselPerView, type CarouselGap } from './components/Carousel.tsx';
 // Layout
 export { Tiles, type TilesProps } from './components/Tiles.tsx';

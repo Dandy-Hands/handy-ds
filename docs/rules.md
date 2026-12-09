@@ -122,7 +122,7 @@ Never edit component CSS or override `--hds-*` properties in app CSS to theme a 
 | Short-lived message after an action | `Toast` (`Toast.Provider` + `<Toaster />` once, then `useToastManager().add({ title, type })`) |
 | A value in a range (storage used, score) | `Meter` |
 | Task completion (upload) | `Progress` (`value={null}` = unknown) |
-| Rows and columns of data | `Table` (sortable column = `<th aria-sort><button>`) |
+| Rows and columns of data | `Table` (give `rows` and `columns`; it does sort and row selection; page and filter in app code; `loading` shows shimmer rows) |
 | Any text with a type role | `Text` (pick the heading level with `render={<h3 />}`) |
 | An icon | `Icon` wrapping an SVG that uses `currentColor`, or a Material Symbols glyph name |
 | A dividing line | `Separator` |

@@ -4,113 +4,47 @@ category: Content
 order: 25
 ---
 
-import { Table } from 'handy-ds';
+import { Table, Button, Stack, Text } from 'handy-ds';
+
+export const people = [
+  { id: 'u1', name: 'Ada', plan: 'Pro', seats: 12 },
+  { id: 'u2', name: 'Grace', plan: 'Team', seats: 4 },
+  { id: 'u3', name: 'Linus', plan: 'Free', seats: null },
+  { id: 'u4', name: 'Margaret', plan: 'Pro', seats: 100 },
+];
+
+export const columns = [
+  { key: 'name', header: 'Name', sortable: true },
+  { key: 'plan', header: 'Plan' },
+  { key: 'seats', header: 'Seats', sortable: true, align: 'end', tabular: true },
+];
 
 # Table
 
-Rows and columns of data. A styled native `<table>`: you write the markup, the
-component supplies the theme — row grounds, divider borders, header and body
-type.
+Records in columns, with sort and row selection. You give `rows` and `columns`.
 
-<Table>
-  <thead><tr><th>Name</th><th>Role</th></tr></thead>
-  <tbody>
-    <tr><td>Ada</td><td>Engineer</td></tr>
-    <tr><td>Grace</td><td>Admiral</td></tr>
-  </tbody>
-</Table>
+<Table aria-label="Sort demo" rows={people} columns={columns} />
 
-## Usage
+## Selection
 
-Use Table when the data has real columns and is compared across rows. Do not
-use it for a list, or a layout grid — use the app's own CSS. Write native
-`<thead>`, `<tbody>`, `<th>`, and `<td>` inside.
+<Table aria-label="Selection demo" selectable rows={people} columns={columns} />
 
-## Base UI API
+## Cell content
 
-No Base UI primitive — a plain function component over native `<table>` props.
+<Table
+  aria-label="Cell demo"
+  striped
+  rows={people}
+  columns={[
+    { key: 'name', header: 'Customer', cell: (row) => <Stack gap="050"><Text>{row.name}</Text><Text variant="caption">{row.plan}</Text></Stack> },
+    { key: 'actions', header: 'Actions', align: 'end', cell: (row) => <Button variant="secondary" data-density="compact">Edit {row.name}</Button> },
+  ]}
+/>
 
-| Element | Notes |
-| ------- | ----- |
-| Native `<table>` props (`id`, `aria-*`, `className`, `style`, ...) | Exposed — full passthrough. |
-| Inner markup (`thead`, `tbody`, `tr`, `th`, `td`) | Caller-written; styled through `.hds-table` descendant rules. |
-| Callback-form `className`/`style` | Available via passthrough, not documented. |
+## Loading
 
-## Extension API
+<Table aria-label="Loading demo" loading rows={[]} columns={columns} />
 
-| Prop | Type | Default | Description |
-| ---- | ---- | ------- | ----------- |
-| `striped` | `boolean` | `false` | Alternates even-row backgrounds with the Surface striped color. |
-| `children` | `ReactNode` | — | Native table markup: `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>`. |
+## Empty
 
-Standard table attributes are passthrough — they appear here only, never get their own section.
-
-For a sortable column, put a `<button>` inside the `th` and set
-`aria-sort="ascending"` or `"descending"` on the `th`; an arrow glyph appears
-from the sort value. Flip the value on click.
-
-## Striped
-
-`striped` alternates even rows with `hds/sem/color/surface/base/*`.
-
-<Table striped>
-  <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
-  <tbody>
-    <tr><td>Ada</td><td>Engineer</td><td>Active</td></tr>
-    <tr><td>Grace</td><td>Admiral</td><td>Away</td></tr>
-    <tr><td>Linus</td><td>Maintainer</td><td>Active</td></tr>
-    <tr><td>Margaret</td><td>Director</td><td>Active</td></tr>
-  </tbody>
-</Table>
-
-### striped={false}
-
-The default: every row on the same ground.
-
-<Table>
-  <thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead>
-  <tbody>
-    <tr><td>Ada</td><td>Engineer</td><td>Active</td></tr>
-    <tr><td>Grace</td><td>Admiral</td><td>Away</td></tr>
-  </tbody>
-</Table>
-
-## Sortable column
-
-A `<th aria-sort>` with a `<button>` inside gets the tertiary action look and a
-sort arrow. Rows hover with the same action hover color.
-
-<Table>
-  <thead><tr><th aria-sort="ascending"><button type="button">Name</button></th><th>Status</th></tr></thead>
-  <tbody>
-    <tr><td>Ada</td><td>Active</td></tr>
-    <tr><td>Grace</td><td>Away</td></tr>
-  </tbody>
-</Table>
-
-## Anatomy
-
-| Part | Semantic token |
-| ---- | -------------- |
-| Row ground / striped rows | `hds/sem/color/surface/base/*` |
-| Row hover | `hds/sem/color/action/tertiary/hover/bg` |
-| Cell borders | `hds/sem/color/graphic/divider/default`, `hds/sem/border/divider` |
-| Header / body text | `hds/sem/color/content/{role}/fg`, `hds/sem/typography/label/*` |
-| Cell padding | `hds/sem/measure/space/*`, `hds/sem/measure/size/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
-| Sort button | `hds/sem/color/action/tertiary/{default,hover,active}/bg` |
-
-## Owner notes
-
-- Base UI mapping: no Base UI primitive — a plain styled `<table>` over native
-  `ComponentProps<'table'>`. No parts to wrap; styling is descendant rules on
-  `.hds-table`.
-- Extension decisions: `striped` is the only wrapper prop. The sortable-header
-  pattern is deliberately caller-driven (`aria-sort` + button) so the component
-  stays stateless.
-- Known constraints: cell padding borrows Input/Field measure tokens because
-  the spec has no layout-spacing tokens yet (gap 13, needs review). Row hover
-  borrows the Action tertiary hover color. Sort arrows come from `aria-sort`
-  values — the caller manages sort state.
-- Accessibility: native table semantics; `aria-sort` conveys column order. Keep
-  the sort button's label stable and announce changes through your own status
-  text if needed.
+<Table aria-label="Empty demo" empty="No customers" rows={[]} columns={columns} />

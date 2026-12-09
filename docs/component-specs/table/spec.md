@@ -1,55 +1,105 @@
 # Internal Spec: Table
 
-- Status: docs-built
-- Date: 2026-09-23
-- Interview: `interview-guide-2026-09-23.md` (retroactive)
-- Base UI version documented from: `@base-ui/react` 1.8.0 (no table primitive — native `<table>` markup)
-- Code: `src/components/Table.tsx` + `Table.css`
+Status:
+- spec: reviewed
+- code: built
+- figma: pending
+- docs: pending
+
+- Date: 2026-12-07
+- Interview: `interview-guide-2026-12-07.md` (replaces the 2026-09-23 spec)
+- Base UI version documented from: `@base-ui/react` 1.8.0 (no table primitive)
 
 ## Description
 
-Table shows rows and columns of data that are compared across rows. It is a styled native `<table>`: the caller writes `thead`, `tbody`, `th`, and `td`, and the component supplies the theme — surface row grounds, divider borders, label/body type, and a sortable-header pattern built on `aria-sort` plus a button.
+Table shows rows of records in columns. The caller gives data (`rows`, `columns`), and Table renders the markup, the sort, and the row selection. It replaces the styled `<table>` with caller-written markup. No backward compatibility.
 
 ## Usage
 
-- Do use Table when the data has real columns and is compared across rows.
-- Don't use it for a list or a layout grid — use the app's own CSS.
-- Do write native table markup inside; the component only styles it.
-- Do wrap in an `overflow-x: auto` container when the table may overflow.
+- Do use Table for records that the user compares across columns.
+- Do not use it for a layout or a one-column list.
+- Do page and filter the data outside Table. Table shows the rows that it gets.
+- Do give an `aria-label` or `aria-labelledby`.
 
 ## Base UI API
 
-No Base UI primitive. Table is a plain function component over `ComponentProps<'table'>`:
+No Base UI primitive. Native `<table>` markup. The checkbox is the library `Checkbox`.
 
-| Surface | Decision |
+| Native member | Decision |
 | --- | --- |
-| Native `<table>` props (`id`, `aria-*`, `className`, `style`, ...) | Exposed — full passthrough. |
-| Inner markup (`thead`, `tbody`, `tr`, `th`, `td`) | Caller-written; styled through `.hds-table` descendant rules. |
-| Callback-form `className` / `style` | Available via passthrough, not documented. |
+| `id`, `aria-*`, `data-*`, `ref` | Passed to `<table>`. |
+| `className` | Passed to `<table>`. |
+| `children`, `style` | Omitted. |
 
 ## Extension API
 
-| Prop | Type | Default | Decision |
-| --- | --- | --- | --- |
-| `striped` | `boolean` | `false` | Existing axis. Sets `data-striped`; even rows take the Surface `striped` background. |
+```ts
+type TableRow = { id: string };
+type TableSort = { key: string; direction: 'ascending' | 'descending' };
+type TableColumn<Row> = {
+  key: string;
+  header: ReactNode;
+  cell?: (row: Row) => ReactNode;
+  sortable?: boolean;
+  align?: 'start' | 'end';
+  tabular?: boolean;
+};
+```
 
-Sortable columns: put a `<button>` inside the `th` and set `aria-sort="ascending" | "descending" | "none"` on the `th`. The CSS adds the arrow glyphs from `aria-sort`; the caller flips the value on click.
+| Prop | Type | Default |
+| --- | --- | --- |
+| `rows` | `Row[]` | required |
+| `columns` | `TableColumn<Row>[]` | required |
+| `sort` | `TableSort \| null` | none |
+| `defaultSort` | `TableSort \| null` | `null` |
+| `onSortChange` | `(sort: TableSort) => void` | none |
+| `selectable` | `boolean` | `false` |
+| `selected` | `string[]` | none |
+| `defaultSelected` | `string[]` | `[]` |
+| `onSelectedChange` | `(selected: string[]) => void` | none |
+| `loading` | `boolean` | `false` |
+| `empty` | `ReactNode` | `"No data"` |
+| `striped` | `boolean` | `false` |
+
+### Behavior
+
+- `cell` is optional. Without it, the cell shows `row[key]`.
+- A sort button click sets `ascending`. A second click on the same column sets `descending`. There is no click back to unsorted.
+- `sort` not given: Table sorts a copy of `rows` by `row[key]`. Numbers sort as numbers. Other values use `localeCompare` with `numeric: true`. Empty values go last in the two directions.
+- `sort` given (also `null`): Table shows the arrow and reports the click. It does not move rows.
+- The `th` of a sortable column has `aria-sort`.
+- The header checkbox selects or clears the visible rows only. It keeps other ids in `selected`. It shows the mixed state for a partial selection.
+- Checkbox names: "Select all rows", and "Select {first column value}" (`row.id` if that value is not a string or number).
+- `loading`: shimmer rows replace the rows, with one placeholder in each cell. The row count is `rows.length`, or 5 when there are no rows. The table has `aria-busy`. (Changed 2026-12-07: no spinner.)
+- Zero rows and not loading: one full-width body row shows `empty`.
+- Table has its own horizontal scroll container. While the content overflows, the container is a focusable region with the table name.
+
+### Left out
+
+Sticky header, column width, column resize, row click, built-in pagination, built-in filter. `Pagination` is a separate component on the to-do list.
 
 ## Token mapping
 
-> **Provisional (2026-10-07).** The token rework renamed every token. The names below are the provisional mapping from the previous spec (token spec section 9, item 5). This component's re-interview confirms them.
+Claude's call. All names start with `hds/sem/`.
 
 | Part | Tokens |
 | --- | --- |
-| Row ground | `hds/sem/color/surface/base/*`; striped even rows `hds/sem/color/surface/base/*` |
-| Row hover | `hds/sem/color/action/tertiary/hover/bg` (borrowed) |
-| Cell borders | `hds/sem/color/graphic/divider/default` + `hds/sem/border/divider`; header underline `.../medium-thickness` |
-| Header text | `hds/sem/color/content/default/fg`, `hds/sem/typography/label/*` |
-| Body text | `hds/sem/color/content/default/fg`; base size `hds/sem/typography/body/*` |
-| Cell padding | `hds/sem/measure/space/*`, `hds/sem/measure/size/*`, `hds/sem/radius/control`, `hds/sem/border/control` (borrowed, gap 13) |
-| Sort button | `hds/sem/color/action/tertiary/{default,hover,active}/bg` + `hds/sem/measure/space/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
+| Row ground | transparent, so the parent surface shows |
+| Striped even rows | `color/surface/sunken/bg` |
+| Row hover | `color/action/tertiary/hover/bg` |
+| Selected row | `color/action/tertiary/selected/bg` |
+| Row lines | `border/divider`, `color/graphic/divider/default` |
+| Header underline | `border/divider`, `color/graphic/divider/strong` |
+| Header text | `color/content/default/fg`, `typography/label/{family,weight,tracking}`, `typography/label/{size,leading}/md` |
+| Cell text | `color/content/default/fg`, `typography/body/{family,weight,tracking}`, `typography/body/{size,leading}/md` |
+| Loading placeholder | `radius/indicator`, `color/graphic/divider/default`, `color/surface/raised/bg` (shared `shimmer.css`) |
+| Empty text | `color/content/muted/fg` |
+| Cell padding | `measure/space/200` block, `measure/space/300` inline |
+| Sort button | `color/action/tertiary/{default,hover,active}/bg`; focus ring inset |
 
-Notes:
+`tabular` uses `font-variant-numeric: tabular-nums`. The sort arrows are `::after` content.
 
-- No primitive or driver references; no new tokens. The sortable-button arrows are structural `::after` content.
-- Sort-state coloring is caller-driven (`aria-sort`); the component adds no state machine.
+## Notes for the code step
+
+- Update `docs/rules.md` (the Table row), `docs-site/src/Showcase.tsx`, `docs-site/src/theme-tool/Preview.tsx`, and `src/components/render.test.ts`.
+- Add `e2e/table.spec.ts` (sort and selection).

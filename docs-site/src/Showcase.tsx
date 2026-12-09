@@ -256,16 +256,23 @@ export function ShowcaseBody() {
 
         <Card className="wide">
           <Text variant="headline" render={<h2 />}>Data Table</Text>
-          <Table striped>
-            <thead>
-              <tr><th aria-sort="ascending"><button type="button">Name</button></th><th>Role</th><th>Status</th></tr>
-            </thead>
-            <tbody>
-              {[['Ada', 'Engineer', 'Active'], ['Grace', 'Admiral', 'Away'], ['Linus', 'Maintainer', 'Active'], ['Margaret', 'Director', 'Active']].map((r) => (
-                <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>
-              ))}
-            </tbody>
-          </Table>
+          <Table
+            striped
+            selectable
+            aria-label="Team"
+            defaultSort={{ key: 'name', direction: 'ascending' }}
+            columns={[
+              { key: 'name', header: 'Name', sortable: true },
+              { key: 'role', header: 'Role' },
+              { key: 'status', header: 'Status' },
+            ]}
+            rows={[
+              { id: 'ada', name: 'Ada', role: 'Engineer', status: 'Active' },
+              { id: 'grace', name: 'Grace', role: 'Admiral', status: 'Away' },
+              { id: 'linus', name: 'Linus', role: 'Maintainer', status: 'Active' },
+              { id: 'margaret', name: 'Margaret', role: 'Director', status: 'Active' },
+            ]}
+          />
         </Card>
 
         <Card className="wide">

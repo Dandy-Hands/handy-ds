@@ -109,14 +109,16 @@ function Dashboard() {
       </Card>
       <Card className="wide">
         <Text variant="headline" render={<h2 />}>Recent orders</Text>
-        <Table striped>
-          <thead><tr><th>Order</th><th>Client</th><th>Status</th></tr></thead>
-          <tbody>
-            {[['#1042', 'Acme', 'Paid'], ['#1041', 'Globex', 'Pending'], ['#1040', 'Initech', 'Refunded']].map((r) => (
-              <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>
-            ))}
-          </tbody>
-        </Table>
+        <Table
+          striped
+          aria-label="Recent orders"
+          columns={[{ key: 'id', header: 'Order' }, { key: 'client', header: 'Client' }, { key: 'status', header: 'Status' }]}
+          rows={[
+            { id: '#1042', client: 'Acme', status: 'Paid' },
+            { id: '#1041', client: 'Globex', status: 'Pending' },
+            { id: '#1040', client: 'Initech', status: 'Refunded' },
+          ]}
+        />
         <Separator />
         <div className="row" data-density="compact"><Button>Export</Button><Button variant="secondary">Filter</Button><Button variant="danger">Delete</Button></div>
       </Card>

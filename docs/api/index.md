@@ -48,7 +48,7 @@ Every public component: name, purpose, when to use it, and its API page.
 | Icon | Shows an SVG or glyph name in a text or status color and size | Any standalone icon; not for content images | Yes | [icon.md](icon.md) |
 | Avatar | A person's photo in a round frame, with initials or an icon as fallback | Identifying a person or account next to a name; not for content images or logos | Yes | [avatar.md](avatar.md) |
 | Separator | A line that marks a boundary between content groups | Use where spacing alone does not show the boundary; not for decoration | Yes | [separator.md](separator.md) |
-| Table | A styled data table with themed rows and sort buttons | Real columns compared across rows; not for lists | Yes | [table.md](table.md) |
+| Table | Records in columns, with sort and row selection | Compare records across columns; not for layout or one-column lists | Yes | [table.md](table.md) |
 | Stack | Places children in one column with a token gap | The main flow of a page, form, or card body; not for rows or grids | Yes | [stack.md](stack.md) |
 | Inline | Places children in a row that wraps | Buttons, tags, links, or an icon with a label; not for equal-size cards | Yes | [inline.md](inline.md) |
 | Tiles | Places equal-size children in as many columns as fit | Card lists and galleries of equal weight; not when one item is larger | Yes | [tiles.md](tiles.md) |
