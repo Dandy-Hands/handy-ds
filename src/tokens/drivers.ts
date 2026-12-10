@@ -20,6 +20,18 @@ export type Density = (typeof DENSITY)[number];
  */
 export type Pick = string | { light?: string; dark?: string };
 
+export const CURVES = ['standard', 'linear', 'ease-in', 'ease-out', 's-curve'] as const;
+/**
+ * The 11 stops spread from `max` to `min` OKLCH lightness (0-1). `strength` (0-1) blends the
+ * spread from even steps (0) to the full `curve` (1).
+ */
+export interface Lightness {
+  min: number;
+  max: number;
+  curve: (typeof CURVES)[number];
+  strength: number;
+}
+
 /** One role's text style (spec 7.7). `size` holds type scale steps, 1-9; only size varies by step. */
 export interface TextStyle {
   family: FamilyStep;
@@ -42,12 +54,16 @@ export interface Drivers {
     neutralTint: number;
     /** Replaces the neutral hue and tint. Lands exactly on its stop. */
     neutral?: string;
-    /** Bends the light lightness ladder, -1 to +1. */
-    contrast: number;
-    /** Bends the dark lightness ladder, -1 to +1. */
-    darkContrast: number;
+    /** Lightness range and spread of the light palette. */
+    lightness: Lightness;
+    /** Lightness range and spread of the dark palette. */
+    darkLightness: Lightness;
     /** Scales relative chroma in the dark palette, 0.4-1. */
     darkChroma: number;
+    /** Dark palette `floor`. Unset = `floor`. */
+    darkFloor?: number;
+    /** Dark palette `neutralTint`. Unset = `neutralTint`. */
+    darkNeutralTint?: number;
   };
   /** Slot per system role, `hue-0` to `hue-10`. Unset = proximity pick (spec 4.1.4). */
   roles: Partial<Record<(typeof SYSTEM_ROLES)[number], string>>;
@@ -85,7 +101,8 @@ export interface Drivers {
   radius: Record<(typeof SHAPE_ROLE)[number], RadiusStep>;
   border: Record<(typeof BORDER_ROLE)[number], BorderStep>;
   /** 0 = flat (no shadows), 1 = default, >1 = heavier. */
-  shadow: { strength: number };
+  /** softness multiplies every shadow blur: 0 = hard edge, 1 = default, 2 = twice as soft. */
+  shadow: { strength: number; softness: number };
   /** Multiplies every motion duration. 0 = no motion, 1 = default, 2 = twice as slow. */
   motion: { duration: number };
 }
@@ -95,8 +112,8 @@ export const defaultDrivers: Drivers = {
     primary: '#0069ca',
     floor: 0.5,
     neutralTint: 0.06,
-    contrast: 0,
-    darkContrast: 0,
+    lightness: { min: 0.23, max: 0.975, curve: 'standard', strength: 1 },
+    darkLightness: { min: 0.23, max: 0.975, curve: 'standard', strength: 1 },
     darkChroma: 0.85,
   },
   roles: {},
@@ -120,7 +137,7 @@ export const defaultDrivers: Drivers = {
   layout: { contentWidth: 1152, contentWidthNarrow: 768 },
   radius: { control: '200', container: '300', indicator: '100', round: 'round' },
   border: { control: '025', container: '025', divider: '025', focus: '050' },
-  shadow: { strength: 1 },
+  shadow: { strength: 1, softness: 1 },
   motion: { duration: 1 },
 };
 

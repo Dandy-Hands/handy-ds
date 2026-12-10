@@ -70,9 +70,11 @@ The complete driver list. Section 4 defines how the palette drivers build primit
 | `color.floor` | 0–1 | 0.5 *tunable* | Lowest relative chroma of the 9 generated slots. |
 | `color.neutralTint` | 0–0.3 | 0.06 *tunable* | Relative chroma of the neutral scale, at the primary hue. |
 | `color.neutral` | any CSS color, optional | none | Replaces the neutral hue and tint. Lands exactly on its stop. |
-| `color.contrast` | −1 to +1 | 0 | Bends the light lightness ladder. |
-| `color.darkContrast` | −1 to +1 | 0 | Bends the dark lightness ladder. |
+| `color.lightness` | `{ min, max, curve, strength }` | `0.23`, `0.975`, `standard`, `1` | Lightness range and spread of the light palette (4.1.2). |
+| `color.darkLightness` | same | same | Lightness range and spread of the dark palette. |
 | `color.darkChroma` | 0.4–1 | 0.85 *tunable* | Scales relative chroma in the dark palette. |
+| `color.darkFloor` | 0–1 | `color.floor` | Chroma floor of the dark palette (added 2026-12-09). |
+| `color.darkNeutralTint` | 0–0.3 | `color.neutralTint` | Neutral tint of the dark palette (added 2026-12-09). |
 
 ### 3.2 Color application part
 
@@ -102,6 +104,7 @@ The complete driver list. Section 4 defines how the palette drivers build primit
 | `radius.control`, `.container`, `.indicator`, `.round` | a radius step | `200`, `300`, `100`, `round` *tunable* |
 | `border.control`, `.container`, `.divider`, `.focus` | a border step | `025`, `025`, `025`, `050` *tunable* |
 | `shadow.strength` | number, 0 = flat | 1 |
+| `shadow.softness` | number, multiplies every shadow blur. 0 = hard edge (added 2026-12-09) | 1 |
 | `motion.duration` | number, multiplies every motion duration. 0 = no motion, 2 = twice as slow | 1 |
 
 ### 3.4 Config metadata
@@ -134,7 +137,7 @@ Each ramp has 11 stops: `50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950`.
 
 - Every ramp uses the same OKLCH lightness ladder, so a stop has the same contrast in every hue.
 - Base ladder *tunable*: `0.975, 0.94, 0.88, 0.80, 0.71, 0.62, 0.53, 0.45, 0.38, 0.30, 0.23`.
-- `color.contrast` (k) bends the ladder: `L' = clamp(0.6 + (L − 0.6) × (1 + 0.3 × k), 0.12, 0.99)`. The formula is *tunable*.
+- `color.lightness` sets the spread (2026-12-09, replaces `color.contrast`). The 11 stops go from `max` to `min`. `curve` is `standard` (the base ladder shape), `linear`, `ease-in`, `ease-out`, or `s-curve`. `strength` (0–1) blends from even steps to the full curve.
 - Each anchor color replaces the stop nearest to its own lightness, exactly. The exact brand color is always in the palette. The anchor can move to a different stop when the ladder changes.
 
 #### 4.1.3 Chroma
@@ -174,7 +177,7 @@ Default for the system roles (proximity pick):
 The dark palette has the same shape and the same names.
 
 - The ladder is inverted: stop 50 is the darkest and stop 950 is the lightest.
-- `color.darkContrast` bends the dark ladder with the same formula.
+- `color.darkLightness` sets the dark ladder in the same way, then reverses it.
 - `color.darkChroma` multiplies the relative chroma of every cell except the anchor cells.
 - The exact anchor colors are in the dark palette too, at their nearest dark stop.
 
@@ -252,6 +255,9 @@ hds/prim/shadow/{raised|floating|modal}/{umbra|penumbra|ambient}/{x|y|blur|sprea
 
 - Layer alphas *tunable*: umbra 0.14, penumbra 0.10, ambient 0.08.
 - The color of each layer is `black` with an alpha *tunable* per layer × `shadow.strength`. At strength 0 every shadow is `none`.
+- Each blur is multiplied by `shadow.softness` and rounded to whole px.
+- Below softness 1, each layer's y moves toward the umbra y. At softness 0 all three layers have the umbra y.
+- Below softness 1, each spread moves toward 0.
 - Black is pure in both modes. A neutral shadow color would turn light in the dark palette.
 
 ### 4.6 Typography
@@ -417,7 +423,7 @@ Every token in a matrix is emitted. Components read one token per cell and need 
 
 All default picks are *tunable*.
 
-**Action.** A person sets the default state of each priority and one disabled pair. Hover, active, and selected derive by 5.2. `selected` has an optional override per priority.
+**Action.** A person sets the default state of each priority and one disabled pair. Hover, active, and selected derive by 5.2. `selected` has an optional override per priority. Each priority's disabled tokens also have an optional override; without one they take the disabled pair.
 
 | Priority | bg | fg | border |
 |---|---|---|---|
@@ -466,7 +472,7 @@ In dark mode the inverted ladder makes `raised`, `floating`, and `modal` darker 
 
 **Graphic.** Dividers: `default` = `neutral/200`, `strong` = `neutral/400`. Data visualization: 7.4.
 
-**Feedback.** The role is fixed per sentiment. Four stop picks are shared by all sentiments: `bg` 50, `border` 200, `fg` 900, `icon` 600. Example: `feedback/warning/fg` = `warning/900`.
+**Feedback.** The role is fixed per sentiment. All sentiments have the same default stops: `bg` 50, `border` 200, `fg` 900, `icon` 600. A person can override the stop of one sentiment. Example: `feedback/warning/fg` = `warning/900`.
 
 **Focus.** `ring` = `primary/600`. Ring width: `border/focus` (7.5).
 

@@ -119,7 +119,7 @@ export function pickColor(theme: Theme, mode: 'light' | 'dark', pick: string): s
 }
 
 /** An action bg leads its fg: the bg selector is not limited by the fg (the fg follows, see bestFg). */
-const followsBg = (fg: string, token: string) => token.startsWith('action/') && token.endsWith('/bg') && fg === token.replace(/bg$/, 'fg');
+export const followsBg = (fg: string, token: string) => token.startsWith('action/') && token.endsWith('/bg') && fg === token.replace(/bg$/, 'fg');
 
 /**
  * Checks a candidate pick for `token` against every paired token (contrast PAIRS), in the

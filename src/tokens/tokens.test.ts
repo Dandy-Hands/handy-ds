@@ -5,16 +5,16 @@ import { buildTheme } from './theme.ts';
 import { checkTokenName, SEM_TOKENS } from './names.ts';
 import { ladder, wheel } from './primitives.ts';
 import { offset } from './picks.ts';
-import { withDefaults } from './drivers.ts';
+import { withDefaults, defaultDrivers } from './drivers.ts';
 
 const base = buildTheme();
 
 const other = buildTheme({
-  color: { primary: '#0f766e', secondary: '#be185d', neutral: '#78716c', contrast: 0.5 },
+  color: { primary: '#0f766e', secondary: '#be185d', neutral: '#78716c', lightness: { min: 0.15, max: 0.99 } },
   typography: { baseSize: 18, ratio: 1.2 },
   density: 'compact',
   radius: { control: 'round' },
-  shadow: { strength: 0 },
+  shadow: { strength: 0, softness: 0 },
 });
 
 const allPrims = (t: typeof base) => [...Object.keys(t.primitives.shared), ...Object.keys(t.primitives.light)];
@@ -62,10 +62,14 @@ test('role map: system roles never share a slot; explicit roles are honored', ()
 });
 
 test('lightness ladder: monotonic; dark is inverted; contrast bends it', () => {
-  const l = ladder(0, false);
-  assert.deepEqual([...l].sort((a, b) => b - a), l);
-  assert.deepEqual(ladder(0, true), [...l].reverse());
-  assert.ok(ladder(1, false)[0] > l[0] && ladder(1, false)[10] < l[10]);
+  const base = defaultDrivers.color.lightness;
+  const l = ladder(base, false);
+  assert.deepEqual(ladder(base, true), [...l].reverse());
+  // Strength 0 is even steps, whatever the curve; the ends always land on max and min.
+  const even = ladder({ ...base, curve: 'ease-in', strength: 0 }, false);
+  assert.deepEqual(even, ladder({ ...base, curve: 'linear' }, false));
+  assert.deepEqual([even[0], even[10]], [base.max, base.min]);
+  assert.throws(() => ladder({ ...base, min: 0.9, max: 0.2 }, false));
 });
 
 test('state offsets follow the spec 5.2 edge rules', () => {

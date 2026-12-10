@@ -1,7 +1,7 @@
 // Drivers -> primitives (token-system-spec.md section 4). Primitive names never depend on
 // driver values, only their values do, so the name list is fixed.
 import { clampChroma, converter, displayable, parse, type Oklch } from 'culori';
-import type { Drivers } from './drivers.ts';
+import type { Drivers, Lightness } from './drivers.ts';
 import { DIMENSION, ROLES, SLOT_COUNT, STOPS, SYSTEM_ROLES, WIDTH } from './names.ts';
 
 const N = SLOT_COUNT;
@@ -63,10 +63,25 @@ function readColor(value: string, driver: string): Anchor {
   return { l: exact.l, c, h, rc: Math.min(1, c / (maxChroma(exact.l, h) || 1)), exact: { ...exact, h } };
 }
 
+// Each curve maps an even position (0 = darkest stop, 1 = lightest) to a share of the range.
+const CURVE: Record<Lightness['curve'], (x: number, i: number) => number> = {
+  standard: (_, i) => (LADDER[i]! - LADDER[10]!) / (LADDER[0]! - LADDER[10]!),
+  linear: (x) => x,
+  'ease-in': (x) => x * x,
+  'ease-out': (x) => 1 - (1 - x) ** 2,
+  's-curve': (x) => x * x * (3 - 2 * x),
+};
+
 /** The lightness ladder for a mode (spec 4.1.2, 4.1.6). Index = stop index. */
-export function ladder(k: number, dark: boolean): number[] {
-  const bent = LADDER.map((l) => Math.min(0.99, Math.max(0.12, 0.6 + (l - 0.6) * (1 + 0.3 * k))));
-  return dark ? bent.reverse() : bent;
+export function ladder({ min, max, curve, strength }: Lightness, dark: boolean): number[] {
+  const shape = CURVE[curve];
+  if (!shape) throw new Error(`lightness.curve: expected ${Object.keys(CURVE).join(', ')}, got "${curve}"`);
+  if (!(min >= 0 && max <= 1 && min < max)) throw new Error(`lightness: need 0 <= min < max <= 1, got ${min} and ${max}`);
+  const lad = LADDER.map((_, i) => {
+    const x = 1 - i / 10;
+    return Number((min + (max - min) * (x + (shape(x, i) - x) * strength)).toFixed(4));
+  });
+  return dark ? lad.reverse() : lad;
 }
 
 const nearestStop = (lad: number[], l: number) =>
@@ -149,18 +164,21 @@ export function categoricalOrder(w: Wheel, count: number): number[] {
 
 /** One mode's color cells: slots[slot][stop] and neutral[stop]. */
 function colors(d: Drivers, w: Wheel, dark: boolean) {
-  const lad = ladder(dark ? d.color.darkContrast : d.color.contrast, dark);
+  const lad = ladder(dark ? d.color.darkLightness : d.color.lightness, dark);
   const chromaScale = dark ? d.color.darkChroma : 1;
   const scale = (h: number, rc: number, exact: Anchor | null): Oklch[] => {
     const cells = lad.map((l): Oklch => ({ mode: 'oklch', l, c: rc * chromaScale * maxChroma(l, h), h }));
     if (exact) cells[nearestStop(lad, exact.l)] = exact.exact;
     return cells;
   };
+  // A dark floor changes only slot chroma: hues and role slots stay the same in both modes.
+  const rc = dark && d.color.darkFloor !== undefined ? wheel({ ...d, color: { ...d.color, floor: d.color.darkFloor } }).rc : w.rc;
+  const tint = (dark ? d.color.darkNeutralTint : undefined) ?? d.color.neutralTint;
   const slots = w.hues.map((h, i) =>
-    scale(h, w.rc[i], i === 0 ? w.primary : i === w.secondarySlot ? w.secondary : null),
+    scale(h, rc[i], i === 0 ? w.primary : i === w.secondarySlot ? w.secondary : null),
   );
   const nh = w.neutral ? w.neutral.h : w.primary.h;
-  const neutral = scale(nh, w.neutral ? w.neutral.rc : d.color.neutralTint, w.neutral);
+  const neutral = scale(nh, w.neutral ? w.neutral.rc : tint, w.neutral);
   return { slots, neutral };
 }
 
@@ -199,8 +217,12 @@ export function resolvePrimitives(d: Drivers): Primitives {
   for (const [k, v] of Object.entries(RADIUS)) set(`radius/${k}`, k === 'round' ? `${v}px` : rem(v));
   for (const [k, v] of Object.entries(BORDER)) set(`border/${k}`, `${v}px`);
   for (const [level, layers] of Object.entries(SHADOW)) {
-    for (const [layer, geo] of Object.entries(layers)) {
-      ['x', 'y', 'blur', 'spread'].forEach((p, i) => set(`shadow/${level}/${layer}/${p}`, `${geo[i]}px`));
+    for (const [layer, [x, y, blur, spread]] of Object.entries(layers)) {
+      // Below softness 1 the layer offsets close on the umbra and spread goes to 0: a hard shadow has one edge, not stacked bands.
+      const near = layers.umbra[1]!;
+      const tight = Math.min(d.shadow.softness, 1);
+      const geo = { x, y: Math.round(near + (y! - near) * tight), blur: Math.round(blur! * d.shadow.softness), spread: Math.round(spread! * tight) };
+      for (const [p, v] of Object.entries(geo)) set(`shadow/${level}/${layer}/${p}`, `${v}px`);
     }
   }
   for (const [k, v] of Object.entries(d.typography.family)) set(`typography/family/${k}`, v);

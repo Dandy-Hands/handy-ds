@@ -160,3 +160,23 @@ Running list of planned work. Add an item when the user asks for new work. Check
 
 - [x] Add a composition section to the library (asked 2026-12-07). Compositions are patterns made from components, for example status tiles. Docs site pages plus Make kit files from one source.
 - [x] Tables composition: add a live example and use the new `Table` API (2026-12-08). The Make kit file is not regenerated yet.
+
+## Theme builder
+
+- [x] Merge the Role map step into Brand colors (done 2026-12-08): show each role choice as a whole ramp, remove the locked rows, update the theme customization spec.
+- [x] Theme builder: show the Action color picks as a table, one column per button type (done 2026-12-08).
+- [x] Theme builder: show every color picker in a popover (done 2026-12-08).
+- [x] Theme builder: Action tables per button type with state columns, from Figma node 213:715 (done 2026-12-08).
+
+- [ ] Select re-interview, then Figma build (asked 2026-12-08). Guide: `docs/component-specs/select/interview-guide-2026-12-08.md`.
+- [ ] Examine: a root state override (for example the Primary hover background) also applies in `on-primary` and can cause contrast failures there (found 2026-12-08).
+- [x] Theme builder: each Action cell maps its own semantic token, with a reset button on each override (done 2026-12-08).
+- [x] Theme builder: show every Color application category as a token table (done 2026-12-08).
+- [x] Theme builder: all Color application tables share one grid (96px property column, 72px state columns) and each has a centered example frame, from Figma node 216:3891 (done 2026-12-09).
+- [x] Theme builder: shadow softness slider on the Elevation step, driver `shadow.softness` (done 2026-12-09).
+- [x] Hard shadows: layer y offsets close on the umbra y as softness goes to 0 (done 2026-12-09).
+- [x] Theme builder: mode switch selects the layer that Color application edits, and the tool frame follows the mode (done 2026-12-09).
+- [x] Brand colors: mode switch above the sliders, each mode has its own sliders, from Figma node 219:6301 (done 2026-12-09).
+- [x] Brand colors: narrow first column in the palette grid, details in a tooltip (done 2026-12-09).
+- [x] Brand colors: lightness range, curve, and curve strength per mode replace the contrast sliders (done 2026-12-09).
+- [x] Color application: an action background cell fails only against surfaces; the content cell shows the pair failure (done 2026-12-09).

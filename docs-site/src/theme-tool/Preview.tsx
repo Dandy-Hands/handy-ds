@@ -59,7 +59,7 @@ function Marketing() {
       </main>
       <footer data-section="footer" className="hero">
         <Text variant="label">Footer</Text>
-        <Text variant="caption">Map a "footer" section in step 3 to theme this band.</Text>
+        <Text variant="caption">Map a "footer" section in step 2 to theme this band.</Text>
       </footer>
     </>
   );
