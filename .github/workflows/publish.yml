@@ -39,4 +39,4 @@ jobs:
       - if: steps.check.outputs.new == 'true'
         run: npm run build # runs the tests first
       - if: steps.check.outputs.new == 'true'
-        run: npm publish
+        run: npm publish --tag latest # npm needs the tag while a higher version (2.0.0) exists
