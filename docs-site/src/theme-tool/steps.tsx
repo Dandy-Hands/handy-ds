@@ -28,12 +28,17 @@ const Live = ({ mode, children, className = '' }: { mode: 'light' | 'dark'; chil
   <div className={`hds-live tt-live ${className}`} data-mode={mode}>{children}</div>
 );
 
-function ModeSwitch({ mode, setMode }: Pick2<StepProps, 'mode' | 'setMode'>) {
+function ModeSwitch({ mode, setMode, fails }: Pick2<StepProps, 'mode' | 'setMode'> & { fails?: Theme['contrast'] }) {
   return (
     <div className="tt-steps tt-modeswitch" role="group" aria-label="Palette mode">
-      {(['light', 'dark'] as const).map((m) => (
-        <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{m}</button>
-      ))}
+      {(['light', 'dark'] as const).map((m) => {
+        const count = fails?.filter((f) => f.mode === m).length;
+        return (
+          <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
+            {m}{!!count && <span className="tt-badge tt-bad" title="Contrast failures">{count}</span>}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -265,7 +270,7 @@ const getAuto = (state: DriverInput, role: string) =>
 
 // ---------- Step 2: Color application ----------
 
-const CATEGORIES = ['action', 'field', 'surface', 'content', 'graphic', 'feedback', 'focus', 'overlay'] as const;
+const CATEGORIES = ['surface', 'action', 'field', 'content', 'graphic', 'feedback', 'focus', 'overlay'] as const;
 type Axis = readonly (readonly [string, string])[];
 const axis = (ids: readonly string[]): Axis => ids.map((id) => [id, id[0].toUpperCase() + id.slice(1)]);
 const ACTION_STATES: Axis = [['default', 'Resting'], ['hover', 'Hover'], ['active', 'Active'], ['selected', 'Selected'], ['disabled', 'Disabled']];
@@ -439,7 +444,7 @@ export function ColorApplication(p: StepProps) {
           </button>
         ))}
       </div>
-      <ModeSwitch mode={mode} setMode={setMode} />
+      <ModeSwitch mode={mode} setMode={setMode} fails={fails} />
       {ctx !== 'default' && <p className="tt-hint">A brand context changes only these tokens (token spec 6.3). Every other token keeps its root pick.</p>}
 
       {CATEGORIES.map((cat) => {

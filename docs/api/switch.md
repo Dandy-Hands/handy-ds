@@ -16,6 +16,7 @@ Switch is an on/off control whose change applies the moment it flips. Use it for
 | `name` | `string` | — | Identifies the field on form submission. |
 | `value` | `string` | — | The value submitted when the switch is on. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
+| `children` | `ReactNode` | — | The label beside the switch. The switch draws its own `<label>` around both. |
 
 All other standard attributes (`id`, `form`, `aria-*`, ...) and `ref` are also accepted. The switch takes no `className` or `style`.
 

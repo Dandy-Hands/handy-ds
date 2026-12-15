@@ -57,3 +57,7 @@ test('bestFg picks a fg that passes 4.5:1 on a light bg', () => {
   const after = buildTheme({ picks: { 'action/primary/default/bg': 'primary/200', 'action/primary/default/fg': fg } });
   assert.equal(after.contrast.filter((f) => f.fg.endsWith('action/primary/default/fg')).length, 0);
 });
+
+test('a surface bg is never blocked: work goes from the background up', () => {
+  assert.equal(pairFailure(buildTheme(), 'surface/base/bg', 'neutral/900', ['light', 'dark'], 'default'), null);
+});

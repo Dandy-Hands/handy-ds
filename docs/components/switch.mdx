@@ -35,7 +35,8 @@ Wraps Base UI's `Switch`. `Switch` renders the root and the icons in one compone
 | `render`, `ref`, rest props | Exposed. |
 | `Switch.Root`, `Switch.Thumb` | Removed. `Switch` is one component. |
 | `uncheckedValue`, `inputRef`, `nativeButton` | Removed. |
-| `className`, `style`, `children` | Removed. |
+| `className`, `style` | Removed. |
+| `children` | Not a Base UI prop. Handy-ds turns it into the label. |
 | `data-checked`, `data-unchecked`, `data-invalid`, `data-disabled` | Kept. The CSS reads them. |
 
 ## Extension API
@@ -50,6 +51,7 @@ Wraps Base UI's `Switch`. `Switch` renders the root and the icons in one compone
 | `name` | `string` | — | Identifies the field on form submission. |
 | `value` | `string` | — | The value submitted when the switch is on. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
+| `children` | `ReactNode` | — | The label beside the switch. The switch draws its own `<label>` around both. |
 
 Event handlers, form props, and `render` appear here only. They have no section below.
 
@@ -103,6 +105,6 @@ A disabled switch keeps its size and takes no input. It uses
   renders two `Icon` elements and the CSS shows one.
 - Known constraints: the icons need the Material Symbols font, and the client loads it. If
   the font does not load, the switch shows the words "toggle_off". The switch takes no
-  `className`, `style`, or children. `readOnly` has no own look.
+  `className` or `style`. `readOnly` has no own look.
 - Accessibility: the root is a labeled switch, with native form behavior through a hidden
   input. The icons are `aria-hidden`. Label every switch.

@@ -30,7 +30,7 @@ Every public component: name, purpose, when to use it, and its API page.
 | Checkbox | A yes/no or multi-select choice (`Checkbox.Group` holds several) | Submitted with a form, or selecting many of a few options | No | [checkbox.md](checkbox.md) |
 | Radio | Pick one of 2–5 visible options (`Radio.Group` holds them) | The user must see all options and choose exactly one | No | [radio.md](radio.md) |
 | Slider | Picks a number or a range by dragging a thumb along a track | An approximate value inside a known range; use NumberInput for an exact number | No | [slider.md](slider.md) |
-| Select | A compact single-choice dropdown | One choice from many options in little space | No | [select.md](select.md) |
+| Select | A compact single-choice dropdown (`Select` with one `Option` per choice, `OptionGroup` for headings) | One choice from many options in little space | No | [select.md](select.md) |
 | Combobox | An input that filters options or accepts free text (`Autocomplete` for free text with suggestions) | Long option lists, or a value the user may type | No | [combobox.md](combobox.md) |
 | Card | A surface box for related content; a link card is clickable as a whole | Grouping content at a chosen elevation; not for spacing alone (Stack, Grid) or a page band (Section) | Yes | [card.md](card.md) |
 | Carousel | Shows a set of peer items one view at a time, with arrows, dots, swipe, and optional autoplay | Browsing case studies, products, testimonials, or hero messages; not for content every user must read | Yes | [carousel.md](carousel.md) |

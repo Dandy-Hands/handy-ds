@@ -168,7 +168,7 @@ Running list of planned work. Add an item when the user asks for new work. Check
 - [x] Theme builder: show every color picker in a popover (done 2026-12-08).
 - [x] Theme builder: Action tables per button type with state columns, from Figma node 213:715 (done 2026-12-08).
 
-- [ ] Select re-interview, then Figma build (asked 2026-12-08). Guide: `docs/component-specs/select/interview-guide-2026-12-08.md`.
+- [ ] Select: re-interview done 2026-12-11 (spec reviewed). Figma built 2026-12-12 (page "Select"). Code built 2026-12-12. Next: docs (select.mdx still uses the old API and fails `npm test`). Guide: `docs/component-specs/select/interview-guide-2026-12-08.md`.
 - [ ] Examine: a root state override (for example the Primary hover background) also applies in `on-primary` and can cause contrast failures there (found 2026-12-08).
 - [x] Theme builder: each Action cell maps its own semantic token, with a reset button on each override (done 2026-12-08).
 - [x] Theme builder: show every Color application category as a token table (done 2026-12-08).
@@ -180,3 +180,5 @@ Running list of planned work. Add an item when the user asks for new work. Check
 - [x] Brand colors: narrow first column in the palette grid, details in a tooltip (done 2026-12-09).
 - [x] Brand colors: lightness range, curve, and curve strength per mode replace the contrast sliders (done 2026-12-09).
 - [x] Color application: an action background cell fails only against surfaces; the content cell shows the pair failure (done 2026-12-09).
+- [x] Audit all component docs against source with pi sessions (done 2026-12-14). Fixes not started.
+- [x] Fix the component doc defects from the 2026-12-14 audit (pi sessions, done 2026-12-14).

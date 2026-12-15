@@ -2,7 +2,7 @@
 // Themed by the live theme CSS injected in Layout.tsx, so the flyout re-themes it.
 import {
   Accordion, Alert, AlertDialog, Autocomplete, Button, Card, Checkbox, Combobox, Dialog, Drawer, Field, Fieldset, Form, Icon, TextInput,
-  LinkButton, Menu, Menubar, Meter, NavigationMenu, NumberInput, Popover, PreviewCard, Progress, Radio, Select,
+  LinkButton, Menu, Menubar, Meter, NavigationMenu, NumberInput, Option, Popover, PreviewCard, Progress, Radio, Select,
   Separator, Switch, Table, Tab, Tabs, Text, ToastProvider, ToggleGroup, Toggle, Toolbar, Tooltip, useToast,
 } from 'handy-ds';
 import { useState } from 'react';
@@ -126,21 +126,11 @@ export function ShowcaseBody() {
 
         <Card>
           <Text variant="headline" render={<h2 />}>Pickers</Text>
-          <Select.Root items={fruits.map((f) => ({ label: f, value: f }))} defaultValue="Banana">
-            <Select.Label>Select</Select.Label>
-            <Select.Trigger><Select.Value /><Select.Icon /></Select.Trigger>
-            <Select.Portal>
-              <Select.Positioner>
-                <Select.Popup>
-                  <Select.List>
-                    {fruits.map((f) => (
-                      <Select.Item key={f} value={f}><Select.ItemText>{f}</Select.ItemText><Select.ItemIndicator /></Select.Item>
-                    ))}
-                  </Select.List>
-                </Select.Popup>
-              </Select.Positioner>
-            </Select.Portal>
-          </Select.Root>
+          <Field label="Select">
+            <Select defaultValue="Banana">
+              {fruits.map((f) => <Option key={f} value={f}>{f}</Option>)}
+            </Select>
+          </Field>
           <Separator />
           <Field label="Combobox">
           <Combobox.Root items={fruits}>

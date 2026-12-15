@@ -19,8 +19,9 @@ Checkbox is a yes/no control, or one of several picked from a few options. Use i
 | `readOnly` | `boolean` | `false` | Shows the state but blocks changes. |
 | `required` | `boolean` | `false` | The box must be ticked before the form submits. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
+| `children` | `ReactNode` | — | The label beside the box. The box draws its own `<label>` around both. |
 
-All other standard attributes (`id`, `form`, `aria-*`, ...) and `ref` are also accepted. The box takes no `className` or `style`, and no children.
+All other standard attributes (`id`, `form`, `aria-*`, ...) and `ref` are also accepted. The box takes no `className` or `style`.
 
 ### Checkbox.Group
 

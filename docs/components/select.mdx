@@ -4,241 +4,149 @@ category: Form controls
 order: 14
 ---
 
-import { Select } from 'handy-ds';
+import { useState } from 'react';
+import { Field, Option, OptionGroup, Select } from 'handy-ds';
+
+export function ControlledDemo() {
+  const [fruit, setFruit] = useState('apple');
+  return (
+    <Field label="Fruit">
+      <Select name="fruit" value={fruit} onValueChange={setFruit}>
+        <Option value="apple">Apple</Option>
+        <Option value="banana">Banana</Option>
+        <Option value="cherry">Cherry</Option>
+      </Select>
+    </Field>
+  );
+}
 
 # Select
 
 Picks one value from a known list that is too long for radio buttons and does
-not need typed filtering. The trigger is a standard input-height control; the
-options open in an elevated popup list.
+not need typed filtering. The closed field is a standard input-height control;
+the options open in an elevated popup list.
 
-
-<Select.Root items={['Apple', 'Banana', 'Cherry']} defaultValue="Banana">
-  <Select.Trigger>
-    <Select.Value />
-    <Select.Icon />
-  </Select.Trigger>
-  <Select.Portal>
-    <Select.Positioner>
-      <Select.Popup>
-        <Select.List>
-          {['Apple', 'Banana', 'Cherry'].map((f) => (
-            <Select.Item key={f} value={f}>
-              <Select.ItemText>{f}</Select.ItemText>
-              <Select.ItemIndicator />
-            </Select.Item>
-          ))}
-        </Select.List>
-      </Select.Popup>
-    </Select.Positioner>
-  </Select.Portal>
-</Select.Root>
+<Select name="fruit" defaultValue="banana">
+  <Option value="apple">Apple</Option>
+  <Option value="banana">Banana</Option>
+  <Option value="cherry">Cherry</Option>
+</Select>
 
 ## Usage
 
 Use Select when the option list is fixed, longer than about five, and does not
 need filtering. Do not use it when the user must type to narrow the list — use
-Combobox; do not use it for short lists — use Radio.
+Combobox; do not use it for a short list — use Radio. Put it in a Field to give
+it a label and an error message.
 
 ## Base UI API
 
-Wraps Base UI's `Select` as a compound component: every part spreads
-unchanged, DOM-rendering parts restyled via `part()`. All Base UI props keep
-their documented semantics; types like `Select.Root.Props` stay importable
-from `@base-ui/react/select`.
-
 | Element | Notes |
 | ------- | ----- |
-| `Root` props (`items`, `value`, `onValueChange`, `multiple`, `name`, `disabled`, `required`, ...) | Exposed — full passthrough. |
-| `Trigger`, `Icon` | Input/Field control with built-in chevron. |
-| `Positioner` / `Popup` / `List` / `Item` / `ItemIndicator` | Elevated popup, Action tertiary list items with built-in check. |
-| `Label` / `GroupLabel` | Field-label / list-label looks. |
-| `Separator`, `Backdrop` | Shared divider and overlay looks. |
-| Passthrough-only parts (`Root`, `Value`, `ItemText`, `Group`, `Portal`, scroll arrows) | No styled DOM; every prop passes through, `ref` included. |
+| `Root` `value`, `defaultValue`, `onValueChange` | Exposed on `Select`. Values are strings. |
+| `Root` `name`, `required`, `disabled` | Exposed on `Select`. |
+| `Root` `items` | Not exposed. `Select` builds it from its `Option` children so the closed field shows the option content. |
+| `Root` `multiple` | Not exposed. Use Combobox to pick many values. |
+| `Item` `value`, `disabled` | Exposed on `Option`. |
+| `GroupLabel` | Exposed as `label` on `OptionGroup`. |
+| `Trigger`, `Value`, `Icon`, `Portal`, `Positioner`, `Popup`, `List`, `Group` | Not exported. `Select` draws them. |
+| `Label`, `Separator`, `Backdrop`, scroll arrows | Not exported. `Field` gives the label. |
+| `className`, `style`, `render` | Not available. |
 
 ## Extension API
 
-Select is a compound component: `Select.Root` takes the configuration props
-and the other parts compose the widget.
-
-### Select.Root
+### Select
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `items` | `Array<string \| { label, value }>` | — | The option list the popup renders. |
-| `value` / `defaultValue` | `any` | — | Controlled selected value / uncontrolled initial value. |
-| `onValueChange` | `(value, event) => void` | — | Fires when the user picks an option. |
-| `multiple` | `boolean` | `false` | Allows several selected values. |
-| `name` | `string` | — | Form field name for native submission. |
-| `disabled` | `boolean` | `false` | Makes the whole widget inert. |
-| `required` | `boolean` | `false` | Marks the field required for forms. |
+| `value` | `string` | — | The picked option, when you control it. |
+| `defaultValue` | `string` | — | The option that is picked at the start. |
+| `onValueChange` | `(value: string) => void` | — | Fires when the user picks a different option. |
+| `placeholder` | `ReactNode` | — | Text in the closed field when nothing is picked. |
+| `name` | `string` | — | Name of the value when the form is sent. |
+| `required` | `boolean` | `false` | The user must pick an option before the form is sent. |
+| `disabled` | `boolean` | `false` | The user cannot open the field. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | `'default'` | Moves the height of the closed field one step down or up. |
+| `children` | `Option` and `OptionGroup` elements | required | The options. Each one must be a direct child. |
 
-### Select.Trigger
+### Option
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `data-density` | `'compact' \| 'default' \| 'comfortable'` | inherited | Trigger height and padding. `compact` — dense layouts. `comfortable` — large form contexts. Also works on an ancestor. |
+| `value` | `string` | required | Value of the option, unique inside its `Select`. |
+| `disabled` | `boolean` | `false` | The user cannot pick the option. |
+| `children` | `ReactNode` | required | Content of the option. The closed field shows the same content. |
 
-`render`, `ref`, and standard attributes are passthrough on every part — they appear here only, never get their own section.
+### OptionGroup
 
-## Parts
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `label` | `ReactNode` | required | Heading of the group. |
+| `children` | `Option` elements | required | The options of the group. |
 
-A Select needs the Root plus a trigger chain and an option list. `Select.Label`
-is optional; `Select.ItemIndicator` shows the check on the chosen option.
+## Placeholder
 
-<Select.Root items={['Apple', 'Banana', 'Cherry']} defaultValue="Banana">
-  <Select.Label>Fruit</Select.Label>
-  <Select.Trigger>
-    <Select.Value />
-    <Select.Icon />
-  </Select.Trigger>
-  <Select.Portal>
-    <Select.Positioner>
-      <Select.Popup>
-        <Select.List>
-          {['Apple', 'Banana', 'Cherry'].map((f) => (
-            <Select.Item key={f} value={f}>
-              <Select.ItemText>{f}</Select.ItemText>
-              <Select.ItemIndicator />
-            </Select.Item>
-          ))}
-        </Select.List>
-      </Select.Popup>
-    </Select.Positioner>
-  </Select.Portal>
-</Select.Root>
+`placeholder` shows in the closed field while nothing is picked.
 
-## Trigger density
+<Field label="Fruit">
+  <Select name="fruit" placeholder="Pick a fruit">
+    <Option value="apple">Apple</Option>
+    <Option value="banana">Banana</Option>
+    <Option value="cherry" disabled>Cherry</Option>
+  </Select>
+</Field>
 
-The trigger reads the Input/Field control look. `data-density` picks the control
-height and padding. Items always read the md action measure; only the trigger
-changes height.
+## Groups
 
-### compact
+`OptionGroup` puts a heading over a block of options.
 
-Dense layouts and compact forms.
+<Select name="food" placeholder="Pick a food">
+  <OptionGroup label="Fruit">
+    <Option value="apple">Apple</Option>
+    <Option value="banana">Banana</Option>
+  </OptionGroup>
+  <OptionGroup label="Vegetable">
+    <Option value="leek">Leek</Option>
+    <Option value="pea">Pea</Option>
+  </OptionGroup>
+</Select>
 
-<Select.Root items={['Apple', 'Banana', 'Cherry']} defaultValue="Banana">
-  <Select.Trigger data-density="compact">
-    <Select.Value />
-    <Select.Icon />
-  </Select.Trigger>
-  <Select.Portal>
-    <Select.Positioner>
-      <Select.Popup>
-        <Select.List>
-          {['Apple', 'Banana', 'Cherry'].map((f) => (
-            <Select.Item key={f} value={f}>
-              <Select.ItemText>{f}</Select.ItemText>
-              <Select.ItemIndicator />
-            </Select.Item>
-          ))}
-        </Select.List>
-      </Select.Popup>
-    </Select.Positioner>
-  </Select.Portal>
-</Select.Root>
+## Controlled
 
-### default
+`value` with `onValueChange` controls the pick.
 
-Default.
-
-<Select.Root items={['Apple', 'Banana', 'Cherry']} defaultValue="Banana">
-  <Select.Trigger>
-    <Select.Value />
-    <Select.Icon />
-  </Select.Trigger>
-  <Select.Portal>
-    <Select.Positioner>
-      <Select.Popup>
-        <Select.List>
-          {['Apple', 'Banana', 'Cherry'].map((f) => (
-            <Select.Item key={f} value={f}>
-              <Select.ItemText>{f}</Select.ItemText>
-              <Select.ItemIndicator />
-            </Select.Item>
-          ))}
-        </Select.List>
-      </Select.Popup>
-    </Select.Positioner>
-  </Select.Portal>
-</Select.Root>
-
-### comfortable
-
-Large form contexts.
-
-<Select.Root items={['Apple', 'Banana', 'Cherry']} defaultValue="Banana">
-  <Select.Trigger data-density="comfortable">
-    <Select.Value />
-    <Select.Icon />
-  </Select.Trigger>
-  <Select.Portal>
-    <Select.Positioner>
-      <Select.Popup>
-        <Select.List>
-          {['Apple', 'Banana', 'Cherry'].map((f) => (
-            <Select.Item key={f} value={f}>
-              <Select.ItemText>{f}</Select.ItemText>
-              <Select.ItemIndicator />
-            </Select.Item>
-          ))}
-        </Select.List>
-      </Select.Popup>
-    </Select.Positioner>
-  </Select.Portal>
-</Select.Root>
+<ControlledDemo />
 
 ## Disabled
 
-The whole widget goes inert; the trigger reads the disabled input colors.
+The whole field goes inert; the closed field reads the disabled input colors.
 
-<Select.Root items={['Apple', 'Banana', 'Cherry']} defaultValue="Banana" disabled>
-  <Select.Trigger>
-    <Select.Value />
-    <Select.Icon />
-  </Select.Trigger>
-  <Select.Portal>
-    <Select.Positioner>
-      <Select.Popup>
-        <Select.List>
-          {['Apple', 'Banana', 'Cherry'].map((f) => (
-            <Select.Item key={f} value={f}>
-              <Select.ItemText>{f}</Select.ItemText>
-              <Select.ItemIndicator />
-            </Select.Item>
-          ))}
-        </Select.List>
-      </Select.Popup>
-    </Select.Positioner>
-  </Select.Portal>
-</Select.Root>
+<Select name="fruit" defaultValue="banana" disabled>
+  <Option value="apple">Apple</Option>
+  <Option value="banana">Banana</Option>
+  <Option value="cherry">Cherry</Option>
+</Select>
 
 ## Anatomy
 
 | Part | Semantic token |
 | ---- | -------------- |
-| Trigger (Field) | `hds/sem/color/field/{state}/*`, `hds/sem/measure/space/*`, `hds/sem/measure/size/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
-| Popup (Surface elevation 2) | `hds/sem/color/surface/floating/*`, `hds/sem/elevation/floating`, `hds/sem/measure/space/600`, `hds/sem/radius/container`, `hds/sem/border/container` |
-| Options (Action tertiary) | `hds/sem/color/action/tertiary/{state}/*`, `hds/sem/measure/space/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
-| Item indicator | uses the item's selected fg via `currentColor` |
-| Group labels | `hds/sem/color/content/default/fg`, `hds/sem/typography/label/*` |
-| Separator | `hds/sem/color/graphic/divider/*`, `hds/sem/border/divider` |
-| Backdrop | `hds/sem/color/overlay/scrim` |
+| Closed field (Field) | `hds/sem/color/field/{state}/*`, `hds/sem/measure/space/*`, `hds/sem/radius/control`, `hds/sem/border/control` |
+| Popup (Surface floating) | `hds/sem/color/surface/floating/*`, `hds/sem/elevation/floating`, `hds/sem/radius/container`, `hds/sem/border/container` |
+| Options (Action tertiary) | `hds/sem/color/action/tertiary/{state}/*`, `hds/sem/measure/space/*`, `hds/sem/radius/control` |
+| Group headings | `hds/sem/color/content/muted/fg`, `hds/sem/typography/label/*` |
 | Focus ring | `hds/sem/color/focus/ring`, `hds/sem/border/focus` |
 
 ## Owner notes
 
-- Base UI mapping: wraps the Base UI Select as a compound component — every
-  part and hook spreads through unchanged; types like `Select.Root.Props` come
-  from Base UI. Only DOM-rendering parts get classes via `part()`.
-- Extension decisions: deliberately none — "no handy-ds props" is the
-  components.md contract. Visual overrides go through part props (e.g.
-  `data-density="comfortable"` on the Trigger), which `part()` defaults allow.
-- Known constraints: the trigger pins the Input/Field category and items pin
-  Action md; the Action size axis is Button-only by decision. Long lists get
-  Base UI's scroll arrows, which render unstyled structural parts.
+- Base UI mapping: `@base-ui/react/select` 1.8.0. `Select` builds the root, the
+  trigger, and the popup from its `Option` and `OptionGroup` children. The menu
+  opens under the field and is as wide as the field.
+- Extension decisions: `placeholder` on `Select`, `label` on `OptionGroup`, and
+  `children` as option content, so a builder writes no parts.
+- Known constraints: each `Option` must be a direct child of `Select` or of an
+  `OptionGroup`. A component that wraps `Option` does not work.
 - Accessibility: Base UI provides the listbox semantics, keyboard navigation
-  (`Arrow` keys, type-ahead, `Enter`/`Esc`), and `aria-*` wiring. The check
-  indicator is decorative; selection is announced by the listbox state. The
-  focus ring comes from the shared `:focus-visible` rule.
+  (`Arrow` keys, type-ahead, `Enter`/`Esc`). The check mark is decorative;
+  selection is announced by the listbox state. The focus ring comes from the
+  shared `:focus-visible` rule.

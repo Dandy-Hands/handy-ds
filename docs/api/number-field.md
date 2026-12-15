@@ -28,6 +28,7 @@ NumberInput is a single-line field for an exact number, such as a price, an amou
 | `required` | `boolean` | `false` | The field must have a number before the form submits. |
 | `name` | `string` | — | Identifies the field on form submission. |
 | `className` | `string` | — | Class for the outer frame. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | `'default'` | Moves the height and padding one step down or up the `measure/control` scale. The text size does not change. |
 
 All other standard input attributes (`id`, `autoComplete`, `aria-*`, ...) and `ref` are also accepted. `ref` points to the input element. The field takes no `render` and no `style`.
 

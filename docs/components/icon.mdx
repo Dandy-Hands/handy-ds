@@ -92,6 +92,14 @@ the surrounding font size. Density does not change it.
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7L12 17.8 5.7 21.3l1.6-7L2 9.6 9 9z" /></svg>
 </Icon>
 
+## Fill
+
+`fill` draws a glyph filled instead of outlined. It applies to glyph names only. An SVG ignores it.
+
+<Icon tone="accent" fill label="Filled star">star</Icon>
+
+<Icon tone="accent" label="Outlined star">star</Icon>
+
 ## Anatomy
 
 | Part | Semantic token |
@@ -106,7 +114,7 @@ the surrounding font size. Density does not change it.
 
 - Base UI mapping: no Base UI primitive — a plain span wrapper. There is no
   icon component to wrap; the icon artwork always comes from the caller.
-- Extension decisions: `tone`, `size`, and `label` are the whole surface.
+- Extension decisions: `tone`, `size`, `fill`, and `label` are the whole surface.
   Size deliberately has no measure token (spec section 7); it rides a private
   custom property and defaults to the text size.
 - Known constraints: the SVG must draw with `currentColor` — a hard-coded

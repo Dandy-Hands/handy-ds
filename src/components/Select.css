@@ -1,10 +1,69 @@
 @layer hds.components {
   .hds-select__trigger {
+    box-sizing: border-box;
     justify-content: space-between;
     cursor: pointer;
   }
 
+  /* Long text is cut with an ellipsis, not wrapped. */
+  .hds-select__value {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: start;
+  }
+
   .hds-select__icon {
     display: flex;
+    flex: none;
+    font-size: var(--hds-sem-measure-size-400);
+    transition: transform var(--hds-sem-motion-control-duration) var(--hds-sem-motion-control-easing);
+  }
+
+  .hds-select__trigger[data-popup-open] .hds-select__icon {
+    transform: rotate(180deg);
+  }
+
+  /* Menu: padding and radius per the Select spec. Surface, shadow, and size come from the shared popup classes. */
+  .hds-select__popup {
+    padding: var(--hds-sem-measure-space-100);
+  }
+
+  .hds-select__option {
+    box-sizing: border-box;
+    min-block-size: var(--hds-sem-measure-control-800);
+    padding-block: 0;
+    padding-inline: var(--hds-sem-measure-space-300);
+    gap: var(--hds-sem-measure-space-200);
+    font-family: var(--hds-sem-typography-body-family);
+    font-size: var(--hds-sem-typography-body-size-md);
+    font-weight: var(--hds-sem-typography-body-weight);
+    line-height: var(--hds-sem-typography-body-leading-md);
+    letter-spacing: var(--hds-sem-typography-body-tracking);
+  }
+
+  .hds-select__text {
+    flex: 1;
+    min-inline-size: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--hds-sem-measure-space-200);
+  }
+
+  .hds-select__option .hds-item__indicator {
+    flex: none;
+    font-size: var(--hds-sem-measure-size-400);
+    color: var(--hds-sem-color-action-tertiary-selected-fg);
+  }
+
+  .hds-select__heading {
+    padding-block: var(--hds-sem-measure-space-200);
+    padding-inline: var(--hds-sem-measure-space-300);
+    font-family: var(--hds-sem-typography-label-family);
+    font-size: var(--hds-sem-typography-label-size-md);
+    font-weight: var(--hds-sem-typography-label-weight);
+    letter-spacing: var(--hds-sem-typography-label-tracking);
   }
 }

@@ -19,7 +19,7 @@ export { Radio } from './components/Radio.tsx';
 export type { RadioProps, RadioGroupProps, RadioGroupOrientation } from './components/Radio.tsx';
 export { Switch, type SwitchProps } from './components/Switch.tsx';
 export { Slider, type SliderRootProps, type SliderControlProps } from './components/Slider.tsx';
-export { Select } from './components/Select.tsx';
+export { Select, Option, OptionGroup } from './components/Select.tsx';
 export { Combobox, Autocomplete } from './components/Combobox.tsx';
 // Form structure
 export { Field, Fieldset, Form } from './components/Field.tsx';

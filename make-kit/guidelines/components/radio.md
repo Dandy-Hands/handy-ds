@@ -17,8 +17,9 @@ Radio is one choice out of two to five options that stay visible. Use it when th
 | `readOnly` | `boolean` | `false` | Shows the state but blocks changes. |
 | `required` | `boolean` | `false` | The user must choose a value before the form submits. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered element. |
+| `children` | `ReactNode` | — | The label beside the radio. The radio draws its own `<label>` around both. |
 
-A `Radio` must sit inside a `Radio.Group`, which owns the selection. All other standard attributes (`id`, `aria-*`, ...) and `ref` are also accepted. The radio takes no `className`, `style`, or children.
+A `Radio` must sit inside a `Radio.Group`, which owns the selection. All other standard attributes (`id`, `aria-*`, ...) and `ref` are also accepted. The radio takes no `className` or `style`.
 
 ### Radio.Group
 

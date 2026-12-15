@@ -23,6 +23,7 @@ UrlInput is a single-line field for one web address. It shows a link icon and as
 | `name` | `string` | — | Identifies the field on form submission. |
 | `onBlur` | `(event) => void` | — | Called on blur, before the component adds a scheme. |
 | `className` | `string` | — | Class for the outer frame. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | `'default'` | Moves the height and padding one step down or up the `measure/control` scale. The text size does not change. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered input element. |
 
 All other standard input attributes (`id`, `autoCapitalize`, `spellCheck`, `aria-*`, ...) and `ref` are also accepted. `ref` points to the input element. The field takes no `type`, `start`, `multiple`, or `style`.

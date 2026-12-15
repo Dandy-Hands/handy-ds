@@ -17,6 +17,7 @@ SearchInput is a single-line field for a search query. It has a search icon and 
 | `readOnly` | `boolean` | `false` | Shows the text but blocks changes. The clear button is hidden. |
 | `name` | `string` | — | Identifies the field on form submission. |
 | `className` | `string` | — | Class for the outer frame. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | `'default'` | Moves the height and padding one step down or up the `measure/control` scale. The text size does not change. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered input element. |
 
 The browser hints are set for search: `inputMode`, `enterKeyHint`, `autoComplete`, `autoCapitalize`, and `spellCheck`. You can pass any of them to override the default. All other standard input attributes (`id`, `maxLength`, `aria-*`, `onKeyDown`, ...) and `ref` are also accepted. `ref` points to the input element. The field takes no `type`, `start`, `end`, or `style`. The clear button takes no props.

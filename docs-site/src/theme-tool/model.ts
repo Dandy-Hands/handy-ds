@@ -132,6 +132,8 @@ export function pairFailure(
   modes: ('light' | 'dark')[],
   context: 'default' | 'on-primary' | 'on-secondary',
 ): number | null {
+  // Work goes from the background up: a surface bg is never limited by what sits on it.
+  if (token.startsWith('surface/') && token.endsWith('/bg')) return null;
   let worst: number | null = null;
   for (const [fg, bg, min] of PAIRS) {
     if ((fg !== token && bg !== token) || followsBg(fg, token)) continue;
