@@ -2,7 +2,7 @@
 
 ## The package
 
-`handy-ds` is on public npm. The current version is 1.1.0. For a new version, increase `version` in `package.json` and push to `main`. The workflow `.github/workflows/publish.yml` tests and publishes it.
+`handy-ds` is on public npm. The current version is 2.0.0. For a new version, increase `version` in `package.json` and push to `main`. The workflow `.github/workflows/publish.yml` tests and publishes it.
 
 ## In Figma
 
