@@ -56,7 +56,9 @@ test('every component renders with its hds classes', () => {
       [/hds-radio-group/, /data-orientation="horizontal"/, /hds-radio"/, /data-checked/, />radio_button_checked</, />radio_button_unchecked</]],
     ['NumberInput', h(H.NumberInput, { defaultValue: 1, steppers: true, start: 's', end: 'e' }),
       [/class="hds-control hds-text-input"/, /data-steppers/, /hds-number-input"/, /<input[^>]*class="hds-control__input"/, /aria-label="Decrease"/, /aria-label="Increase"/, /hds-text-input__start/, /hds-text-input__end/]],
-    ['Select', h(H.Select.Root, null, h(H.Select.Trigger, null, h(H.Select.Value, { placeholder: 'Pick' }), h(H.Select.Icon))), [/hds-control hds-select__trigger/, /hds-select__icon/]],
+    ['Select', h(H.Select, { placeholder: 'Pick', name: 'f', 'data-density': 'compact' }, h(H.OptionGroup, { label: 'Fruit' }, h(H.Option, { value: 'a' }, 'Apple')), false, h(H.Option, { value: 'b', disabled: true }, 'Beet')),
+      [/<button[^>]*data-density="compact"[^>]*hds-control hds-select__trigger/, /hds-select__value[^>]*>Pick</, /hds-select__icon/]],
+    ['Select picked', h(H.Select, { defaultValue: 'b' }, h(H.Option, { value: 'a' }, 'Apple'), h(H.Option, { value: 'b' }, 'Beet')), [/hds-select__value[^>]*>Beet</, /type="hidden"|<input/]],
     ['Combobox', h(H.Combobox.Root, { items: ['a'] }, h(H.Combobox.InputGroup, null, h(H.Combobox.Input), h(H.Combobox.Trigger))), [/hds-control"/, /hds-control__input/]],
     ['Autocomplete', h(H.Autocomplete.Root, { items: ['a'] }, h(H.Autocomplete.InputGroup, null, h(H.Autocomplete.Input))), [/hds-control"/]],
     ['Switch', h(H.Switch, { defaultChecked: true }), [/hds-switch"/, /data-checked/, /hds-switch__on/]],
@@ -87,7 +89,9 @@ test('every component renders with its hds classes', () => {
     ['Text default tag', h(H.Text, { variant: 'caption' }, 'T'), [/<small[^>]*hds-text/]],
     ['Icon', h(H.Icon, { tone: 'accent', label: 'Star' }, h('svg')), [/hds-icon/, /role="img"/, /aria-label="Star"/, /data-tone="accent"/]],
     ['Separator', h(H.Separator, { tone: 'strong', orientation: 'vertical' }), [/hds-separator/, /role="separator"/, /data-tone="strong"/, /aria-orientation="vertical"/]],
-    ['Table', h(H.Table, { striped: true }, h('tbody', null, h('tr', null, h('td', null, '1')))), [/<table[^>]*hds-table/, /data-striped/]],
+    ['Table loading', h(H.Table, { loading: true, rows: [], columns: [{ key: 'n', header: 'N' }] }), [/aria-busy="true"/, /hds-shimmer" role="status"/]],
+    ['Table', h(H.Table, { striped: true, selectable: true, rows: [{ id: 'a', n: 2 }, { id: 'b', n: 1 }], columns: [{ key: 'n', header: 'N', sortable: true, tabular: true }], defaultSort: { key: 'n', direction: 'ascending' } }),
+      [/<table[^>]*hds-table/, /data-striped/, /aria-sort="ascending"/, /data-tabular[^>]*>1<[\s\S]*>2</, /aria-label="Select all rows"/]],
   ];
   for (const [name, el, patterns] of cases) {
     const out = html(el);

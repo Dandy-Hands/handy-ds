@@ -2,14 +2,14 @@
 // Samples inside `.hds-live` render with the theme under edit; the rest of the chrome keeps
 // the default theme (interview F2).
 import { useEffect, useState } from 'react';
-import { Button, TextInput } from 'handy-ds';
-import { defaultDrivers, withDefaults, type DriverInput, type Drivers, type Pick, type RadiusStep, type BorderStep } from '../../../src/tokens/drivers.ts';
+import { Alert, Button, TextInput } from 'handy-ds';
+import { CURVES, defaultDrivers, withDefaults, type DriverInput, type Drivers, type Pick, type RadiusStep, type BorderStep } from '../../../src/tokens/drivers.ts';
 import { contextPicks, defaultPicks } from '../../../src/tokens/picks.ts';
 import { ladder, wheel } from '../../../src/tokens/primitives.ts';
-import { BORDER_ROLE, COLOR_TOKENS, DENSITY, ELEVATION, SHAPE_ROLE, SPACE, SYSTEM_ROLES, TEXT_PROP, TEXT_ROLE, TEXT_SIZE } from '../../../src/tokens/names.ts';
+import { BORDER_ROLE, COLOR_TOKENS, CONTENT_ROLE, DENSITY, ELEVATION, LEVEL, PRIORITY, SENTIMENT, SEQUENTIAL, SHAPE_ROLE, SPACE, SYSTEM_ROLES, TEXT_PROP, TEXT_ROLE, TEXT_SIZE } from '../../../src/tokens/names.ts';
 import { buildTheme, cssVar, TEXT_STYLES } from '../../../src/tokens/theme.ts';
-import { ColorField, Reset, Slider, Steps, SwatchGrid, SLOTS, STOP_LIST } from './controls.tsx';
-import { bestFg, getIn, pairFailure, pickColor, setIn, withPickPart, type Path, type Theme } from './model.ts';
+import { ColorField, LightnessRange, Pop, Reset, Slider, Steps, SwatchGrid, SLOTS, STOP_LIST } from './controls.tsx';
+import { bestFg, followsBg, getIn, pairFailure, pickColor, setIn, withPickPart, type Path, type Theme } from './model.ts';
 
 export type Ctx = 'default' | 'on-primary' | 'on-secondary';
 export interface StepProps {
@@ -19,7 +19,7 @@ export interface StepProps {
   set: (path: Path, value: unknown) => void;
   mode: 'light' | 'dark';
   setMode: (m: 'light' | 'dark') => void;
-  /** Token to scroll to and open in step 3 (from the contrast report). */
+  /** Token to scroll to and open in step 2 (from the contrast report). */
   focus?: { ctx: Ctx; token: string };
 }
 
@@ -28,12 +28,17 @@ const Live = ({ mode, children, className = '' }: { mode: 'light' | 'dark'; chil
   <div className={`hds-live tt-live ${className}`} data-mode={mode}>{children}</div>
 );
 
-function ModeSwitch({ mode, setMode }: Pick2<StepProps, 'mode' | 'setMode'>) {
+function ModeSwitch({ mode, setMode, fails }: Pick2<StepProps, 'mode' | 'setMode'> & { fails?: Theme['contrast'] }) {
   return (
     <div className="tt-steps tt-modeswitch" role="group" aria-label="Palette mode">
-      {(['light', 'dark'] as const).map((m) => (
-        <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{m}</button>
-      ))}
+      {(['light', 'dark'] as const).map((m) => {
+        const count = fails?.filter((f) => f.mode === m).length;
+        return (
+          <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
+            {m}{!!count && <span className="tt-badge tt-bad" title="Contrast failures">{count}</span>}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -41,9 +46,11 @@ type Pick2<T, K extends keyof T> = { [P in K]: T[P] };
 
 // ---------- Step 1: Brand colors ----------
 
-export function BrandColors({ d, theme, set, mode, setMode }: StepProps) {
+export function BrandColors(p: StepProps) {
+  const { d, theme, set, mode, setMode } = p;
   const w = theme.primitives.wheel;
   const def = defaultDrivers.color;
+  const dark = mode === 'dark';
   return (
     <>
       <ColorField label="Primary" value={d.color.primary} def={def.primary} onChange={(x) => set(['color', 'primary'], x)} />
@@ -60,6 +67,8 @@ export function BrandColors({ d, theme, set, mode, setMode }: StepProps) {
         <ColorField label="Secondary" value={d.color.secondary} onChange={(x) => set(['color', 'secondary'], x)} />
       )}
 
+      <ModeSwitch mode={mode} setMode={setMode} />
+
       <div className="tt-control">
         <label className="tt-check">
           <input type="checkbox" checked={d.color.neutral !== undefined}
@@ -69,21 +78,49 @@ export function BrandColors({ d, theme, set, mode, setMode }: StepProps) {
       </div>
       {d.color.neutral !== undefined
         ? <ColorField label="Neutral" value={d.color.neutral} onChange={(x) => set(['color', 'neutral'], x)} />
-        : <Slider label="Neutral tint" value={d.color.neutralTint} def={def.neutralTint} min={0} max={0.3} step={0.01}
-            onChange={(x) => set(['color', 'neutralTint'], x)} hint="Relative chroma of the neutral scale, at the primary hue." />}
+        : dark
+          ? <Slider key="darkTint" label="Dark neutral tint" value={d.color.darkNeutralTint ?? d.color.neutralTint} def={d.color.neutralTint} min={0} max={0.3} step={0.01}
+              onChange={(x) => set(['color', 'darkNeutralTint'], x)} hint="Relative chroma of the neutral scale, at the primary hue." />
+          : <Slider key="tint" label="Neutral tint" value={d.color.neutralTint} def={def.neutralTint} min={0} max={0.3} step={0.01}
+              onChange={(x) => set(['color', 'neutralTint'], x)} hint="Relative chroma of the neutral scale, at the primary hue." />}
 
-      <Slider label="Chroma floor" value={d.color.floor} def={def.floor} min={0} max={1} step={0.05}
-        onChange={(x) => set(['color', 'floor'], x)} hint="Lowest relative chroma of the 9 generated slots." />
-      <Slider label="Contrast" value={d.color.contrast} def={def.contrast} min={-1} max={1} step={0.1}
-        onChange={(x) => set(['color', 'contrast'], x)} hint="Bends the lightness stops of every light ramp." />
-      <Slider label="Dark contrast" value={d.color.darkContrast} def={def.darkContrast} min={-1} max={1} step={0.1}
-        onChange={(x) => set(['color', 'darkContrast'], x)} hint="Dark palette only. Switch the grid to dark to see it." />
-      <Slider label="Dark chroma" value={d.color.darkChroma} def={def.darkChroma} min={0.4} max={1} step={0.05}
-        onChange={(x) => set(['color', 'darkChroma'], x)} hint="Dark palette only." />
+      {dark ? (
+        <>
+          <Slider label="Dark chroma floor" value={d.color.darkFloor ?? d.color.floor} def={d.color.floor} min={0} max={1} step={0.05}
+            onChange={(x) => set(['color', 'darkFloor'], x)} hint="Lowest relative chroma of the 9 generated slots." />
+          <LightnessControls mode="dark" d={d} set={set} />
+          <Slider label="Dark chroma" value={d.color.darkChroma} def={def.darkChroma} min={0.4} max={1} step={0.05}
+            onChange={(x) => set(['color', 'darkChroma'], x)} hint="Scales the chroma of every dark ramp." />
+        </>
+      ) : (
+        <>
+          <Slider label="Chroma floor" value={d.color.floor} def={def.floor} min={0} max={1} step={0.05}
+            onChange={(x) => set(['color', 'floor'], x)} hint="Lowest relative chroma of the 9 generated slots." />
+          <LightnessControls mode="light" d={d} set={set} />
+        </>
+      )}
 
-      <ModeSwitch mode={mode} setMode={setMode} />
       <PaletteGrid d={d} theme={theme} mode={mode} />
+      <RoleMap {...p} />
       <HueWheel theme={theme} />
+    </>
+  );
+}
+
+function LightnessControls({ mode, d, set }: Pick2<StepProps, 'mode' | 'd' | 'set'>) {
+  const key = mode === 'dark' ? 'darkLightness' : 'lightness';
+  const name = mode === 'dark' ? 'Dark lightness' : 'Lightness';
+  const value = d.color[key];
+  const def = defaultDrivers.color[key];
+  return (
+    <>
+      <LightnessRange label={name} min={value.min} max={value.max} def={def}
+        onChange={(x) => { set(['color', key, 'min'], x.min); set(['color', key, 'max'], x.max); }} />
+      <Steps label={`${name} curve`} options={CURVES} value={value.curve} def={def.curve} onChange={(x) => set(['color', key, 'curve'], x)} />
+      {value.curve !== 'linear' && (
+        <Slider label={`${name} curve strength`} value={value.strength} def={def.strength} min={0} max={1} step={0.05}
+          onChange={(x) => set(['color', key, 'strength'], x)} hint="0 gives even steps. 1 gives the full curve." />
+      )}
     </>
   );
 }
@@ -93,17 +130,17 @@ const nearest = (lad: number[], l: number) => lad.reduce((b, x, i) => (Math.abs(
 export function PaletteGrid({ d, theme, mode }: { d: Drivers; theme: Theme; mode: 'light' | 'dark' }) {
   const w = theme.primitives.wheel;
   const dark = mode === 'dark';
-  const lad = ladder(dark ? d.color.darkContrast : d.color.contrast, dark);
+  const lad = ladder(dark ? d.color.darkLightness : d.color.lightness, dark);
   const prims = theme.primitives[mode];
   const roles = (i: number) => (Object.entries(w.roleSlot) as [string, number][]).filter(([, s]) => s === i).map(([r]) => r);
   const anchors: Record<string, number> = { 'hue-0': nearest(lad, w.primary.l) };
   if (w.secondary) anchors[`hue-${w.secondarySlot}`] = nearest(lad, w.secondary.l);
   if (w.neutral) anchors.neutral = nearest(lad, w.neutral.l);
-  const row = (scale: string, label: React.ReactNode, badges: string[]) => (
+  // One short label per row (first role, else slot number). The rest is in the tooltip.
+  const row = (scale: string, short: string, detail: string, names: string[]) => (
     <tr key={scale}>
-      <th scope="row">
-        <span className="tt-grid__name">{scale}</span> {label}
-        {badges.map((b) => <span key={b} className="tt-badge">{b}</span>)}
+      <th scope="row" title={[scale, names.join(', '), detail].filter(Boolean).join(' · ')}>
+        {names[0] ?? short}{names.length > 1 && <small> +{names.length - 1}</small>}
       </th>
       {STOP_LIST.map((st, k) => {
         const val = prims[`hds/prim/color/${scale}/${st}`];
@@ -125,8 +162,8 @@ export function PaletteGrid({ d, theme, mode }: { d: Drivers; theme: Theme; mode
           </tr>
         </thead>
         <tbody>
-          {w.hues.map((h, i) => row(`hue-${i}`, <small>{h.toFixed(0)}° · {w.rc[i].toFixed(2)}</small>, roles(i)))}
-          {row('neutral', <small>{w.neutral ? 'neutral color' : `tint ${d.color.neutralTint}`}</small>, ['neutral'])}
+          {w.hues.map((h, i) => row(`hue-${i}`, `${i}`, `hue ${h.toFixed(0)}° · chroma ${w.rc[i].toFixed(2)}`, roles(i)))}
+          {row('neutral', 'neutral', w.neutral ? 'from your neutral color' : `tint ${(dark ? d.color.darkNeutralTint : undefined) ?? d.color.neutralTint}`, ['neutral'])}
         </tbody>
       </table>
       <div className="tt-grid__fixed">
@@ -172,9 +209,10 @@ export function HueWheel({ theme }: { theme: Theme }) {
   );
 }
 
-// ---------- Step 2: Role map ----------
+// ---------- Step 1, continued: system roles ----------
 
-export function RoleMap({ state, theme, set }: StepProps) {
+function RoleMap({ state, theme, set, mode }: StepProps) {
+  const [open, setOpen] = useState<string | null>(null);
   const w = theme.primitives.wheel;
   const autoSlot = (role: string) => {
     try {
@@ -183,40 +221,45 @@ export function RoleMap({ state, theme, set }: StepProps) {
       return null;
     }
   };
-  const swatch = (i: number) => pickColor(theme, 'light', `hue-${i}/500`) ?? undefined;
+  const ramp = (i: number) => (
+    <span className="tt-ramp" aria-hidden="true">
+      {STOP_LIST.map((stop) => <span key={stop} style={{ background: theme.primitives[mode][`hds/prim/color/hue-${i}/${stop}`] }} />)}
+    </span>
+  );
   return (
     <>
-      <table className="tt-roles">
-        <tbody>
-          <tr><th scope="row">primary</th><td><span className="tt-chip" style={{ background: swatch(0) }} /> hue-0 (locked)</td></tr>
-          <tr><th scope="row">secondary</th><td><span className="tt-chip" style={{ background: swatch(w.secondarySlot) }} /> hue-{w.secondarySlot} (locked)</td></tr>
-          <tr><th scope="row">neutral</th><td><span className="tt-chip" style={{ background: pickColor(theme, 'light', 'neutral/500') ?? undefined }} /> neutral scale (locked)</td></tr>
-          {SYSTEM_ROLES.map((role) => {
-            const explicit = state.roles?.[role];
-            const used = new Set(SYSTEM_ROLES.filter((r) => r !== role).map((r) => w.roleSlot[r]));
-            const auto = autoSlot(role);
-            return (
-              <tr key={role}>
-                <th scope="row">{role}</th>
-                <td>
-                  <div className="tt-steps" role="group" aria-label={`${role} slot`}>
-                    <button type="button" aria-pressed={explicit === undefined} onClick={() => set(['roles', role], undefined)}>
-                      auto{auto !== null ? ` (hue-${auto})` : ''}
-                    </button>
-                    {SLOTS.map((slot, i) => (
-                      <button key={slot} type="button" className="tt-slot" aria-pressed={explicit === slot}
-                        disabled={used.has(i)} title={used.has(i) ? `${slot} is used by another system role` : slot}
-                        onClick={() => set(['roles', role], slot)}>
-                        <span className="tt-chip" style={{ background: swatch(i) }} />{i}
-                      </button>
-                    ))}
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <h3>System roles</h3>
+      {SYSTEM_ROLES.map((role) => {
+        const explicit = state.roles?.[role];
+        const used = new Set(SYSTEM_ROLES.filter((r) => r !== role).map((r) => w.roleSlot[r]));
+        const auto = autoSlot(role);
+        const pick = (slot: string | undefined) => {
+          set(['roles', role], slot);
+          setOpen(null);
+        };
+        return (
+          <Pop key={role} title={`${role} ramp`} open={open === role} onOpenChange={(o) => setOpen(o ? role : null)} content={
+            <div className="tt-role__options" role="group" aria-label={`${role} slot`}>
+              <button type="button" aria-pressed={explicit === undefined} onClick={() => pick(undefined)}>
+                auto{auto !== null ? ` (hue-${auto})` : ''}
+              </button>
+              {SLOTS.map((slot, i) => (
+                <button key={slot} type="button" aria-pressed={explicit === slot}
+                  disabled={used.has(i)} title={used.has(i) ? `${slot} is used by another system role` : slot}
+                  onClick={() => pick(slot)}>
+                  {ramp(i)}{slot}
+                </button>
+              ))}
+            </div>
+          }>
+            <button type="button" className="tt-role">
+              <span className="tt-role__name">{role}</span>
+              {ramp(w.roleSlot[role])}
+              <small>hue-{w.roleSlot[role]}{explicit === undefined && ' (auto)'}</small>
+            </button>
+          </Pop>
+        );
+      })}
       <p className="tt-hint">No two system roles share a slot. A system role can share a slot with primary or secondary.</p>
     </>
   );
@@ -225,17 +268,14 @@ export function RoleMap({ state, theme, set }: StepProps) {
 const getAuto = (state: DriverInput, role: string) =>
   wheel(withDefaults(setIn(state, ['roles', role], undefined))).roleSlot[role as (typeof SYSTEM_ROLES)[number]];
 
-// ---------- Step 3: Color application ----------
+// ---------- Step 2: Color application ----------
 
-const CATEGORIES = ['action', 'field', 'surface', 'content', 'graphic', 'feedback', 'focus', 'overlay'] as const;
-/** Picks shown before "show all" (interview H2, tunable). */
-const KEY_PICKS = new Set([
-  'action/primary/default/bg', 'action/primary/default/fg', 'action/secondary/default/fg', 'action/secondary/default/border',
-  'field/default/bg', 'field/default/border', 'field/focus/border', 'field/checked/bg',
-  'surface/sunken/bg', 'surface/base/bg', 'surface/raised/bg',
-  'content/strong/fg', 'content/default/fg', 'content/muted/fg', 'content/link/fg',
-  'graphic/divider/default', 'focus/ring',
-]);
+const CATEGORIES = ['surface', 'action', 'field', 'content', 'graphic', 'feedback', 'focus', 'overlay'] as const;
+type Axis = readonly (readonly [string, string])[];
+const axis = (ids: readonly string[]): Axis => ids.map((id) => [id, id[0].toUpperCase() + id.slice(1)]);
+const ACTION_STATES: Axis = [['default', 'Resting'], ['hover', 'Hover'], ['active', 'Active'], ['selected', 'Selected'], ['disabled', 'Disabled']];
+const FIELD_STATES: Axis = [['default', 'Resting'], ['hover', 'Hover'], ['focus', 'Focus'], ['error', 'Error'], ['checked', 'Checked'], ['disabled', 'Disabled']];
+const PROPS: Axis = [['bg', 'Background'], ['fg', 'Content'], ['border', 'Border']];
 const DATAVIZ = /^graphic\/(categorical|sequential|diverging)\//;
 /** The default-state token a derived token belongs to. */
 const baseOf = (key: string) => {
@@ -260,9 +300,8 @@ export function ColorApplication(p: StepProps) {
   const [ctx, setCtx] = useState<Ctx>(focus?.ctx ?? 'default');
   const [open, setOpen] = useState<string | null>(focus?.token ?? null);
   const [note, setNote] = useState('');
-  const [all, setAll] = useState<Record<string, boolean>>(focus ? { [focus.token.split('/')[0]]: true } : {});
   useEffect(() => {
-    if (focus) document.getElementById(`pick-${focus.ctx}-${focus.token}`)?.scrollIntoView({ block: 'center' });
+    if (focus) (document.getElementById(`pick-${focus.ctx}-${focus.token}`) ?? document.getElementById(`pick-${focus.ctx}-${baseOf(focus.token)}`))?.scrollIntoView({ block: 'center' });
   }, [focus]);
   const defaults = defaultPicks(theme.primitives.wheel);
   const ctxDefaults = ctx === 'default' ? {} : contextPicks(ctx);
@@ -272,7 +311,9 @@ export function ColorApplication(p: StepProps) {
   const derived = COLOR_TOKENS.filter((k) => !(k in defaults) && k !== 'overlay/scrim');
   const pathOf = (key: string): Path => (ctx === 'default' ? ['picks', key] : ['contexts', ctx, key]);
   const fails = theme.contrast.filter((f) => f.context === ctx);
-  const failsOf = (key: string) => fails.filter((f) => f.fg.endsWith(`/color/${key}`) || f.bg.endsWith(`/color/${key}`));
+  // An action bg fails only against the surfaces. A bg and content failure shows on the content cell.
+  const failsOf = (key: string) => fails.filter((f) =>
+    (f.fg.endsWith(`/color/${key}`) || f.bg.endsWith(`/color/${key}`)) && !followsBg(short(f.fg), key));
 
   // An action bg leads its fg. When a new bg makes an unset (or auto-set) fg fail 4.5:1, the
   // tool picks the neutral fg with the most contrast, in the same undo step (interview J4).
@@ -281,7 +322,7 @@ export function ColorApplication(p: StepProps) {
     const next = setIn(state, path, withPickPart(explicit, part, val));
     const fgKey = key.replace(/bg$/, 'fg');
     const fgPath = pathOf(fgKey);
-    if (/^action\/[a-z]+\/default\/bg$/.test(key) && val !== 'transparent' && (getIn(state, fgPath) === undefined || autoFg.has(fgPath.join('/')))) {
+    if (part === 'light' && /^action\/[a-z]+\/default\/bg$/.test(key) && val !== 'transparent' && (getIn(state, fgPath) === undefined || autoFg.has(fgPath.join('/')))) {
       try {
         const t = buildTheme(next);
         if (t.contrast.some((f) => f.context === ctx && f.fg.endsWith(`/color/${fgKey}`) && f.bg.endsWith(`/color/${key}`))) {
@@ -298,44 +339,100 @@ export function ColorApplication(p: StepProps) {
     set(path, withPickPart(explicit, part, val));
   };
 
-  const row = (key: string) => {
+  // Color picks show as tables. One cell maps one semantic token.
+  const available = (key: string) => COLOR_TOKENS.includes(key) && (rowKeys.includes(key) || rowKeys.includes(baseOf(key)));
+  const cell = (key: string, name: string) => {
+    if (!COLOR_TOKENS.includes(key)) return null;
+    if (!available(key)) return <span className="tt-default" title="Keeps its root pick">—</span>;
+    const value = resolved(theme, mode, ctx, key);
     const path = pathOf(key);
     const explicit = getIn(state, path) as Pick | undefined;
-    const libDefault = ctx === 'default' ? defaults[key] : ctxDefaults[key] ?? 'root pick';
-    const kids = derived.filter((k) => baseOf(k) === key);
-    const f = failsOf(key);
+    // The mode switch picks the layer: light edits the pick, dark edits its dark override.
+    const failures = failsOf(key).filter((f) => f.mode === mode);
+    const bad = failures.length > 0;
+    const changed = (typeof explicit === 'object' ? explicit[mode] : mode === 'light' ? explicit : undefined) !== undefined;
+    const title = `${name}: ${value}${changed ? ' (changed)' : ''}${bad ? ', fails contrast' : ''}`;
+    const reset = () => { autoFg.delete(path.join('/')); set(path, withPickPart(explicit, mode, undefined)); };
+    const libDefault = !(key in defaults) ? 'automatic' : ctx === 'default' ? defaults[key] : ctxDefaults[key] ?? 'root pick';
     return (
-      <PickRow key={key} id={`pick-${ctx}-${key}`} label={key} value={resolved(theme, mode, ctx, key)} explicit={explicit}
-        libDefault={libDefault} theme={theme} mode={mode} ctx={ctx} failures={f} open={open} setOpen={setOpen}
-        set={(part, val) => setPick(key, path, explicit, part, val)} reset={() => { autoFg.delete(path.join('/')); set(path, undefined); }}
-        chips={kids.length > 0 && (
-          <span className="tt-derived" aria-label="Derived states">
-            {kids.map((k) => {
-              const kExplicit = getIn(state, pathOf(k)) as Pick | undefined;
-              const bad = failsOf(k).length > 0;
-              return (
-                <button key={k} type="button" className={`tt-derived__chip${bad ? ' tt-bad' : ''}${kExplicit ? ' tt-set' : ''}`}
-                  title={`${k}: ${resolved(theme, mode, ctx, k)}${kExplicit ? ' (override)' : ' (derived)'}${bad ? ' — fails contrast' : ''}`}
-                  onClick={() => setOpen(open === k ? null : k)} aria-expanded={open === k}>
-                  <span className="tt-chip" style={{ background: pickColor(theme, mode, resolved(theme, mode, ctx, k)) ?? undefined }} />
-                  {k.split('/').slice(-2, -1)[0]}
-                </button>
-              );
-            })}
-          </span>
-        )}
-        below={kids.filter((k) => open === k).map((k) => {
-          const kp = pathOf(k);
-          const kExplicit = getIn(state, kp) as Pick | undefined;
-          return (
-            <PickRow key={k} id={`pick-${ctx}-${k}`} label={`${k} (derived state override)`} value={resolved(theme, mode, ctx, k)}
-              explicit={kExplicit} libDefault="derived" theme={theme} mode={mode} ctx={ctx} failures={failsOf(k)}
-              open={k} setOpen={() => setOpen(key)} token={k}
-              set={(part, val) => setPick(k, kp, kExplicit, part, val)} reset={() => set(kp, undefined)} />
-          );
-        })}
-      />
+      <span className="tt-table__cell">
+        <Pop title={name} open={open === key} onOpenChange={(o) => setOpen(o ? key : null)} content={
+          <>
+            {note && key.startsWith('action/') && <p className="tt-hint" role="status">{note}</p>}
+            <PickEditor token={key} value={value} changed={changed} libDefault={libDefault} theme={theme} mode={mode} ctx={ctx}
+              failures={failures} set={(val) => setPick(key, path, explicit, mode, val)} reset={reset} />
+          </>
+        }>
+          <button type="button" id={`pick-${ctx}-${key}`} className={`tt-cell${bad ? ' tt-cell--bad' : changed ? ' tt-cell--set' : ''}`} title={title} aria-label={title}>
+            <span className="tt-chip" style={{ background: pickColor(theme, mode, value) ?? undefined }} data-transparent={value === 'transparent' || undefined} />
+          </button>
+        </Pop>
+        <Reset show={changed} onClick={reset} label={name} />
+      </span>
     );
+  };
+
+  /** A property by variant table. Hidden when a brand context changes none of its tokens. */
+  const table = (label: string, corner: string, columns: Axis, rows: Axis, keyOf: (column: string, row: string) => string, example?: React.ReactNode) => {
+    if (!rows.some(([r]) => columns.some(([c]) => available(keyOf(c, r))))) return null;
+    const ctxAttr = ctx === 'default' ? undefined : ctx;
+    return (
+      <>
+      {example && <Live mode={mode} className="tt-table__preview"><div data-context={ctxAttr}>{example}</div></Live>}
+      <div className="tt-table__scroll">
+      <table className="tt-table" aria-label={label}>
+        <thead>
+          <tr><th scope="col">{corner}</th>{columns.map(([c, name]) => <th key={c} scope="col">{name}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map(([r, rowName]) => (
+            <tr key={r}>
+              <th scope="row">{rowName}</th>
+              {columns.map(([c, columnName]) => (
+                <td key={c}>{cell(keyOf(c, r), `${label} ${rowName.toLowerCase()}, ${columnName.toLowerCase()}`)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </div>
+      </>
+    );
+  };
+
+  const tables: Record<(typeof CATEGORIES)[number], () => React.ReactNode> = {
+    action: () => PRIORITY.map((pr) => (
+      <div key={pr}>
+        <h4 className="tt-table__name">{pr}</h4>
+        {table(pr, 'Property', ACTION_STATES, PROPS, (st, prop) => `action/${pr}/${st}/${prop}`, <Button variant={pr}>Label</Button>)}
+      </div>
+    )),
+    field: () => table('field', 'Property', FIELD_STATES, [...PROPS, ['placeholder', 'Placeholder']], (st, prop) => `field/${st}/${prop}`,
+      <TextInput placeholder="Field" />),
+    surface: () => table('surface', 'Property', [...axis(LEVEL), ['hover', 'Hover']], [['bg', 'Background'], ['border', 'Border']],
+      (level, prop) => `surface/${level}/${prop}`,
+      <div className="tt-samples">{LEVEL.map((l) => <div key={l} className="tt-sample" style={{ background: v(`hds/sem/color/surface/${l}/bg`), borderColor: v(`hds/sem/color/surface/${l}/border`) }}>{l}</div>)}</div>),
+    content: () => table('text', 'Property', [...axis(CONTENT_ROLE), ['link/hover', 'Link hover']], [['fg', 'Content']],
+      (role, prop) => `content/${role}/${prop}`,
+      <div className="tt-samples">{CONTENT_ROLE.map((r) => <span key={r} style={{ color: v(`hds/sem/color/content/${r}/fg`) }}>{r}</span>)}</div>),
+    graphic: () => (
+      <>
+        {table('divider', 'Property', [['default', 'Default'], ['strong', 'Strong']], [['divider', 'Divider']], (st) => `graphic/divider/${st}`)}
+        {ctx === 'default' && <DataViz mode={mode} />}
+        {table('chart', 'Scale', Array.from({ length: SEQUENTIAL }, (_, i) => [`${i + 1}`, `${i + 1}`] as const),
+          [['categorical', 'Categorical'], ['sequential', 'Sequential'], ['diverging', 'Diverging']], (n, kind) => `graphic/${kind}/${n}`)}
+      </>
+    ),
+    feedback: () => table('feedback', 'Property', axis(SENTIMENT), [...PROPS, ['icon', 'Icon']], (s, prop) => `feedback/${s}/${prop}`,
+      <div className="tt-samples">{SENTIMENT.map((x) => <Alert key={x} sentiment={x}>{x}</Alert>)}</div>),
+    focus: () => table('focus', 'Property', [['ring', 'Ring']], [['focus', 'Focus']], () => 'focus/ring'),
+    overlay: () => ctx === 'default' && (
+      <>
+        <Slider label="Scrim opacity" value={d.overlay.opacity} def={defaultDrivers.overlay.opacity} min={0} max={1} step={0.05}
+          onChange={(x) => set(['overlay', 'opacity'], x)} />
+        <Live mode={mode}><div className="tt-scrim"><div style={{ background: v('hds/sem/color/overlay/scrim') }} /></div></Live>
+      </>
+    ),
   };
 
   return (
@@ -347,40 +444,17 @@ export function ColorApplication(p: StepProps) {
           </button>
         ))}
       </div>
-      <ModeSwitch mode={mode} setMode={setMode} />
+      <ModeSwitch mode={mode} setMode={setMode} fails={fails} />
       {ctx !== 'default' && <p className="tt-hint">A brand context changes only these tokens (token spec 6.3). Every other token keeps its root pick.</p>}
 
       {CATEGORIES.map((cat) => {
-        const keys = rowKeys.filter((k) => k.startsWith(`${cat}/`) && !(cat === 'feedback' && ctx === 'default'));
-        const shown = ctx !== 'default' || all[cat] ? keys : keys.filter((k) => KEY_PICKS.has(k));
-        const hidden = keys.length - shown.length;
         const count = theme.contrast.filter((f) => f.context === ctx && (f.fg.includes(`/color/${cat}/`) || f.bg.includes(`/color/${cat}/`))).length;
-        if (!keys.length && !(cat === 'feedback' && ctx === 'default') && !(cat === 'overlay' && ctx === 'default')) return null;
+        if (cat === 'overlay' ? ctx !== 'default' : !COLOR_TOKENS.some((k) => k.startsWith(`${cat}/`) && available(k))) return null;
         return (
           <section key={cat} className="tt-cat">
             <h3>{cat}{count > 0 && <span className="tt-badge tt-bad">{count} failing</span>}</h3>
             {cat === 'action' && note && <p className="tt-hint" role="status">{note}</p>}
-            {cat === 'feedback' && ctx === 'default' && <FeedbackStops {...p} />}
-            {cat === 'overlay' && ctx === 'default' && (
-              <>
-                <Slider label="Scrim opacity" value={d.overlay.opacity} def={defaultDrivers.overlay.opacity} min={0} max={1} step={0.05}
-                  onChange={(x) => set(['overlay', 'opacity'], x)} />
-                <Live mode={mode}><div className="tt-scrim"><div style={{ background: v('hds/sem/color/overlay/scrim') }} /></div></Live>
-              </>
-            )}
-            {shown.filter((k) => !DATAVIZ.test(k)).map(row)}
-            {cat === 'graphic' && (all.graphic || ctx !== 'default') && keys.some((k) => DATAVIZ.test(k)) && (
-              <>
-                <h4>Data visualization</h4>
-                <DataViz mode={mode} />
-                {keys.filter((k) => DATAVIZ.test(k)).map(row)}
-              </>
-            )}
-            {hidden > 0 && (
-              <button type="button" className="tt-link" onClick={() => setAll({ ...all, [cat]: !all[cat] })}>
-                {all[cat] ? 'Show key picks only' : `Show all (${hidden} more)`}
-              </button>
-            )}
+            {tables[cat]()}
           </section>
         );
       })}
@@ -401,108 +475,36 @@ export function ColorApplication(p: StepProps) {
   );
 }
 
-function PickRow({ id, label, value, explicit, libDefault, theme, mode, ctx, failures, open, setOpen, set, reset, chips, below, token }: {
-  id: string; label: string; value: string; explicit: Pick | undefined; libDefault: string; theme: Theme;
-  mode: 'light' | 'dark'; ctx: Ctx; failures: Theme['contrast']; open: string | null; setOpen: (k: string | null) => void;
-  set: (part: 'light' | 'dark', v: string | undefined) => void; reset: () => void; chips?: React.ReactNode; below?: React.ReactNode; token?: string;
+function PickEditor({ token, value, changed, libDefault, theme, mode, ctx, failures, set, reset }: {
+  token: string; value: string; changed: boolean; libDefault: string; theme: Theme; mode: 'light' | 'dark'; ctx: Ctx;
+  failures: Theme['contrast']; set: (v: string) => void; reset: () => void;
 }) {
-  const key = token ?? label;
-  const isOpen = open === key;
-  const dark = typeof explicit === 'object' ? explicit.dark : undefined;
-  const darkFails = failures.some((f) => f.mode === 'dark');
-  const [showDark, setShowDark] = useState(false);
-  const transparent = /\/(bg|border)$/.test(key) && !key.startsWith('content/');
-  const slots = DATAVIZ.test(key);
-  const grid = (part: 'light' | 'dark') => (
-    <SwatchGrid
-      theme={theme} mode={part} label={`${key} ${part} pick`} transparent={transparent} slots={slots}
-      value={part === 'dark' ? dark ?? theme.colors.dark[ctx][key] ?? value : theme.colors.light[ctx][key] ?? value}
-      // Editing the light pick checks dark mode too, unless a dark override exists (spec 5.4).
-      fails={(cand) => pairFailure(theme, key, cand, part === 'dark' || dark ? [part] : ['light', 'dark'], ctx)}
-      onPick={(x) => set(part, x)}
-    />
-  );
+  const transparent = /\/(bg|border)$/.test(token) && !token.startsWith('content/');
   return (
-    <div className={`tt-pick${failures.length ? ' tt-pick--bad' : ''}`} id={id}>
+    <>
       <div className="tt-pick__head">
-        <button type="button" className="tt-pick__toggle" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : key)}>
-          <span className="tt-chip" style={{ background: pickColor(theme, mode, value) ?? undefined }} data-transparent={value === 'transparent' || undefined} />
-          <span className="tt-pick__label">{label.replace(/^[a-z]+\//, '')}</span>
-          <span className="tt-value">{value}</span>
-        </button>
-        <span className="tt-default">default {libDefault}</span>
-        {dark && <span className="tt-badge">dark override</span>}
-        <Reset show={explicit !== undefined} onClick={reset} label={key} />
-        {chips}
+        <span className="tt-value">{value}</span>
+        <span className="tt-default">{mode === 'dark' ? (changed ? 'dark override' : 'follows light') : libDefault === 'automatic' ? libDefault : `default ${libDefault}`}</span>
+        <Reset show={changed} onClick={reset} label={token} />
       </div>
       {failures.length > 0 && (
         <p className="tt-error">
-          {failures.slice(0, 3).map((f) => `${f.mode}: ${short(f.fg)} on ${short(f.bg)} ${f.ratio}:1 (needs ${f.min}:1)`).join(' · ')}
-          {failures.length > 3 && ` · +${failures.length - 3} more`}. Fix: pick a passing value or set an override.
+          {failures.slice(0, 3).map((f) => `${short(f.fg)} on ${short(f.bg)} ${f.ratio}:1 (needs ${f.min}:1)`).join(' · ')}
+          {failures.length > 3 && ` · +${failures.length - 3} more`}. Fix: pick a passing value.
         </p>
       )}
-      {isOpen && (
-        <div className="tt-pick__editor">
-          {grid('light')}
-          {(showDark || dark || darkFails) ? (
-            <>
-              <h5>Dark override {dark && <button type="button" className="tt-link" onClick={() => set('dark', undefined)}>remove</button>}</h5>
-              {grid('dark')}
-            </>
-          ) : (
-            <button type="button" className="tt-link" onClick={() => setShowDark(true)}>Add a dark override</button>
-          )}
-        </div>
-      )}
-      {below}
-    </div>
-  );
-}
-const short = (t: string) => t.replace('hds/sem/color/', '');
-
-function FeedbackStops({ state, theme, set, mode }: StepProps) {
-  const sentiments = SYSTEM_ROLES;
-  const props = ['bg', 'border', 'fg', 'icon'] as const;
-  const defaults = defaultPicks(theme.primitives.wheel);
-  return (
-    <>
-      <p className="tt-hint">Each sentiment keeps its role hue (step 2). These stops apply to all four sentiments.</p>
-      {props.map((prop) => {
-        const current = theme.colors.light.default[`feedback/danger/${prop}`].split('/')[1];
-        const def = defaults[`feedback/danger/${prop}`].split('/')[1];
-        const apply = (stop: string | undefined) => {
-          const picks = { ...(state.picks ?? {}) } as Record<string, Pick>;
-          for (const s of sentiments) {
-            if (stop === undefined || stop === def) delete picks[`feedback/${s}/${prop}`];
-            else picks[`feedback/${s}/${prop}`] = `${s}/${stop}`;
-          }
-          set(['picks'], Object.keys(picks).length ? picks : undefined);
-        };
-        return (
-          <div key={prop} className="tt-control" role="group" aria-label={`Feedback ${prop} stop`}>
-            <div className="tt-control__head">
-              <span>{prop}</span><span className="tt-default">default {def}</span>
-              <Reset show={current !== def} onClick={() => apply(undefined)} label={`feedback ${prop}`} />
-            </div>
-            <div className="tt-steps tt-steps--swatch">
-              {STOP_LIST.map((st) => {
-                const worst = sentiments.map((s) => pairFailure(theme, `feedback/${s}/${prop}`, `${s}/${st}`, ['light', 'dark'], 'default'))
-                  .reduce<number | null>((a, b) => (b === null ? a : a === null ? b : Math.min(a, b)), null);
-                return (
-                  <button key={st} type="button" aria-pressed={current === st} disabled={worst !== null && current !== st}
-                    title={worst !== null ? `${st}: fails contrast (${worst}:1)` : st} onClick={() => apply(st)}>
-                    {sentiments.map((s) => <span key={s} className="tt-chip tt-chip--sm" style={{ background: pickColor(theme, mode, `${s}/${st}`) ?? undefined }} />)}
-                    <small>{st}</small>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
+      <SwatchGrid
+        theme={theme} mode={mode} label={`${token} ${mode} pick`} transparent={transparent} slots={DATAVIZ.test(token)}
+        scales={token.startsWith('feedback/') ? [token.split('/')[1]] : undefined}
+        value={theme.colors[mode][ctx][token] ?? value}
+        // Each mode checks only itself; a dark failure from a light pick shows in the contrast report.
+        fails={(cand) => pairFailure(theme, token, cand, [mode], ctx)}
+        onPick={set}
+      />
     </>
   );
 }
+const short = (t: string) => t.replace('hds/sem/color/', '');
 
 function DataViz({ mode }: { mode: 'light' | 'dark' }) {
   const strip = (kind: string, n: number) => (
@@ -550,7 +552,7 @@ function Sections({ d, set }: StepProps) {
   );
 }
 
-// ---------- Step 4: Typography ----------
+// ---------- Step 3: Typography ----------
 
 const RATIOS: [number, string][] = [[1.067, 'minor second'], [1.125, 'major second'], [1.2, 'minor third'], [1.25, 'major third'],
   [1.333, 'perfect fourth'], [1.414, 'augmented fourth'], [1.5, 'perfect fifth'], [1.618, 'golden']];
@@ -704,6 +706,8 @@ export function Elevation({ d, set, mode }: StepProps) {
     <>
       <Slider label="Shadow strength" value={d.shadow.strength} def={defaultDrivers.shadow.strength} min={0} max={2} step={0.25}
         onChange={(x) => set(['shadow', 'strength'], x)} hint="0 is flat: no shadows." />
+      <Slider label="Shadow softness" value={d.shadow.softness} def={defaultDrivers.shadow.softness} min={0} max={2} step={0.25}
+        onChange={(x) => set(['shadow', 'softness'], x)} hint="Multiplies the blur. 0 is a hard edge." />
       <Live mode={mode} className="tt-row tt-elevation">
         {ELEVATION.map((lv) => (
           <div key={lv} className="tt-sample" style={{ boxShadow: v(`hds/sem/elevation/${lv}`), background: v(`hds/sem/color/surface/${lv}/bg`) }}>{lv}</div>

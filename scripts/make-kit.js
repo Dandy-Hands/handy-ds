@@ -1,4 +1,5 @@
-// Writes make-kit/guidelines/components/*.md from docs/api/*.md. Run: node scripts/make-kit.js
+// Writes the Make kit component files from docs/api and the composition files from docs/compositions.
+// Run: node scripts/make-kit.js
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const out = 'make-kit/guidelines/components';
@@ -38,3 +39,32 @@ ${props}
 ${code}
 `);
 }
+
+// Compositions: docs/compositions/*.mdx, with each <Example name="x" /> replaced by the source of examples/x.tsx.
+const comp = 'make-kit/guidelines/composition';
+rmSync(comp, { recursive: true, force: true });
+mkdirSync(comp, { recursive: true });
+const pages = readdirSync('docs/compositions')
+  .filter((f) => f.endsWith('.mdx'))
+  .map((file) => {
+    const [, frontmatter, body] = readFileSync(`docs/compositions/${file}`, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    const text = body
+      .replace(/^import .*\n/gm, '')
+      .replace(/<Example name="([^"]+)" \/>/g, (_, name) => `\`\`\`tsx\n${readFileSync(`docs/compositions/examples/${name}.tsx`, 'utf8')}\`\`\``);
+    writeFileSync(`${comp}/${file.replace('.mdx', '.md')}`, `${text.trim()}\n`);
+    return {
+      slug: file.replace('.mdx', ''),
+      order: Number(frontmatter.match(/^order: (\d+)/m)[1]),
+      when: frontmatter.match(/^when: '(.*)'/m)[1],
+    };
+  })
+  .sort((a, b) => a.order - b.order);
+
+writeFileSync('make-kit/guidelines/composition.md', `# Composition
+
+Build pages from these parts. Each file below is one pattern.
+
+| Pattern | File |
+|---|---|
+${pages.map((p) => `| ${p.when} | [composition/${p.slug}.md](composition/${p.slug}.md) |`).join('\n')}
+`);

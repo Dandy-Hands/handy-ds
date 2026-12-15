@@ -1,11 +1,27 @@
 // Tool controls, one per driver type (theme-customization-spec.md section 6): color field,
 // slider, step selector, swatch selector. Every control shows its default and can reset.
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type ReactElement, type ReactNode } from 'react';
+import { Popover, Slider as RangeSlider } from 'handy-ds';
 import { converter, displayable, parse } from 'culori';
 import { pickColor, type Theme } from './model.ts';
 
 const toOklch = converter('oklch');
 const fmtOklch = (l: number, c: number, h: number) => `oklch(${(l * 100).toFixed(1)}% ${c.toFixed(3)} ${h.toFixed(1)})`;
+
+/**
+ * A picker panel next to its button. The panel is portaled to <body>, so `.tt-pop` marks it
+ * to get the chrome theme and not the theme under edit.
+ */
+export function Pop({ title, content, children, open, onOpenChange }: {
+  title: string; content: ReactNode; children: ReactElement; open?: boolean; onOpenChange?: (open: boolean) => void;
+}) {
+  return (
+    <Popover title={title} align="start" maxWidth="12800" open={open} onOpenChange={onOpenChange}
+      content={<div className="hds-chrome tt-pop">{content}</div>}>
+      {children}
+    </Popover>
+  );
+}
 
 export function Reset({ show, onClick, label }: { show: boolean; onClick: () => void; label: string }) {
   if (!show) return null;
@@ -31,6 +47,39 @@ export function Slider({ label, value, def, min, max, step, onChange, hint }: {
       </div>
       <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
       {hint && <p className="tt-hint">{hint}</p>}
+    </div>
+  );
+}
+
+/** Min and max lightness: a two-thumb slider with a number input at each end. */
+export function LightnessRange({ label, min, max, def, onChange }: {
+  label: string; min: number; max: number; def: { min: number; max: number };
+  onChange: (v: { min?: number; max?: number }) => void;
+}) {
+  const GAP = 0.1;
+  const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number(n.toFixed(3))));
+  const field = (end: 'min' | 'max', value: number) => (
+    <input type="number" className="tt-range__number" aria-label={`${label} ${end}imum`} min={0} max={1} step={0.005} value={value}
+      onChange={(e) => {
+        const n = e.target.valueAsNumber;
+        if (end === 'min' ? n >= 0 && n <= max - GAP : n >= min + GAP && n <= 1) onChange({ min, max, [end]: n });
+      }} />
+  );
+  return (
+    <div className="tt-control">
+      <div className="tt-control__head">
+        <span>{label}</span>
+        <span className="tt-default">default {def.min} to {def.max}</span>
+        <Reset show={min !== def.min || max !== def.max} onClick={() => onChange({ min: undefined, max: undefined })} label={label} />
+      </div>
+      <div className="tt-range">
+        {field('min', min)}
+        <RangeSlider.Root value={[min, max]} min={0} max={1} step={0.005} minStepsBetweenValues={GAP / 0.005}
+          onValueChange={(v) => { const [a, b] = v as number[]; onChange({ min: clamp(a!, 0, 1), max: clamp(b!, 0, 1) }); }}>
+          <RangeSlider.Control getAriaLabel={(i) => `${label} ${i ? 'maximum' : 'minimum'} thumb`} />
+        </RangeSlider.Root>
+        {field('max', max)}
+      </div>
     </div>
   );
 }
@@ -85,7 +134,20 @@ export function ColorField({ label, value, onChange, def }: {
         <Reset show={def !== undefined && value !== def} onClick={() => onChange(def!)} label={label} />
       </div>
       <div className="tt-color__row">
-        <span className="tt-chip" style={{ background: parsed ? text : 'transparent' }} />
+        <Pop title={`${label} color`} content={
+        <div className="tt-oklch">
+          <label>L<input type="range" min={0} max={1} step={0.005} value={l} onChange={(e) => slide(Number(e.target.value), c, h)}
+            style={{ background: grad((t) => fmtOklch(t, c, h)) }} /></label>
+          <label>C<input type="range" min={0} max={0.37} step={0.002} value={c} onChange={(e) => slide(l, Number(e.target.value), h)}
+            style={{ background: grad((t) => fmtOklch(l, t * 0.37, h)) }} /></label>
+          <label>H<input type="range" min={0} max={360} step={0.5} value={h} onChange={(e) => slide(l, c, Number(e.target.value))}
+            style={{ background: grad((t) => fmtOklch(l, Math.max(c, 0.08), t * 360)) }} /></label>
+        </div>
+        }>
+          <button type="button" className="tt-cell" disabled={!parsed} aria-label={`${label} color picker`} title="Open the color picker">
+            <span className="tt-chip" style={{ background: parsed ? text : 'transparent' }} />
+          </button>
+        </Pop>
         <input
           id={id} className="tt-input" value={text} spellCheck={false} aria-invalid={!parsed}
           onChange={(e) => {
@@ -96,16 +158,6 @@ export function ColorField({ label, value, onChange, def }: {
       </div>
       {!parsed && <p className="tt-error" role="alert">Not a CSS color. The palette keeps the last valid value.</p>}
       {parsed && !displayable(parsed) && <p className="tt-warn">Outside sRGB. The palette maps this color into sRGB.</p>}
-      {parsed && (
-        <div className="tt-oklch">
-          <label>L<input type="range" min={0} max={1} step={0.005} value={l} onChange={(e) => slide(Number(e.target.value), c, h)}
-            style={{ background: grad((t) => fmtOklch(t, c, h)) }} /></label>
-          <label>C<input type="range" min={0} max={0.37} step={0.002} value={c} onChange={(e) => slide(l, Number(e.target.value), h)}
-            style={{ background: grad((t) => fmtOklch(l, t * 0.37, h)) }} /></label>
-          <label>H<input type="range" min={0} max={360} step={0.5} value={h} onChange={(e) => slide(l, c, Number(e.target.value))}
-            style={{ background: grad((t) => fmtOklch(l, Math.max(c, 0.08), t * 360)) }} /></label>
-        </div>
-      )}
     </div>
   );
 }
@@ -118,9 +170,9 @@ export const SLOTS = Array.from({ length: 11 }, (_, i) => `hue-${i}`);
  * Swatch selector (spec 3, step 3). `fails` returns the failing contrast ratio of a candidate
  * against its paired colors, or null; a failing swatch is disabled.
  */
-export function SwatchGrid({ theme, mode, value, onPick, fails, transparent, slots, label }: {
+export function SwatchGrid({ theme, mode, value, onPick, fails, transparent, slots, label, scales = SCALES }: {
   theme: Theme; mode: 'light' | 'dark'; value: string; onPick: (v: string) => void;
-  fails: (candidate: string) => number | null; transparent: boolean; slots: boolean; label: string;
+  fails: (candidate: string) => number | null; transparent: boolean; slots: boolean; label: string; scales?: string[];
 }) {
   const swatch = (pick: string, text?: string) => {
     const ratio = pick === value ? null : fails(pick);
@@ -137,7 +189,7 @@ export function SwatchGrid({ theme, mode, value, onPick, fails, transparent, slo
   };
   return (
     <div className="tt-swatches" role="group" aria-label={label}>
-      {[...SCALES, ...(slots ? SLOTS : [])].map((scale) => (
+      {[...scales, ...(slots ? SLOTS : [])].map((scale) => (
         <div key={scale} className="tt-swatches__row">
           <span className="tt-swatches__name">{scale}</span>
           {STOP_LIST.map((st) => swatch(`${scale}/${st}`))}

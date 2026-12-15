@@ -1,0 +1,22 @@
+---
+title: Side panel
+category: Compositions
+order: 205
+when: 'Side panel (AI chat)'
+---
+
+import { Example } from '../../docs-site/src/Example.tsx';
+
+# Side panel
+
+## Panel that opens over the page
+
+Use `Drawer`. It blocks the page while open. It has no chat message component: compose messages from `Card` and `Text`.
+
+<Example name="side-panel-drawer" />
+
+## Panel that stays beside the page
+
+Use this when the user must read the page and the chat together. Use `Grid` with an `Aside`.
+
+<Example name="side-panel-aside" />

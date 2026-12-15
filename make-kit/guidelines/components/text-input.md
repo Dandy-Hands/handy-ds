@@ -20,6 +20,7 @@ TextInput is a single-line field for free text, such as a name, a title, or a co
 | `required` | `boolean` | `false` | The field must have text before the form submits. |
 | `name` | `string` | — | Identifies the field on form submission. |
 | `className` | `string` | — | Class for the outer frame. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | `'default'` | Moves the height and padding one step down or up the `measure/control` scale. The text size does not change. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered input element. |
 
 All other standard input attributes (`id`, `maxLength`, `inputMode`, `autoComplete`, `aria-*`, ...) and `ref` are also accepted. `ref` points to the input element. The field takes no `type` and no `style`.

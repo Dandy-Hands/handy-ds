@@ -19,7 +19,7 @@ export { Radio } from './components/Radio.tsx';
 export type { RadioProps, RadioGroupProps, RadioGroupOrientation } from './components/Radio.tsx';
 export { Switch, type SwitchProps } from './components/Switch.tsx';
 export { Slider, type SliderRootProps, type SliderControlProps } from './components/Slider.tsx';
-export { Select } from './components/Select.tsx';
+export { Select, Option, OptionGroup } from './components/Select.tsx';
 export { Combobox, Autocomplete } from './components/Combobox.tsx';
 // Form structure
 export { Field, Fieldset, Form } from './components/Field.tsx';
@@ -45,7 +45,7 @@ export { Avatar, type AvatarRootProps, type AvatarImageProps, type AvatarFallbac
 export { Separator, type SeparatorProps, type SeparatorTone } from './components/Separator.tsx';
 export { Card, type CardPadding, type CardProps, type Elevation } from './components/Card.tsx';
 export { Accordion } from './components/Accordion.tsx';
-export { Table, type TableProps } from './components/Table.tsx';
+export { Table, type TableColumn, type TableProps, type TableRow, type TableSort } from './components/Table.tsx';
 export { Carousel, type CarouselProps, type CarouselSlideProps, type CarouselEffect, type CarouselPerView, type CarouselGap } from './components/Carousel.tsx';
 // Layout
 export { Tiles, type TilesProps } from './components/Tiles.tsx';

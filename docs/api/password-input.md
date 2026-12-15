@@ -18,6 +18,7 @@ PasswordInput is a single-line field for a password. It starts hidden and has a 
 | `required` | `boolean` | `false` | The field must have text before the form submits. |
 | `name` | `string` | — | Identifies the field on form submission. |
 | `className` | `string` | — | Class for the outer frame. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | `'default'` | Moves the height and padding one step down or up the `measure/control` scale. The text size does not change. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | — | Replaces the rendered input element. |
 
 All other standard input attributes (`id`, `maxLength`, `aria-*`, ...) and `ref` are also accepted. `ref` points to the input element. The field takes no `type`, `end`, or `style`. The show/hide button takes no props.

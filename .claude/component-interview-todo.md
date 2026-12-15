@@ -68,7 +68,8 @@ planned, no Base UI primitive.
 - [x] card `[lib]` (2026-11-23; named `elevation`, `padding`, hover border for link cards, new token `color/surface/hover/border`)
 - [x] tabs `[re]` (2026-12-07; flat `Tabs` and `Tab`, `label` and `children` on `Tab`)
 - [ ] scroll-area `[new]`
-- [ ] table `[lib]`
+- [x] table `[lib]` (2026-12-07; data props `rows` and `columns`, sort and selection)
+- [ ] pagination `[new]` (asked 2026-12-07; an external control that gives `Table` its rows)
 - [ ] navigation-menu `[re]`
 - [ ] toolbar `[re]`
 - [ ] menu `[re]`

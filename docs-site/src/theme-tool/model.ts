@@ -119,7 +119,7 @@ export function pickColor(theme: Theme, mode: 'light' | 'dark', pick: string): s
 }
 
 /** An action bg leads its fg: the bg selector is not limited by the fg (the fg follows, see bestFg). */
-const followsBg = (fg: string, token: string) => token.startsWith('action/') && token.endsWith('/bg') && fg === token.replace(/bg$/, 'fg');
+export const followsBg = (fg: string, token: string) => token.startsWith('action/') && token.endsWith('/bg') && fg === token.replace(/bg$/, 'fg');
 
 /**
  * Checks a candidate pick for `token` against every paired token (contrast PAIRS), in the
@@ -132,6 +132,8 @@ export function pairFailure(
   modes: ('light' | 'dark')[],
   context: 'default' | 'on-primary' | 'on-secondary',
 ): number | null {
+  // Work goes from the background up: a surface bg is never limited by what sits on it.
+  if (token.startsWith('surface/') && token.endsWith('/bg')) return null;
   let worst: number | null = null;
   for (const [fg, bg, min] of PAIRS) {
     if ((fg !== token && bg !== token) || followsBg(fg, token)) continue;

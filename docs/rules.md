@@ -52,7 +52,9 @@ Drivers are the only way to theme a client. There is no mapping level. Change on
 | `color.secondary` | Optional second brand color. Leave it out and its hue is primary + 163.6°. |
 | `color.floor` | Lowest chroma of the 9 generated ramps (0–1). Keeps a gray brand's system colors colorful. |
 | `color.neutralTint`, `color.neutral` | Gray tint at the primary hue, or an exact neutral color. |
-| `color.contrast`, `color.darkContrast`, `color.darkChroma` | Bend the lightness stops (−1 to +1) for light and dark mode; scale dark-mode chroma. |
+| `color.lightness`, `color.darkLightness` | `{ min, max, curve, strength }`: lightness range (0–1) and spread of the stops. Curves: `standard`, `linear`, `ease-in`, `ease-out`, `s-curve`. |
+| `color.darkChroma` | Scales dark-mode chroma. |
+| `color.darkFloor`, `color.darkNeutralTint` | Dark-mode chroma floor and neutral tint. Unset follows the light value. |
 | `roles.danger/warning/success/info` | Which ramp each system color uses (`'hue-3'`). Default: nearest hue to red, amber, green, blue. |
 | `typography.family.heading/body/mono` | Font stacks. |
 | `typography.baseSize`, `ratio` | Body size in px and type-scale ratio (1.2 tight, 1.25 default, 1.333 dramatic). |
@@ -60,6 +62,7 @@ Drivers are the only way to theme a client. There is no mapping level. Change on
 | `radius.control/container/indicator/round` | Radius step per shape role: `none`, `050`, `100`, `200`, `300`, `400`, `600`, `round`. Pill buttons: `radius: { control: 'round' }`. |
 | `border.control/container/divider/focus` | Border step per role: `none`, `025`, `050`, `100`. |
 | `shadow.strength` | 0 flat, 1 default, 2 heavy. |
+| `shadow.softness` | Multiplies shadow blur. 0 hard edge, 1 default, 2 soft. |
 | `motion.duration` | Multiplies every animation length. 0 no motion, 1 default, 2 twice as slow. Users who ask for reduced motion always get none. |
 | `overlay.opacity` | Modal scrim opacity. |
 | `mode` | Page default: `light`, `dark` or `system`. |
@@ -122,7 +125,7 @@ Never edit component CSS or override `--hds-*` properties in app CSS to theme a 
 | Short-lived message after an action | `Toast` (`Toast.Provider` + `<Toaster />` once, then `useToastManager().add({ title, type })`) |
 | A value in a range (storage used, score) | `Meter` |
 | Task completion (upload) | `Progress` (`value={null}` = unknown) |
-| Rows and columns of data | `Table` (sortable column = `<th aria-sort><button>`) |
+| Rows and columns of data | `Table` (give `rows` and `columns`; it does sort and row selection; page and filter in app code; `loading` shows shimmer rows) |
 | Any text with a type role | `Text` (pick the heading level with `render={<h3 />}`) |
 | An icon | `Icon` wrapping an SVG that uses `currentColor`, or a Material Symbols glyph name |
 | A dividing line | `Separator` |

@@ -66,14 +66,15 @@ body {
   color: var(--hds-sem-color-content-strong-fg, #111);
 }
 
-.docs-content table {
+/* Prose tables only: unlayered rules here would override the live Table demos. */
+.docs-content table:not(.hds-table) {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0;
 }
 
-.docs-content th,
-.docs-content td {
+.docs-content table:not(.hds-table) th,
+.docs-content table:not(.hds-table) td {
   text-align: left;
   padding: 0.5rem;
   border-bottom: 1px solid var(--hds-sem-color-graphic-divider-default, #ddd);

@@ -1,0 +1,30 @@
+/* Placeholder for content that is not loaded yet. Rule for shimmer or spinner: docs/component-conventions.md. */
+@layer hds.components {
+  .hds-shimmer {
+    display: block;
+    width: 70%;
+    height: 1em;
+    border-radius: var(--hds-sem-radius-indicator);
+    background: linear-gradient(
+        90deg,
+        var(--hds-sem-color-graphic-divider-default) 25%,
+        var(--hds-sem-color-surface-raised-bg) 50%,
+        var(--hds-sem-color-graphic-divider-default) 75%
+      )
+      0 0 / 200% 100%;
+    animation: hds-shimmer 1.5s linear infinite;
+  }
+
+  @keyframes hds-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hds-shimmer {
+      animation: none;
+      background: var(--hds-sem-color-graphic-divider-default);
+    }
+  }
+}

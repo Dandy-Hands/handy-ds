@@ -1,0 +1,26 @@
+---
+title: Tables
+category: Compositions
+order: 202
+when: 'Tables: sort, filter, multi-select, status'
+---
+
+import { Example } from '../../docs-site/src/Example.tsx';
+
+# Tables
+
+`Table` takes `rows` and `columns`. It does the markup, the sort buttons, row selection, and horizontal scroll. The app does the filter and the pages.
+
+- Sort: set `sortable` on a column. If the app pages the rows, also give `sort` and `onSortChange`, and sort all the rows.
+- Filter: put `SearchInput` or `Select` above the table.
+- Multi-select: set `selectable`. The app shows the actions for the selected rows.
+- Pagination: two `Button`s and a caption under the table. Give `Table` only the rows of one page.
+- Loading: set `loading`. Do not add a spinner.
+
+## Status badge
+
+There is no Badge component. Show status as an icon and a word with a tone, in the column `cell`. Do not use color alone.
+
+Status tones: `success` done, `warning` needs attention, `danger` failed, `info` in progress.
+
+<Example name="tables" />

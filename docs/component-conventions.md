@@ -8,6 +8,13 @@ Components read **semantic tokens only**: `var(--hds-sem-*)`. Never `--hds-prim-
 
 Literal values are allowed only for structure (the `1.25em` checkbox box, `z-index`). Anything a client might want to theme goes through a token. Transitions read the motion tokens (token spec 7.9): `motion/control/*` for small changes, `motion/container/*` for panels that move or change size. The theme zeroes every duration under `prefers-reduced-motion`, so a token-driven transition needs no reduced-motion rule. A looped animation (the Button spinner) keeps a literal duration and its own reduced-motion rule.
 
+## Loading: shimmer or spinner
+
+- **Shimmer** (`shimmer.css`, class `hds-shimmer`): content that is not there yet and has a known shape, for example table rows, a list, or a card. Draw one placeholder for each piece of content.
+- **Spinner**: one element that processes something, for example a Button after a click, or one row with a task of unknown length.
+- Progress with a known amount is `Progress`, not a spinner.
+- One load never shows many spinners.
+
 ## Files
 
 ```
@@ -19,6 +26,7 @@ src/components/
   surface.css       Surface look + popups, positioners, list items, backdrop (Overlay)
   Feedback.css      Feedback look shared by Alert and Toast
   Separator.css     divider look (Graphic category)
+  shimmer.css       loading placeholder
   base.css          body type, mode and context grounds, focus ring
   part.ts           part() / cx() helpers
   icons.tsx         built-in glyphs (check, chevron, x...)

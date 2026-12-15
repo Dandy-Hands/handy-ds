@@ -30,7 +30,7 @@ Every public component: name, purpose, when to use it, and its API page.
 | Checkbox | A yes/no or multi-select choice (`Checkbox.Group` holds several) | Submitted with a form, or selecting many of a few options | No | [checkbox.md](checkbox.md) |
 | Radio | Pick one of 2–5 visible options (`Radio.Group` holds them) | The user must see all options and choose exactly one | No | [radio.md](radio.md) |
 | Slider | Picks a number or a range by dragging a thumb along a track | An approximate value inside a known range; use NumberInput for an exact number | No | [slider.md](slider.md) |
-| Select | A compact single-choice dropdown | One choice from many options in little space | No | [select.md](select.md) |
+| Select | A compact single-choice dropdown (`Select` with one `Option` per choice, `OptionGroup` for headings) | One choice from many options in little space | No | [select.md](select.md) |
 | Combobox | An input that filters options or accepts free text (`Autocomplete` for free text with suggestions) | Long option lists, or a value the user may type | No | [combobox.md](combobox.md) |
 | Card | A surface box for related content; a link card is clickable as a whole | Grouping content at a chosen elevation; not for spacing alone (Stack, Grid) or a page band (Section) | Yes | [card.md](card.md) |
 | Carousel | Shows a set of peer items one view at a time, with arrows, dots, swipe, and optional autoplay | Browsing case studies, products, testimonials, or hero messages; not for content every user must read | Yes | [carousel.md](carousel.md) |
@@ -48,7 +48,7 @@ Every public component: name, purpose, when to use it, and its API page.
 | Icon | Shows an SVG or glyph name in a text or status color and size | Any standalone icon; not for content images | Yes | [icon.md](icon.md) |
 | Avatar | A person's photo in a round frame, with initials or an icon as fallback | Identifying a person or account next to a name; not for content images or logos | Yes | [avatar.md](avatar.md) |
 | Separator | A line that marks a boundary between content groups | Use where spacing alone does not show the boundary; not for decoration | Yes | [separator.md](separator.md) |
-| Table | A styled data table with themed rows and sort buttons | Real columns compared across rows; not for lists | Yes | [table.md](table.md) |
+| Table | Records in columns, with sort and row selection | Compare records across columns; not for layout or one-column lists | Yes | [table.md](table.md) |
 | Stack | Places children in one column with a token gap | The main flow of a page, form, or card body; not for rows or grids | Yes | [stack.md](stack.md) |
 | Inline | Places children in a row that wraps | Buttons, tags, links, or an icon with a label; not for equal-size cards | Yes | [inline.md](inline.md) |
 | Tiles | Places equal-size children in as many columns as fit | Card lists and galleries of equal weight; not when one item is larger | Yes | [tiles.md](tiles.md) |

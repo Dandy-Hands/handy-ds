@@ -21,6 +21,7 @@ TextArea is a multi-line field for free text, such as a message, a note, or a de
 | `required` | `boolean` | `false` | The field must have text before the form submits. |
 | `name` | `string` | — | Identifies the field on form submission. |
 | `className` | `string` | — | Class for the outer frame. |
+| `data-density` | `'compact' \| 'default' \| 'comfortable'` | `'default'` | Moves the height and padding one step down or up the `measure/control` scale. The text size does not change. |
 
 All other standard textarea attributes (`id`, `spellCheck`, `aria-*`, ...) and `ref` are also accepted. `ref` points to the textarea element. The field takes no `type`, `start`, `end`, `render`, `cols`, or `style`.
 

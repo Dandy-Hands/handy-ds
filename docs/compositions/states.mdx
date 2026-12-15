@@ -1,0 +1,34 @@
+---
+title: States
+category: Compositions
+order: 206
+when: 'Empty, loading, error, no permission'
+---
+
+import { Example } from '../../docs-site/src/Example.tsx';
+
+# Empty, loading, error, no permission
+
+There are no state components. Compose each state. Show it in place of the content, inside the same `Card` or `Section`.
+
+## Empty
+
+Say what is missing and give one action.
+
+<Example name="state-empty" />
+
+## Loading
+
+Use `Progress` with `value={null}`. For a button action, use `loading` on the `Button`. There is no skeleton or spinner component.
+
+<Example name="state-loading" />
+
+## Error
+
+<Example name="state-error" />
+
+## No permission
+
+Say who can give access. Do not show a disabled copy of the page.
+
+<Example name="state-no-permission" />

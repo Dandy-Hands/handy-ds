@@ -31,21 +31,22 @@ A pick stores a reference to a primitive name, such as `primary/600`, not a colo
 
 The tool shows the token types in this order (token rework interview E1). Each step uses only what earlier steps produce.
 
-A side list shows the 9 steps in order. A person can open any step at any time. Later steps update live (interview H1). The tool is not a fixed wizard.
+A side list shows the 8 steps in order. A person can open any step at any time. Later steps update live (interview H1). The tool is not a fixed wizard.
 
 1. Brand colors.
-2. Role map.
-3. Color application.
-4. Typography.
-5. Measure.
-6. Radius.
-7. Border.
-8. Elevation.
-9. Motion (added 2026-10-28).
+2. Color application.
+3. Typography.
+4. Measure.
+5. Radius.
+6. Border.
+7. Elevation.
+8. Motion (added 2026-10-28).
 
 ### Step 1: Brand colors (color palette part)
 
-Drivers: `color.primary`, `color.secondary`, `color.neutral` or `color.neutralTint`, `color.floor`, `color.contrast`, `color.darkContrast`, `color.darkChroma` (token spec section 3.1).
+Drivers: `color.primary`, `color.secondary`, `color.neutral` or `color.neutralTint`, `color.floor`, `color.lightness`, `color.darkLightness`, `color.darkChroma`, `color.darkFloor`, `color.darkNeutralTint` (token spec section 3.1).
+
+The mode switch sits below the brand colors. Light shows the light sliders. Dark shows the dark sliders; an unset dark floor or tint follows the light value (2026-12-09).
 
 **Color inputs.**
 
@@ -76,32 +77,39 @@ Drivers: `color.primary`, `color.secondary`, `color.neutral` or `color.neutralTi
 
 The wheel is view only. The anchors change only through the color inputs (interview I2).
 
-### Step 2: Role map
+**System roles** (merged into step 1 on 2026-12-08; it was a separate "Role map" step). Drivers: `roles.danger`, `roles.warning`, `roles.success`, `roles.info` (token spec section 4.1.4).
 
-Drivers: `roles.danger`, `roles.warning`, `roles.success`, `roles.info` (token spec section 4.1.4).
-
-- One row per role. Primary, secondary, and neutral show as locked rows.
-- Each system role has a row picker: a list of the 11 slots, each with its swatch. The first option is "auto (hue-n)", the proximity default.
+- The controls sit below the palette grid. There are no rows for primary, secondary, or neutral: a person cannot change them, and the grid badges show their rows.
+- Each system role shows its current ramp (all 11 stops). Opening it lists the 11 slots, each as a whole ramp. The first option is "auto (hue-n)", the proximity default.
 - No two system roles can share a slot. The picker disables the slots that other system roles use. A system role can share a slot with an anchor.
 - A changed role updates the grid badges and every semantic token that reads the role.
 
-### Step 3: Color application (color application part)
+### Step 2: Color application (color application part)
 
 Drivers: `picks.*`, `contexts.*`, `states.step`, `overlay.opacity`, `mode`, `sections` (token spec section 3.2).
 
-**Pick controls.**
+**Pick controls** (token tables, 2026-12-08).
 
 - Picks are grouped by element category: Action, Field, Surface, Content, Graphic, Feedback, Focus, Overlay.
-- Each category shows its key picks first. A "show all" control opens the rest of the category (interview H2). The key-pick list is *tunable*.
-- A color pick uses a swatch selector. The selector shows the role scales (primary, secondary, neutral, danger, warning, success, info), white, black, and `transparent` where the token allows it.
+- Each category shows as tables. One cell maps one semantic token. Every token shows; there is no "show all" control.
+  - Action: one table per button type, with a live button (Figma node `213:715`). Columns: Resting, Hover, Active, Selected, Disabled. Rows: Background, Content, Border.
+  - Field: columns Resting, Hover, Focus, Error, Checked, Disabled. Rows: Background, Content, Border, Placeholder.
+  - Surface: one column per level, plus Hover (border only). Rows: Background, Border.
+  - Content: one column per role, plus Link hover.
+  - Graphic: the two dividers, then the categorical, sequential, and diverging palettes, one row each.
+  - Feedback: one column per sentiment. Rows: Background, Content, Border, Icon.
+  - Focus: the ring. Overlay: the scrim opacity slider; overlay tokens are not picks.
+- A cell opens its swatch selector in a popover. The selector shows the role scales (primary, secondary, neutral, danger, warning, success, info), white, black, and `transparent` where the token allows it.
 - Data-visualization picks also show the 11 hue slots, because they point at slots on purpose.
-- Each pick shows its library default. A "reset" control returns a pick to its default.
-- Feedback roles are fixed per sentiment. The person sets four stop picks (bg, border, fg, icon) that all sentiments share, and changes the hue through the role map (step 2).
-- Action has one disabled pair for all priorities. Field has its own disabled pair.
+- A feedback cell shows only the scale of its sentiment, plus white and black. The person changes the hue through the system roles (step 1).
+- A token starts at its library default, or at an automatic value that derives from another token. A mapped cell has a reset button.
+- The tables do not show the shared Action disabled pair. A Disabled cell maps the token of its own button type.
+- In a brand context, a cell that the context does not change shows a dash. A table with no such token is hidden.
+- The system role ramps and the OKLCH sliders of the brand colors also open in popovers.
 
 **Interaction states.**
 
-- A person picks the default state only. Hover, active, and selected derive from it (+1 stop, +2 stops). The tool shows each derived state next to its default.
+- A person needs to pick the default state only. Hover, active, and selected derive from it (+1 stop, +2 stops). Each derived state has its own cell.
 - Each derived state has an optional override pick.
 - The `states.step` control changes the hover and active offsets for every category.
 
@@ -109,18 +117,20 @@ Drivers: `picks.*`, `contexts.*`, `states.step`, `overlay.opacity`, `mode`, `sec
 
 - After the person picks one color of a pair, the selector for the other color disables every swatch that fails against it. Example: after an action background is picked, the action text picker disables the colors that fail 4.5:1 on it.
 - Text pairs need 4.5:1. Non-text pairs (field borders, icons, focus ring, check marks) need 3:1. Disabled states are exempt.
+- **Surface backgrounds lead (2026-12-13).** A person works from the background up. A surface bg selector disables no swatch. Each pair that then fails shows as an error, and the person corrects the color on top. The Surface section is first.
 - **Action backgrounds lead.** An action bg selector is limited by 3:1 against the base and raised surface levels (not sunken), not by its fg. The fg selector is limited by 4.5:1 against the bg (interview J4).
 - When a new action bg makes the fg fail 4.5:1, and the person has not set that fg, the tool picks the neutral fg with the most contrast in the same undo step. A notice names the new fg. An fg the person set stays and shows an error (J1).
 - Pairs are checked in light mode, in dark mode, and in each brand context.
 - A derived value that fails (a state offset or a dark palette color) shows as an error on its token. The contrast report (section 4) lists it too, and each report row links to its token (interview J2). The fix is an override pick.
 - A `transparent` background is checked against the surfaces behind it.
 - When a change to the first color of a pair makes the second pick fail, the second pick stays and shows an error. The tool never changes a pick on its own (interview J1).
-- A step 1 or step 2 change (brand colors, role map) applies live, even when it makes picks fail. A failure count shows on the step 3 entry in the side list and in the contrast report. Undo reverts the change (interview J3).
+- A step 1 change (brand colors, system roles) applies live, even when it makes picks fail. A failure count shows on the step 2 entry in the side list and in the contrast report. Undo reverts the change (interview J3).
 
 **Dark mode.**
 
 - Dark mode is derived: the same picks resolve against the dark palette. Most themes need no dark picks.
-- Each pick has an optional dark override. The tool shows it only when the person opens it, or when a dark-mode pair fails.
+- The mode switch picks the layer. In light, a pick sets the base color. In dark, a pick sets the dark override, and `↺` removes it. Each mode checks only its own contrast (2026-12-09).
+- The tool frame follows the mode switch. It uses the default theme, not the theme under edit (2026-12-09).
 
 **Contexts and sections.**
 
@@ -130,7 +140,7 @@ Drivers: `picks.*`, `contexts.*`, `states.step`, `overlay.opacity`, `mode`, `sec
 
 **Data visualization.** A preview shows the categorical, sequential, and diverging palettes as swatch strips and as a sample chart.
 
-### Step 4: Typography
+### Step 3: Typography
 
 Drivers: `typography.family.*`, `typography.baseSize`, `typography.ratio`, `typography.styles` (token spec sections 3.3, 4.6, 7.7).
 
@@ -140,23 +150,23 @@ Drivers: `typography.family.*`, `typography.baseSize`, `typography.ratio`, `typo
 - **Web fonts.** A person can type a Google Fonts family name. The tool loads the font for the preview. The config holds only the CSS font stack, and the client app loads the font itself. When the tool loads a config, it tries the first family of each stack on Google Fonts (interview I3).
 - The ratio control and the base size range are *tunable*.
 
-### Step 5: Measure
+### Step 4: Measure
 
 Drivers: `density`, `layout.contentWidth`, `layout.contentWidthNarrow`. One control picks the page density: `compact`, `default`, or `comfortable`. Each one moves every space and control token one step on the dimension scale. The preview shows spacing and control heights at each density. Two sliders set the page widths in px (the theme emits them in rem) (content width 960 to 1600, narrow content width 480 to 960, step 16). The ranges do not overlap, so the narrow width is never wider than the content width. Density does not scale the page widths.
 
-### Step 6: Radius
+### Step 5: Radius
 
 Drivers: `radius.control`, `radius.container`, `radius.indicator`, `radius.round`. One step selector per shape role, with a sample shape for each step.
 
-### Step 7: Border
+### Step 6: Border
 
 Drivers: `border.control`, `border.container`, `border.divider`, `border.focus`. One step selector per role.
 
-### Step 8: Elevation
+### Step 7: Elevation
 
-Driver: `shadow.strength`. One slider. The preview shows the raised, floating, and modal levels.
+Drivers: `shadow.strength`, `shadow.softness`. One slider each. The preview shows the raised, floating, and modal levels.
 
-### Step 9: Motion
+### Step 8: Motion
 
 Driver: `motion.duration`. One slider, 0 to 2, step 0.25. 0 turns motion off. The preview replays an entrance animation at the current speed.
 

@@ -10,10 +10,10 @@
 2. Select **Settings** > **Create a kit** > **Assemble your kit**.
 3. Add the npm package `handy-ds`.
 4. Do not add the library styles. They are a second copy of the colors, with different names. The package already has the colors.
-5. Open the file list. In the `guidelines` folder, make two folders: `components` and `composition`.
-6. Add the files from `make-kit/guidelines/`. Keep the same folders. Replace the files that Make generated.
-7. Send this prompt: "Follow guidelines/setup.md. Use React 19. Remove Tailwind fully."
-8. Check `package.json`. React must be version 19, and Tailwind must not be there. If Make cannot do this, stop and tell Claude.
+5. Open the **Files** tab. In the `guidelines` folder, make two folders: `components` and `composition`.
+6. On the Mac, run `open make-kit/guidelines`. Drag the files from the Finder window into the same folders in Make. Replace the files that Make generated.
+7. Replace the text of `AGENTS.md` in Make with the text of `make-kit/AGENTS.md`. The original tells Make to use Tailwind.
+8. Send this prompt: "Follow guidelines/setup.md. Remove Tailwind fully." Then check `package.json`: React is version 19, and Tailwind is not there.
 9. Send the test prompt below. Check the result.
 10. Select **Publish kit**. Add a name and a thumbnail. Check `package.json` and `vite.config.ts` in the publish settings. Select **Publish**.
 
@@ -108,4 +108,4 @@ These components do not exist. The guidelines tell Make to compose a substitute 
 - The Figma library does not match the code. See the audit: mainly the `size` variants.
 - A TypeScript project with `skipLibCheck: false` gets one error about `culori` types.
 - `fonts.css` loads from Google Fonts. A client with other fonts must load them.
-- `docs/api` changes do not update the kit by themselves. Run `node scripts/make-kit.js`, then add the files to the kit again.
+- Changes in `docs/api` and `docs/compositions` do not update the kit by themselves. Run `node scripts/make-kit.js`, then add the files to the kit again.

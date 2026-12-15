@@ -6,26 +6,25 @@ import { buildTheme } from '../../../src/tokens/theme.ts';
 import type { DriverInput } from '../../../src/tokens/drivers.ts';
 import pkg from '../../../package.json';
 import { configText, leaves, reduce, getIn, type History, type Path, type Theme } from './model.ts';
-import { BrandColors, Border, ColorApplication, Elevation, Measure, Motion, Radius, RoleMap, Typography, type StepProps } from './steps.tsx';
+import { BrandColors, Border, ColorApplication, Elevation, Measure, Motion, Radius, Typography, type StepProps } from './steps.tsx';
 import { Preview, PreviewTabs, usePreviewTab } from './Preview.tsx';
 import './theme-tool.css';
 
 const STEPS = [
-  { id: 'brand', title: 'Brand colors', C: BrandColors, intro: 'Set the brand colors. They drive every palette ramp.' },
-  { id: 'roles', title: 'Role map', C: RoleMap, intro: 'Pick the palette slot for each system role.' },
+  { id: 'brand', title: 'Brand colors', C: BrandColors, intro: 'Set the brand colors. They drive every palette ramp. Then check the system roles.' },
   { id: 'color', title: 'Color application', C: ColorApplication, intro: 'Pick the palette color for each use. States derive from the default pick.' },
   { id: 'type', title: 'Typography', C: Typography, intro: 'Set the font stacks, the type scale, and the text styles.' },
   { id: 'measure', title: 'Measure', C: Measure, intro: 'Scale the spacing grid.' },
   { id: 'radius', title: 'Radius', C: Radius, intro: 'Pick the corner radius for each shape role.' },
   { id: 'border', title: 'Border', C: Border, intro: 'Pick the border width for each role.' },
-  { id: 'elevation', title: 'Elevation', C: Elevation, intro: 'Set the shadow strength.' },
+  { id: 'elevation', title: 'Elevation', C: Elevation, intro: 'Set the shadow strength and softness.' },
   { id: 'motion', title: 'Motion', C: Motion, intro: 'Set the speed of every animation.' },
 ] as const;
 type View = (typeof STEPS)[number]['id'] | 'changes' | 'contrast' | 'load' | 'export';
 
 /** The step that owns a driver path, for links from the changes panel. */
 const STEP_OF: Record<string, View> = {
-  color: 'brand', roles: 'roles', picks: 'color', contexts: 'color', states: 'color', overlay: 'color', mode: 'color',
+  color: 'brand', roles: 'brand', picks: 'color', contexts: 'color', states: 'color', overlay: 'color', mode: 'color',
   sections: 'color', typography: 'type', density: 'measure', radius: 'radius', border: 'border', shadow: 'elevation', motion: 'motion',
 };
 
@@ -55,7 +54,12 @@ function loadFont(stack: string) {
   document.head.appendChild(link);
 }
 
-const CHROME_CSS = buildTheme().css.replaceAll(':root', '.hds-chrome');
+const base = buildTheme().css;
+// Picker popovers are portaled to <body>, so they need the chrome tokens on their own popup.
+// The dark block gets a stronger selector, so it beats the edited theme's own `[data-mode="dark"]` rules.
+const chrome = (scope: string) =>
+  base.replaceAll(':root', scope).replace('  [data-mode="dark"] {', `  :root[data-mode="dark"] ${scope} {\n    color-scheme: dark;`);
+const CHROME_CSS = chrome('.hds-chrome') + chrome('.hds-popover:has(.tt-pop)');
 
 export function ThemeTool() {
   const draft = useMemo(readDraft, []);
@@ -84,8 +88,8 @@ export function ThemeTool() {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ state: h.present, client })); } catch { /* storage blocked */ }
   }, [h.present, client]);
 
-  // The preview mode sits on <html>, so popups portaled to <body> follow it. The chrome
-  // re-declares the default light tokens on itself, so it does not change.
+  // The mode sits on <html>, so popups portaled to <body> follow it. The chrome re-declares
+  // the default tokens on itself: it follows the mode, but not the theme under edit.
   useEffect(() => {
     document.documentElement.dataset.mode = mode;
     return () => { delete document.documentElement.dataset.mode; };
